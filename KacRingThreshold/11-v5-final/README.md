@@ -1,4 +1,9 @@
-# Kac ring cutoff — v5-final (frozen 2026-12-02)
+# Kac ring cutoff — v5-final — historical snapshot before the KS fix
+
+> **Not the final version.** This directory is the v5-final snapshot *before* the KS floating-point fix (step 12).
+> Its code is kept unchanged for the record: `code/kac_sim.py:42`, `code/figs.py` and `code/parity.py` still compute the empirical KS distance on floating-point `delta_t`.
+> The frozen final version, with KS computed on the integer lattice `N*delta_t`, is in [`../13-v5-final-frozen/`](../13-v5-final-frozen/).
+
 
 - `kac_cutoff.tex` / `kac_cutoff_v5-final.pdf` — paper (Python sources also embedded in the PDF as attachments; `pdfdetach -saveall`).
 - `code/` — Python 3 + NumPy + Matplotlib. Run from `code/` in order:
