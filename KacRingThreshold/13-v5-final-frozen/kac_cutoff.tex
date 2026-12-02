@@ -1,0 +1,933 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{embedfile}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dK}{d_{\mathrm{K}}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+
+\title{A sharp threshold for macroscopic memory in the Kac ring}
+
+\author{James Edualc}
+\address{GitHub stockroom}
+
+\date{v5-final, December 2, 2026}
+
+\begin{document}
+
+\begin{abstract}
+The Kac ring is a deterministic, time-reversible model of $N$ balls moving on a ring of $N$ sites, a random set of which (each site independently with probability $\mu$) flips the colour of the passing ball.
+Its macroscopic observable, the colour imbalance $\delta_t$, follows on average the ``Boltzmann'' law $\E\delta_t = r^t\delta_0$ with $r = 1-2\mu$, while its fluctuations are of order $N^{-1/2}$.
+We ask how long an observer who sees only $\delta_t$ can tell which of two macroscopic initial states the system started from.
+We prove that this macroscopic memory exhibits a cutoff: the optimal threshold test distinguishes the all-white from the all-black initial state with vanishing error for $t \le t_N - \omega_N$ and does no better than chance for $t_N + \omega_N \le t = o(N)$, where
+\[
+  t_N = \frac{\ln N}{2\ln(1/|r|)},\qquad \omega_N\to\infty .
+\]
+Inside the window $t = t_N + s$ the distinguishability converges to the explicit profile $2\Phi(|r|^{s}/\sigma_\infty)-1$ with $\sigma_\infty^2 = (1+r^2)/(1-r^2)$.
+The proofs rest on an exact formula for $\Var\delta_t$ and a Berry--Esseen bound for $\delta_t$, uniform in $t\le N/2$: an elementary one with error $O((t^2/N)^{1/8})$ and explicit constant, and one with error $O(\sqrt{t/N})$ obtained from a dependency-graph bound of Chen and Shao.
+The cutoff concerns information that threshold tests can extract, not information as such: a parity invariant shows that for odd $N$ and even $t$ the two laws of $\delta_t$ have disjoint supports, so their total variation distance equals $1$ at all such times, while their Kolmogorov distance tends to $0$ beyond $t_N$.
+For fair markers and odd $N$ this exact memory is stroboscopic, present at even times and absent at odd times; the full colour configuration retains it exactly when the $2$-adic valuation of $t$ exceeds that of $N$; and for biased markers the positioned colours determine the whole history with high probability up to $t=o(N/\ln N)$. For $t_N\ll t=o(N)$, observation at any resolution $h_N$ with $Nh_N/\sqrt t\to\infty$ erases this memory.
+Since the dynamics is an isometry for the Hamming distance, the threshold involves no amplification of perturbations and is purely statistical.
+We compare the result with chaotic predictability horizons and with the cutoff phenomenon for Markov chains, and we report simulations that confirm both the predicted collapse and the parity separation.
+\end{abstract}
+
+\subjclass[2020]{82C05, 60F05, 37A60, 60J10}
+\keywords{Kac ring, macroscopic irreversibility, cutoff phenomenon, central limit theorem under local dependence, predictability}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+Macroscopic laws such as the Boltzmann equation or the equations of hydrodynamics forget the details of the microscopic state.
+Recent work has made this precise for hard-sphere gases on increasingly long time scales: from Lanford's short-time theorem \cite{Lan75} to the derivation of the Boltzmann equation for as long as its solution exists \cite{DHM24} and the subsequent passage to fluid equations \cite{DHM25}; fluctuations and large deviations around the Boltzmann limit were obtained in \cite{BGSS23}.
+A complementary and more elementary question is \emph{quantitative}: for a system of finite size $N$, after how much time can a macroscopic observation no longer be used, by the natural statistical procedures, to recover the macroscopic initial condition?
+Past that time a statistical (equilibrium) description is not only convenient but forced, since the observed signal is indistinguishable from noise at the scale of its fluctuations.
+We call this time the \emph{statistical threshold}.
+As we shall see, ``indistinguishable'' has to be qualified: in the model studied here, exact arithmetic properties of the observable can retain information that is invisible to any threshold test.
+
+Two mechanisms are usually invoked for such thresholds.
+The first is \emph{chaos}: an initial uncertainty $\epsilon$ grows like $\epsilon e^{\lambda t}$, giving a microscopic prediction horizon of order $\lambda^{-1}\ln(1/\epsilon)$.
+The second is the \emph{law of large numbers}: a macroscopic signal decaying like $e^{-\gamma t}$ is masked by fluctuations of order $N^{-1/2}$ after a time of order $(2\gamma)^{-1}\ln N$.
+The aim of this note is to isolate the second mechanism in a model where the first is absent, and to prove that the threshold it produces is \emph{sharp}.
+
+\subsection*{The model}
+Kac's ring model \cite{Kac56,Kac59} (see \cite{GO09} for a modern introduction) consists of $N$ sites on a circle, $\Z_N$, each carrying a ball that is white ($+1$) or black ($-1$).
+Some edges carry a marker.
+At each time step every ball moves one site clockwise, and changes colour if it crosses a marker.
+The dynamics is deterministic, reversible and $2N$-periodic, yet for a ``typical'' placement of markers with density $\mu$ the colour imbalance
+\[
+  \delta_t = \frac1N\sum_{i\in\Z_N}\eta_i(t)
+\]
+relaxes like $r^t\delta_0$, $r=1-2\mu$, over times much shorter than $N$.
+This is the toy version of Boltzmann's \emph{Stosszahlansatz}, and it is the standard illustration of how macroscopic irreversibility coexists with microscopic reversibility \cite{Kac59,Leb93,GO09}.
+Fluctuations of macroscopic paths at fixed times were recently studied by Hiura \cite{Hiu22}, who obtained a discrete Ornstein--Uhlenbeck description and a fluctuation relation.
+Here we study a different regime, in which $t$ grows with $N$ like $\ln N$.
+
+\subsection*{Main results}
+Let the markers be i.i.d.\ with probability $\mu\in(0,1)\setminus\{\tfrac12\}$, so that $0<|r|<1$.
+Consider two macroscopic hypotheses about the initial state, $H_+$: all balls white, and $H_-$: all balls black.
+An observer knows $N$ and $\mu$ but not the marker configuration, and observes $\delta_t$ only.
+Let $D_N(t)$ be the Kolmogorov distance between the laws of $\delta_t$ under $H_+$ and $H_-$; it is the largest advantage over random guessing of a threshold test (Remark~\ref{rem:tests}).
+Write $\Phi$ for the standard normal distribution function and
+\[
+  t_N=\frac{\ln N}{2\ln(1/|r|)},\qquad
+  \sigma_\infty^2=\frac{1+r^2}{1-r^2}.
+\]
+
+\begin{theorem}[Cutoff of macroscopic memory; informal version of Corollary~\ref{cor:cutoff}]\label{thm:main}
+Let $t=t(N)$ be integer valued.
+\begin{enumerate}
+  \item If $t-t_N\to-\infty$, then $D_N(t)\to1$.
+  \item For every $M\ge1$, $\displaystyle\sup_{t\in\Z,\ |t-t_N|\le M}\big|D_N(t)-g(t-t_N)\big|\to0$, where $g(s):=2\Phi\big(|r|^{s}/\sigma_\infty\big)-1$.
+  \item If $t-t_N\to+\infty$ and $t=o(N)$, then $D_N(t)\to0$.
+\end{enumerate}
+\end{theorem}
+
+Thus the memory of the macroscopic initial state that is accessible to threshold tests is lost abruptly, in a window of width $O(1)$ around $t_N$, in exact analogy with the cutoff phenomenon for Markov chains \cite{Dia96,LP17}.
+The ingredients are of independent interest:
+an exact formula for $\Var\delta_t$ valid for all $t\le N/2$ (Proposition~\ref{prop:moments}),
+a Berry--Esseen bound for $\delta_t$ with error $C(r)(t^2/N)^{1/8}$, uniform in $1\le t\le N/2$ (Theorem~\ref{thm:BE}),
+and a trajectory-wise statement: for a single typical ring, the sign of $r^t\delta_t$ reports the initial state correctly at all times up to $t_N-w$ with probability at least $1-C|r|^{2w}$ (Theorem~\ref{thm:quenched}).
+
+The restriction to threshold tests is essential.
+Because $\prod_iX_i^{(t)}=(\prod_j\varepsilon_j)^t$, the number of black balls started from the all-white state is even at every even time.
+For odd $N$ this makes the two laws of $\delta_t$ mutually singular at even times (Theorem~\ref{thm:parity}): a parity test identifies the initial state with certainty long after $t_N$, although the Kolmogorov distance has collapsed.
+The model therefore exhibits three distinct layers of memory: microscopic memory (the dynamics is reversible, so the full state $(\eta(t),\varepsilon)$ determines the initial state), exact macroscopic memory (carried by the arithmetic of $N\delta_t$), and threshold-accessible memory, which alone undergoes the cutoff.
+Two further results sharpen this picture.
+For fair markers ($\mu=\tfrac12$) and odd $N$ the exact memory is \emph{stroboscopic}: the total variation distance is exactly $1$ at even times and exactly $0$ at odd times (Proposition~\ref{prop:fair}).
+And coarse observation at the fluctuation scale $N^{-1/2}$ already erases all memory above $t_N$ (Proposition~\ref{prop:resolution}), while coarse observation at a finer scale need not (Example~\ref{ex:N5}).
+Finally, the exact constraints on the colour configuration are described completely by a rank formula over $\mathbb F_2$ (Proposition~\ref{prop:F2}), which yields a $2$-adic criterion for exact memory in the full colour configuration, explicit total variation distances for fair markers, and a reconstruction of the full history from positioned colours for biased markers (Corollary~\ref{cor:2adic}, Propositions~\ref{prop:fairB} and~\ref{prop:history}).
+
+\subsection*{Relation to other work}
+Cutoff for $n$-tuples of \emph{independent} exponentially converging processes, occurring at $(2\gamma)^{-1}\ln n$, was established by Ycart \cite{Yca99} and Barrera, Lachaud and Ycart \cite{BLY06}.
+The mechanism behind Theorem~\ref{thm:main} is the same signal-versus-$\sqrt N$ competition, but the Kac ring is not a product system: all balls share the same quenched markers, the terms of $\delta_t$ are $t$-dependent with $t\to\infty$, and the dynamics is deterministic.
+We also measure memory through a single macroscopic observable rather than through the full law of the microstate.
+De Bièvre and Parris \cite{DBP17} used concentration inequalities of Hoeffding type to prove that typical individual Kac rings, not only ensemble averages, follow Boltzmann's scenario; in particular \cite[Thm.~6.1]{DBP17} shows that typical rings enter and remain near equilibrium, with high probability, on time scales up to $N^\alpha$, $0<\alpha<1$.\footnote{The pinpoint references to \cite{DBP17} and \cite{Hiu22} in this paragraph were checked against the original texts in the final review.}
+That is a statement about individual trajectories of $\delta_t$ entering and remaining near equilibrium; it does not by itself imply that the laws of $\delta_t$ under two initial hypotheses become close, which is the question studied here.
+Our Theorem~\ref{thm:quenched} is a simple statement of their kind, tailored to the time scale $t_N$.
+Hiura and Sasa \cite{HS19} studied microscopic reversibility and macroscopic irreversibility in a Kac-type model from the viewpoint of algorithmic randomness.
+Variance computations for the Kac ring go back to Kac \cite{Kac59} (see also \cite{GO09}); the exact formula of Proposition~\ref{prop:moments} is not new, as it coincides with the equal-time case of the annealed covariance in \cite[\S3.3, Eq.~(3.16)]{Hiu22} for initial magnetisation $1$. We include a self-contained finite-$N$ proof because we use it uniformly in $t\le N/2$.
+To our knowledge the explicit cutoff profile for the distinguishability of two macroscopic initial states, and the separation between threshold-accessible and exact memory, have not been stated before; we have not carried out an exhaustive search of the literature.
+
+\subsection*{Organisation}
+Section~\ref{sec:model} sets up the model and computes the first two moments.
+Section~\ref{sec:BE} proves the uniform normal approximation.
+Section~\ref{sec:main} states and proves the cutoff, the trajectory-wise persistence result, and the results on exact memory, finite resolution and algebraic structure.
+Section~\ref{sec:num} reports simulations, and Section~\ref{sec:disc} discusses the physical meaning of $t_N$ and open problems.
+
+%=====================================================================
+\section{Model and exact moments}\label{sec:model}
+
+Fix $N\ge2$ and identify sites with $\Z_N$.
+Let $(\varepsilon_j)_{j\in\Z_N}$ be i.i.d.\ with $\PP(\varepsilon_j=-1)=\mu$ and $\PP(\varepsilon_j=+1)=1-\mu$; $\varepsilon_j=-1$ means that the edge from $j$ to $j+1$ carries a marker.
+Thus $\E\varepsilon_j=r:=1-2\mu$.
+The colours $\eta(t)\in\{\pm1\}^{\Z_N}$ evolve by
+\begin{equation}\label{eq:dyn}
+  \eta_{i+1}(t+1)=\varepsilon_i\,\eta_i(t),\qquad i\in\Z_N,\ t\ge0.
+\end{equation}
+
+\begin{lemma}\label{lem:rep}
+For $t\ge0$ and $i\in\Z_N$,
+$\eta_i(t)=\eta_{i-t}(0)\prod_{k=1}^{t}\varepsilon_{i-k}$, indices taken modulo $N$ (for $t>N$ the product runs over the sequence $i-1,\dots,i-t$, with repetitions).
+In particular, for $1\le t\le N$ and under $H_\pm$ (i.e.\ $\eta(0)\equiv\pm1$),
+\begin{equation}\label{eq:delta}
+  \delta_t^{\pm}=\pm\frac1N\sum_{i\in\Z_N}X_i^{(t)},\qquad
+  X_i^{(t)}:=\prod_{j\in W_i}\varepsilon_j,\quad W_i:=\{i-t,\dots,i-1\}\subset\Z_N ,
+\end{equation}
+where $W_i$ consists of $t$ distinct sites.
+\end{lemma}
+
+\begin{proof}
+Induction on $t$ using \eqref{eq:dyn}.
+For $t\le N$ the indices $i-1,\dots,i-t$ are distinct modulo $N$.
+\end{proof}
+
+\begin{proposition}[No amplification of perturbations]\label{prop:isometry}
+Fix the markers $\varepsilon$ and let $T_\varepsilon$ be the one-step map \eqref{eq:dyn}.
+For the Hamming distance $d_H(\eta,\xi)=\#\{i:\eta_i\ne\xi_i\}$,
+\[
+  d_H(T_\varepsilon^t\eta,T_\varepsilon^t\xi)=d_H(\eta,\xi)\qquad\text{for all }\eta,\xi\in\{\pm1\}^{\Z_N},\ t\ge0 .
+\]
+\end{proposition}
+
+\begin{proof}
+$(T_\varepsilon\eta)_{i+1}\ne(T_\varepsilon\xi)_{i+1}$ if and only if $\varepsilon_i\eta_i\ne\varepsilon_i\xi_i$, i.e.\ $\eta_i\ne\xi_i$, and $i\mapsto i+1$ is a bijection of $\Z_N$.
+Iterate.
+\end{proof}
+
+Thus a perturbation of the initial colours is neither amplified nor damped: in this sense the Kac dynamics has no sensitive dependence on initial conditions, and the threshold studied below is not produced by chaos.
+Note that $\delta^-_t=-\delta^+_t$ pathwise; in particular the law of $\delta_t^-$ is the reflection of the law of $\delta_t^+$.
+We write $\delta_t:=\delta_t^+$.
+
+\begin{remark}[Recurrence]\label{rem:recurrence}
+At $t=N$ every window is all of $\Z_N$, so $\delta_N=\Pi\,\delta_0$ with $\Pi=\prod_{j}\varepsilon_j$; at $t=2N$, $\delta_{2N}=\delta_0$.
+So the microscopic memory always returns (Poincaré recurrence); at $t=N$ the two hypotheses give $\delta_N=\pm\Pi$, whose laws are at total variation distance $|r|^N$.
+The probabilistic estimates below (Proposition~\ref{prop:moments}, Section~\ref{sec:BE}, Theorems~\ref{thm:memory}--\ref{thm:quenched} and Proposition~\ref{prop:resolution}) assume $t\le N/2$; the algebraic results (Theorem~\ref{thm:parity}, Propositions~\ref{prop:fair}, \ref{prop:F2}, \ref{prop:fairB}, \ref{prop:history} and Corollary~\ref{cor:2adic}) hold for all integers $t\ge1$, with windows counted with multiplicity when $t>N$.
+\end{remark}
+
+\begin{proposition}[Exact moments]\label{prop:moments}
+Let $1\le t\le N/2$.
+\begin{enumerate}
+  \item $\E\delta_t=r^t$.
+  \item For $i,k\in\Z_N$ at cyclic distance $d=\min(|i-k|,N-|i-k|)$,
+  \begin{equation}\label{eq:cov}
+    \Cov\big(X_i^{(t)},X_k^{(t)}\big)=r^{2\min(d,t)}-r^{2t}\ \ge 0 .
+  \end{equation}
+  \item $N\Var\delta_t=\sigma_t^2$, where
+  \begin{equation}\label{eq:sigma}
+    \sigma_t^2:=1+2\sum_{d=1}^{t-1}r^{2d}-(2t-1)\,r^{2t}=\sum_{k\in\Z_N}\Cov\big(X_i^{(t)},X_k^{(t)}\big)\quad\text{for every }i.
+  \end{equation}
+  \item If $0<|r|<1$, then $t\mapsto\sigma_t^2$ is strictly increasing, $\sigma_1^2=1-r^2$, and
+  \[
+    0<\sigma_\infty^2-\sigma_t^2\le\frac{(2t+1)\,r^{2t}}{1-r^2},\qquad \sigma_\infty^2=\frac{1+r^2}{1-r^2}.
+  \]
+  If $r=0$ (fair markers), then $\sigma_t^2=1$ for all $1\le t\le N/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $X_i^{(t)}$ is a product of $t$ independent variables of mean $r$.
+
+(2) Since $\varepsilon_j^2=1$, $X_i^{(t)}X_k^{(t)}=\prod_{j\in W_i\triangle W_k}\varepsilon_j$, whence $\E[X_iX_k]=r^{|W_i\triangle W_k|}$.
+Both windows are arcs of length $t\le N/2$ whose starting points are at cyclic distance $d\le N/2$.
+If $d<t$, the arcs overlap on one side only (the complementary gap has length $N-d\ge N/2\ge t$), so they share $t-d$ sites and $|W_i\triangle W_k|=2d$.
+If $d\ge t$, the arcs are disjoint (again because $N-d\ge t$), and $|W_i\triangle W_k|=2t$.
+Hence $|W_i\triangle W_k|=2\min(d,t)$, which gives \eqref{eq:cov}; non-negativity holds because $r^{2m}=|r|^{2m}$ is non-increasing in $m$.
+
+(3) By (2), only offsets with $d<t$ contribute.
+For fixed $i$ there is one $k$ with $d=0$ and exactly two with $d=m$ for each $1\le m\le t-1$ (since $t-1<N/2$).
+Thus $\sum_k\Cov(X_i,X_k)=(1-r^{2t})+2\sum_{m=1}^{t-1}(r^{2m}-r^{2t})$, which equals \eqref{eq:sigma}.
+Summing over $i$ and dividing by $N^2$ gives $\Var\delta_t=\sigma_t^2/N$.
+
+(4) A direct computation gives $\sigma_{t+1}^2-\sigma_t^2=(2t+1)\,r^{2t}(1-r^2)>0$.
+Letting $t\to\infty$ in \eqref{eq:sigma} gives $\sigma_\infty^2=1+2r^2/(1-r^2)$, and
+$\sigma_\infty^2-\sigma_t^2=2r^{2t}/(1-r^2)+(2t-1)r^{2t}\le(2t+1)r^{2t}/(1-r^2)$.
+\end{proof}
+
+%=====================================================================
+\section{Normal approximation uniformly in time}\label{sec:BE}
+
+Let $s_t:=\sqrt N\,\sigma_t$ and $S_t:=N(\delta_t-r^t)=\sum_i Y_i$ with $Y_i:=X_i^{(t)}-r^t$.
+Define
+\[
+  \Delta_N(t):=\sup_{x\in\R}\max\Big\{\big|\PP(S_t\le x s_t)-\Phi(x)\big|,\ \big|\PP(S_t<x s_t)-\Phi(x)\big|\Big\}.
+\]
+
+\begin{theorem}\label{thm:BE}
+For all $N\ge2$ and all integers $1\le t\le N/2$,
+\[
+  \Delta_N(t)\le\frac{7}{\sqrt{1-r^2}}\Big(\frac{t^2}{N}\Big)^{1/8}.
+\]
+\end{theorem}
+
+For fixed $t$ the central limit theorem for $m$-dependent sequences \cite{HR48}, or the Stein-method bounds of \cite{CS04}, would suffice; the point here is uniformity in $t$, which allows $t$ to grow like $\ln N$ (and in fact up to $o(\sqrt N)$).
+Theorem~\ref{thm:BE2} below improves the range to $o(N)$ at the price of an unspecified constant and an appeal to \cite{CS04}; Theorem~\ref{thm:BE} is kept because it is elementary and fully explicit.
+We give an elementary proof by Bernstein blocking, using only the classical Berry--Esseen inequality for independent, non-identically distributed summands: if $B_1,\dots,B_K$ are independent, centred, with $V=\sum_k\Var B_k>0$, then
+\begin{equation}\label{eq:BEclassical}
+  \sup_x\Big|\PP\Big(\textstyle\sum_kB_k\le x\sqrt V\Big)-\Phi(x)\Big|\le C_0\,\frac{\sum_k\E|B_k|^3}{V^{3/2}},\qquad C_0\le0.56,
+\end{equation}
+see \cite{She10}; further improvements are in \cite{She13}.
+We also use the elementary bound, valid for $\lambda\ge1$,
+\begin{equation}\label{eq:scale}
+  \sup_x|\Phi(\lambda x)-\Phi(x)|\le\frac{\lambda-1}{\sqrt{2\pi e}},
+\end{equation}
+which follows from the mean value theorem, $\Phi(\lambda x)-\Phi(x)=(\lambda-1)x\varphi(\xi)$ with $|\xi|\ge|x|$, and $\sup_x|x|\varphi(x)=(2\pi e)^{-1/2}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:BE}]
+Write $\rho:=t^2/N$ and $\sigma:=\sigma_t$; recall $\sigma\ge\sigma_1=\sqrt{1-r^2}$ by Proposition~\ref{prop:moments}(4).
+
+\emph{Step 0 (trivial range).}
+If $\rho>2^{-13}$ then $\rho^{1/8}>2^{-13/8}>0.3$, so $\Delta_N(t)\le1<4\rho^{1/8}$ and the claim holds since $\sigma_1\le1$.
+Assume from now on $\rho\le2^{-13}$, i.e.\ $N\ge2^{13}t^2\ge 2^{13}$.
+
+\emph{Step 1 (blocks).}
+Let $L:=\lceil t^{1/4}N^{3/8}\rceil$.
+Then $L\ge t^{1/4}(2^{13}t^2)^{3/8}\ge 2^{4}t$ and $L\le N^{1/2}+1$, so $L+t\le 2N^{1/2}+1\le N/4$.
+Let $K:=\lfloor N/(L+t)\rfloor\ge4$.
+Partition $\Z_N$ into consecutive arcs $I_1,J_1,I_2,J_2,\dots,I_K,J_K$ (in cyclic order) with $|I_k|=L$, $|J_k|=t$ for $k<K$, and $|J_K|=N-KL-(K-1)t\ge t$.
+Put $I=\bigcup I_k$, $J=\bigcup J_k$, $B_k=\sum_{i\in I_k}Y_i$, $B=\sum_kB_k$, $G=\sum_{i\in J}Y_i$, so that $S_t=B+G$.
+The gap fraction $u:=|J|/N$ satisfies, since $K(L+t)>N-(L+t)$,
+\[
+  |J|=N-K(L+t)+Kt<(L+t)+\frac{Nt}{L+t}\le 2L+\frac{Nt}{L},
+  \qquad\text{so}\qquad u\le\frac{2L}{N}+\frac tL .
+\]
+Here $t/L\le t^{3/4}N^{-3/8}=\rho^{3/8}$, and $2L/N\le 3N^{-1/2}\le3\rho^{1/2}=3\rho^{1/8}\cdot\rho^{3/8}\le\rho^{3/8}$, because $N^{-1}\le\rho$ and $3\rho^{1/8}\le3\cdot2^{-13/8}<1$.
+Hence
+\begin{equation}\label{eq:u}
+  u\le 2\rho^{3/8}\le 2\cdot2^{-39/8}<\tfrac14 .
+\end{equation}
+
+\emph{Step 2 (independence).}
+$Y_i$ is a function of $(\varepsilon_j)_{j\in W_i}$.
+If $I_k=\{a,\dots,a+L-1\}$, then $B_k$ depends only on $\varepsilon_j$ with $j\in\{a-t,\dots,a+L-2\}$.
+Consecutive arcs $I_k,I_{k+1}$ are separated by a gap of length at least $t$, so these index sets are pairwise disjoint (also across the gap $J_K$ that closes the circle).
+Hence $B_1,\dots,B_K$ are independent.
+
+\emph{Step 3 (variances).}
+Let $c_i:=\sum_k\Cov(Y_i,Y_k)=\sigma^2$ by \eqref{eq:sigma}.
+All covariances are non-negative by \eqref{eq:cov}, so
+\begin{align*}
+  V:=\Var B&=\sum_{i,k\in I}\Cov(Y_i,Y_k)\le\sum_{i\in I}c_i\le N\sigma^2,\\
+  V&\ge\sum_{i\in I}c_i-\sum_{i\in I,\,k\in J}\Cov(Y_i,Y_k)\ge|I|\sigma^2-\sum_{k\in J}c_k=(1-2u)N\sigma^2\ge\tfrac12N\sigma^2,\\
+  \Var G&\le\sum_{i\in J}c_i=uN\sigma^2 .
+\end{align*}
+
+\emph{Step 4 (Berry--Esseen for $B$).}
+Since $|Y_i|\le2$, $|B_k|\le2L$ and $\E|B_k|^3\le2L\,\Var B_k$.
+By \eqref{eq:BEclassical}, for all $x$ (and, letting $x'\uparrow x$, also with strict inequality),
+\[
+  \Big|\PP(B\le x\sqrt V)-\Phi(x)\Big|\le\beta:=\frac{2C_0L}{\sqrt V}\le\frac{2\sqrt2\,C_0L}{\sigma\sqrt N}.
+\]
+As $L/\sqrt N\le t^{1/4}N^{-1/8}+N^{-1/2}\le 2\rho^{1/8}$, we get $\beta\le 4\sqrt2\,C_0\rho^{1/8}/\sigma_1\le 3.2\,\rho^{1/8}/\sigma_1$.
+
+\emph{Step 5 (adding the gaps).}
+Let $a>0$ and $\lambda:=s_t/\sqrt V\ge1$.
+By Chebyshev, $\PP(|G|>a)\le uN\sigma^2/a^2$.
+Hence
+\[
+  \PP(S_t\le xs_t)\le\PP(B\le xs_t+a)+\PP(|G|>a)\le\Phi\Big(\lambda x+\frac a{\sqrt V}\Big)+\beta+\frac{uN\sigma^2}{a^2},
+\]
+and similarly $\PP(S_t\le xs_t)\ge\Phi(\lambda x-a/\sqrt V)-\beta-uN\sigma^2/a^2$; the same bounds hold for $\PP(S_t<xs_t)$.
+Now $|\Phi(\lambda x\pm a/\sqrt V)-\Phi(\lambda x)|\le a/\sqrt{2\pi V}$, and by \eqref{eq:scale} $|\Phi(\lambda x)-\Phi(x)|\le(\lambda-1)/\sqrt{2\pi e}$, where $\lambda-1\le\lambda^2-1\le(1-2u)^{-1}-1\le4u$ by \eqref{eq:u}.
+Choose $a:=\sigma\sqrt N\,u^{1/3}$.
+Using $V\ge N\sigma^2/2$,
+\[
+  \Delta_N(t)\le\beta+u^{1/3}+\frac{u^{1/3}}{\sqrt\pi}+\frac{4u}{\sqrt{2\pi e}} .
+\]
+By \eqref{eq:u}, $u^{1/3}\le2^{1/3}\rho^{1/8}\le1.26\,\rho^{1/8}$ and $u\le2\rho^{3/8}\le2\cdot2^{-13/4}\rho^{1/8}\le0.3\,\rho^{1/8}$.
+Therefore
+\[
+  \Delta_N(t)\le\Big(\frac{3.2}{\sigma_1}+1.26\Big(1+\frac1{\sqrt\pi}\Big)+0.3\Big)\rho^{1/8}\le\frac{7}{\sigma_1}\,\rho^{1/8},
+\]
+using $\sigma_1\le1$.
+Together with Step~0 this proves the theorem.
+\end{proof}
+
+\subsection{A sharper bound via dependency graphs}
+
+We use the following form of the Berry--Esseen bound for dependency graphs \cite[Theorem~2.7]{CS04}.\footnote{The theorem number and the form of the bound were checked against \cite{CS04} in the final review. Any bound of the form below, with a constant depending only on the maximal degree, suffices for Theorem~\ref{thm:BE2}.}
+A graph on the index set $V$ is a \emph{dependency graph} for $(Z_j)_{j\in V}$ if, for any disjoint $A,B\subset V$ with no edge between $A$ and $B$, the families $(Z_j)_{j\in A}$ and $(Z_j)_{j\in B}$ are independent.
+
+\begin{lemma}\label{lem:CS}
+For every $D\ge1$ there is $C_D<\infty$ such that the following holds.
+Let $(Z_j)_{j\in V}$, $|V|=K$, be centred, with $\Var\sum_jZ_j=1$ and $\E|Z_j|^3\le\theta^3$ for all $j$, and with a dependency graph of maximal degree at most $D$. Then $\sup_x|\PP(\sum_jZ_j\le x)-\Phi(x)|\le C_D\,K\theta^3$.
+\end{lemma}
+
+\begin{lemma}[Fourth moments of block sums]\label{lem:fourth}
+Let $0<|r|<1$, $1\le t\le N/2$, and let $I\subset\Z_N$ be an arc of length $L\le t$. Then $U_I:=\sum_{i\in I}X_i^{(t)}$ satisfies
+\[
+  \E U_I^4\le\frac{24\,L^2}{(1-r^2)^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Label $I$ by consecutive integers and let $i_1\le i_2\le i_3\le i_4$ in $I$, so $i_4-i_1<t$.
+As in the proof of Proposition~\ref{prop:moments}, $X_{i_1}X_{i_2}$ is the product of $\varepsilon_j$ over $[i_1-t,i_2-t)\cup[i_1,i_2)$, and $X_{i_3}X_{i_4}$ over $[i_3-t,i_4-t)\cup[i_3,i_4)$.
+These four integer intervals are pairwise disjoint: the only non-obvious case is $[i_3-t,i_4-t)$ versus $[i_1,i_2)$, which are disjoint because $i_4-t<i_1$.
+All of them lie in $[i_1-t,i_4)$, of length less than $2t\le N$, so distinct integers are distinct sites of $\Z_N$.
+Hence $\E[X_{i_1}X_{i_2}X_{i_3}X_{i_4}]=r^{2(i_2-i_1)+2(i_4-i_3)}\ge0$.
+Each ordered quadruple is a permutation of a sorted one, and each sorted quadruple arises from at most $4!$ ordered ones, so
+\[
+  \E U_I^4\le24\sum_{i_1,i_3\in I}\ \sum_{a,b\ge0}r^{2a}r^{2b}=\frac{24L^2}{(1-r^2)^2},
+\]
+where we fixed $i_1,i_3$, put $a=i_2-i_1$, $b=i_4-i_3$, and dropped the constraints $i_2\le i_3$, $i_4\in I$.
+\end{proof}
+
+\begin{theorem}\label{thm:BE2}
+Let $0<|r|<1$. There is $C(r)<\infty$ such that for all $N\ge2$ and $1\le t\le N/2$,
+\[
+  \Delta_N(t)\le C(r)\sqrt{t/N}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $K=\lfloor N/t\rfloor\ge2$ and cut $\Z_N$ into consecutive arcs $J_1,\dots,J_K$ of length $t$, except $|J_K|=t+(N-Kt)\le2t-1$.
+Let $B_j=\sum_{i\in J_j}Y_i$ and $Z_j=B_j/s_t$, so that $\sum_jZ_j=S_t/s_t$ has variance $1$.
+For $i\in J_j$ the window $W_i$ lies in $J_{j-1}\cup J_j$ (indices of blocks mod $K$), because $|J_{j-1}|\ge t$.
+Hence the cycle graph on $\{1,\dots,K\}$ (a single edge if $K=2$) is a dependency graph for $(Z_j)$, of maximal degree at most $2$.
+Split $J_j$ into at most two arcs of length at most $t$; by Lemma~\ref{lem:fourth} and Minkowski's inequality, $\|\sum_{i\in J_j}X_i\|_4\le2\cdot24^{1/4}\sqrt t/\sqrt{1-r^2}$, and $\|B_j\|_4\le2\|\sum_{i\in J_j}X_i\|_4$ since $|\E\sum_{i\in J_j}X_i|\le\|\sum_{i\in J_j}X_i\|_4$.
+Therefore $\E|Z_j|^3\le\|B_j\|_4^3/s_t^3\le C_1(r)\,(t/N)^{3/2}$, using $s_t\ge\sqrt{N(1-r^2)}$.
+Lemma~\ref{lem:CS} with $D=2$ and $K\le N/t$ gives $\sup_x|\PP(S_t\le xs_t)-\Phi(x)|\le C_2C_1(r)(N/t)(t/N)^{3/2}=C(r)\sqrt{t/N}$.
+The bound for $\PP(S_t<xs_t)$ follows by taking left limits.
+\end{proof}
+
+%=====================================================================
+\section{Cutoff of macroscopic memory}\label{sec:main}
+
+\begin{definition}
+Let $F_t^\pm(z):=\PP(\delta_t^\pm\le z)$. The \emph{macroscopic memory} at time $t$ is
+\[
+  D_N(t):=\dK\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)=\sup_{z\in\R}\big|F_t^+(z)-F_t^-(z)\big|.
+\]
+\end{definition}
+
+\begin{remark}[Operational meaning]\label{rem:tests}
+A threshold test decides $H_-$ when $\delta_t\le z$ (or, with the opposite orientation, when $\delta_t>z$).
+We call $\PP_{H_-}(\text{decide }H_-)-\PP_{H_+}(\text{decide }H_-)$ the \emph{normalised advantage} of a test; under a uniform prior it equals $2\big(\PP(\text{correct decision})-\tfrac12\big)$.
+For threshold tests it is $\pm(F_t^-(z)-F_t^+(z))$, so $D_N(t)$ is the largest normalised advantage achievable by threshold tests, and $(1-D_N(t))/2$ is the smallest Bayes error among them under a uniform prior.
+Since $\dTV\ge\dK$, the lower bounds below also hold for the total variation distance, i.e.\ for arbitrary tests.
+\end{remark}
+
+\begin{theorem}[Memory below $t_N$]\label{thm:memory}
+For all integers $1\le t\le N/2$,
+\[
+  \dTV\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)\ \ge\ D_N(t)\ \ge\ 1-\frac{2\sigma_t^2}{N\,r^{2t}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $m=r^t$ and suppose $m>0$ (the case $m<0$ is symmetric).
+By Chebyshev and Proposition~\ref{prop:moments}, $\PP(\delta_t\le0)\le\PP(|\delta_t-m|\ge m)\le\sigma_t^2/(Nm^2)$.
+Since $\delta^-_t=-\delta_t$, $F_t^-(0)=\PP(\delta_t\ge0)\ge1-\sigma_t^2/(Nm^2)$.
+Hence $D_N(t)\ge F_t^-(0)-F_t^+(0)\ge1-2\sigma_t^2/(Nm^2)$.
+\end{proof}
+
+\begin{theorem}[Profile]\label{thm:profile}
+For all integers $1\le t\le N/2$,
+\[
+  \Big|D_N(t)-\Big(2\Phi\Big(\frac{\sqrt N\,|r|^t}{\sigma_t}\Big)-1\Big)\Big|\le2\Delta_N(t)\le\min\Big\{\frac{14}{\sqrt{1-r^2}}\Big(\frac{t^2}{N}\Big)^{1/8},\ 2C(r)\sqrt{\frac tN}\Big\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $m=r^t$ and $\alpha=\sqrt N/\sigma_t$.
+Since $\delta_t=m+S_t/N$ and $S_t/s_t=\alpha(\delta_t-m)$, the definition of $\Delta_N(t)$ gives
+$F_t^+(z)=\Phi(\alpha(z-m))+e_1$ with $|e_1|\le\Delta_N(t)$.
+Next, $F_t^-(z)=\PP(\delta_t\ge-z)=1-\PP(\delta_t<-z)=1-\Phi(\alpha(-z-m))+e_2=\Phi(\alpha(z+m))+e_2$ with $|e_2|\le\Delta_N(t)$.
+Hence $F_t^+(z)-F_t^-(z)=\Phi(\alpha(z-m))-\Phi(\alpha(z+m))+e_1-e_2$.
+The function $z\mapsto|\Phi(\alpha(z-m))-\Phi(\alpha(z+m))|$ is maximised at $z=0$, by symmetry and unimodality of the Gaussian density, where it equals $2\Phi(\alpha|m|)-1$.
+Taking suprema gives the first inequality; the second is Theorems~\ref{thm:BE} and~\ref{thm:BE2}.
+\end{proof}
+
+\begin{corollary}[Cutoff]\label{cor:cutoff}
+Let $t_N=\ln N/(2\ln(1/|r|))$ and let $t=t(N)\in\{1,\dots,\lfloor N/2\rfloor\}$.
+\begin{enumerate}
+  \item If $t-t_N\le -w$ with $w\ge0$, then $D_N(t)\ge1-2\sigma_\infty^2|r|^{2w}$.
+  \item For every $M\ge1$ (so that the set of admissible integers $t$ is non-empty), with $g(s)=2\Phi(|r|^s/\sigma_\infty)-1$,
+  \[
+    \lim_{N\to\infty}\ \sup_{t\in\Z,\ |t-t_N|\le M}\big|D_N(t)-g(t-t_N)\big|=0 .
+  \]
+  \item For every $\kappa\in(0,\tfrac12)$ and $w\ge0$,
+  \[
+    \sup_{t_N+w\le t\le N^{1/2-\kappa}}D_N(t)\le\sqrt{\frac2\pi}\,\frac{|r|^{w}}{\sqrt{1-r^2}}+\frac{14}{\sqrt{1-r^2}}N^{-\kappa/4}.
+  \]
+  \item More generally, for all $1\le t\le N/2$,
+  \[
+    D_N(t)\le\sqrt{\frac2\pi}\,\frac{|r|^{t-t_N}}{\sqrt{1-r^2}}+\min\Big\{\frac{14}{\sqrt{1-r^2}}\Big(\frac{t^2}{N}\Big)^{1/8},\ 2C(r)\sqrt{\frac tN}\Big\};
+  \]
+  in particular $D_N(t)\to0$ whenever $t-t_N\to+\infty$ and $t=o(N)$.
+\end{enumerate}
+In particular the family $(D_N)$ exhibits a cutoff at $t_N$ with window of order one.
+\end{corollary}
+
+\begin{proof}
+Note that $N|r|^{2t}=|r|^{2(t-t_N)}$, i.e.\ $\sqrt N|r|^t=|r|^{t-t_N}$.
+(1) follows from Theorem~\ref{thm:memory} and $\sigma_t\le\sigma_\infty$.
+(2) For $|t-t_N|\le M$ we have $t\ge t_N-M\to\infty$ and $t\le t_N+M=O(\ln N)$, uniformly in $t$.
+Hence $\sup\Delta_N(t)\to0$ by Theorem~\ref{thm:BE}, and $\sup|\sigma_t-\sigma_\infty|\to0$ by Proposition~\ref{prop:moments}(4).
+With $y=|r|^{t-t_N}\le|r|^{-M}$, the mean value theorem gives $|2\Phi(y/\sigma_t)-2\Phi(y/\sigma_\infty)|\le\sqrt{2/\pi}\,y\,|\sigma_\infty-\sigma_t|/(\sigma_t\sigma_\infty)$, which tends to $0$ uniformly.
+Apply Theorem~\ref{thm:profile}.
+(4) Use Theorem~\ref{thm:profile}, $2\Phi(y)-1\le y\sqrt{2/\pi}$ and $\sigma_t\ge\sqrt{1-r^2}$.
+(3) follows from (4), since $(t^2/N)^{1/8}\le N^{-\kappa/4}$ for $t\le N^{1/2-\kappa}$.
+\end{proof}
+
+The next result concerns a single realisation of the markers and the whole trajectory up to time $t_N-w$, rather than the law of $\delta_t$ at one fixed time.
+
+\begin{theorem}[Persistence along a single trajectory]\label{thm:quenched}
+For every integer $1\le T\le N/2$,
+\[
+  \PP\Big(\big|\delta_t-r^t\big|<\tfrac12|r|^t\ \text{for all }1\le t\le T\Big)\ \ge\ 1-\frac{4\sigma_\infty^2}{1-r^2}\,\frac{|r|^{-2T}}{N}.
+\]
+In particular, if $T\le t_N-w$, this probability is at least $1-4\sigma_\infty^2|r|^{2w}/(1-r^2)$, and on this event $\operatorname{sign}(r^t\delta_t)=+1$ for all $t\le T$, so the sign of the macroscopic observable identifies the initial state at every such time.
+\end{theorem}
+
+\begin{proof}
+By Chebyshev and a union bound, the complementary probability is at most
+\[
+  \sum_{t=1}^T\frac{4\sigma_t^2}{Nr^{2t}}\le\frac{4\sigma_\infty^2}{N}\sum_{t=1}^Tx^t,\qquad x=|r|^{-2}>1,
+\]
+and $\sum_{t=1}^Tx^t\le x^T/(1-x^{-1})=|r|^{-2T}/(1-r^2)$.
+If $T\le t_N-w$ then $|r|^{-2T}\le|r|^{-2t_N}|r|^{2w}=N|r|^{2w}$.
+\end{proof}
+
+\subsection{Exact memory: a parity invariant}
+
+Theorem~\ref{thm:memory} bounds the total variation distance from below, and it is natural to ask whether $\dTV$ also collapses above $t_N$.
+It does not, at least not in general.
+
+\begin{theorem}[Parity separation]\label{thm:parity}
+Let $t\ge1$, $\Pi:=\prod_{j\in\Z_N}\varepsilon_j$, and let $H\in\{\pm1\}$ denote the initial colour, so that $\eta_i(t)=H\prod_{k=1}^t\varepsilon_{i-k}$.
+\begin{enumerate}
+  \item $Q_t:=\prod_{i\in\Z_N}\eta_i(t)=H^N\,\Pi^t=(-1)^{B_t}$, where $B_t$ is the number of black balls at time $t$. In particular, under $H_+$, $(-1)^{B_t}=\Pi^t$.
+  \item If $t$ is even and $N$ is odd, then almost surely $N\delta_t^+\equiv N\pmod 4$ and $N\delta_t^-\equiv N+2\pmod 4$.
+  Hence $\mathcal L(\delta_t^+)$ and $\mathcal L(\delta_t^-)$ are mutually singular,
+  \[
+    \dTV\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)=1,
+  \]
+  and, under a uniform prior on $\{H_+,H_-\}$, the mutual information between the hypothesis and $\delta_t$ equals $\ln2$ (one bit).
+  \item If $N$ is even, $N\delta_t^+\equiv N\delta_t^-\pmod 4$ pathwise, so the residue modulo $4$ carries no information. If $t$ and $N$ are odd, the test that decides $H_+$ when $N\delta_t\equiv N\pmod4$ has normalised advantage exactly $r^N$; choosing the orientation according to the sign of $r^N$ gives $|r|^N$, which is the total variation distance between the laws of $Q_t$ under the two hypotheses.
+  \item If $t$ and $N$ are odd, then $Q_t=H\Pi$ is the output of a binary symmetric channel with input $H$ and crossover probability $p_N=(1-r^N)/2$. Under a uniform prior, in bits,
+  \[
+    I(H;Q_t)=1-h_2(p_N)=\frac{r^{2N}}{2\ln2}+O(r^{4N}),\qquad h_2(p)=-p\log_2p-(1-p)\log_2(1-p),
+  \]
+  and $I(H;\delta_t)\ge I(H;Q_t)$ by the data processing inequality.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:rep}, $Q_t=H^N\prod_{i}\prod_{k=1}^t\varepsilon_{i-k}$.
+For fixed $j$ and each $k\in\{1,\dots,t\}$ there is exactly one $i$ with $i-k\equiv j$, so $\varepsilon_j$ occurs exactly $t$ times in the double product, which therefore equals $\Pi^t$.
+Clearly $\prod_i\eta_i(t)=(-1)^{B_t}$.
+
+(2) If $t$ is even, $\Pi^t=1$, so $B_t$ is even and $N\delta^+_t=N-2B_t\equiv N\pmod4$.
+Since $\delta^-_t=-\delta^+_t$, $N\delta^-_t\equiv-N\pmod4$, and $-N\equiv N+2\pmod4$ when $N$ is odd.
+The two laws are carried by disjoint sets, so $\dTV=1$; the hypothesis is a deterministic function of $\delta_t$, so the mutual information equals the entropy $\ln2$ of the hypothesis.
+
+(3) $N\delta_t^+-N\delta_t^-=2N\delta_t^+=2N-4B_t$, which is divisible by $4$ when $N$ is even.
+If $t$ and $N$ are odd, $(-1)^{B_t}=\Pi$, so $\PP_{H_+}(N\delta_t\equiv N)=\PP(\Pi=1)=(1+r^N)/2$.
+Under $H_-$, $N\delta_t^-=2B_t-N\equiv N\pmod 4$ if and only if $B_t$ is odd, which has probability $(1-r^N)/2$.
+The normalised advantage is the difference of these, $r^N$; reversing the orientation gives $-r^N$.
+The laws of $Q_t=H\Pi$ under $H_\pm$ are $\pm1$-valued with means $\pm r^N$, so their total variation distance is $|r|^N$.
+
+(4) Given $H$, $Q_t=H\Pi$ equals $H$ with probability $(1+r^N)/2$, independently of $H$; this is a binary symmetric channel, whose mutual information under uniform input is $1-h_2(p_N)$.
+The expansion follows from $h_2(\tfrac12-x)=1-\frac{2x^2}{\ln2}+O(x^4)$ with $x=r^N/2$.
+Since $Q_t$ is a function of $\delta_t$ (via $B_t=N(1-\delta_t)/2$), the data processing inequality applies.
+\end{proof}
+
+Part~(4) concerns only the parity of $B_t$. For biased markers and odd $t$, the total variation distance between the full laws of $\delta^\pm_t$ need not be small at finite $N$: exact enumeration for $N=9$, $\mu=0.2$ gives $\dTV=0.961$, $0.381$, $0.644$, $0.575$ at $t=1,3,5,7$. Its behaviour as $N\to\infty$ is open (Question~\ref{q:tv}).
+For fair markers the picture is exact.
+
+\begin{proposition}[Fair markers: stroboscopic memory]\label{prop:fair}
+Let $\mu=\tfrac12$ (so $r=0$) and $t\ge0$.
+\begin{enumerate}
+  \item For every $N$ and every odd $t$, the full colour configurations $\eta^+(t)$ and $\eta^-(t)$ have the same law; in particular $\mathcal L(\delta^+_t)=\mathcal L(\delta^-_t)$.
+  \item If $N$ is odd, then
+  \[
+    \dTV\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)=\begin{cases}1,& t\text{ even},\\ 0,& t\text{ odd},\end{cases}
+  \]
+  and under a uniform prior $I(H;\delta_t)$ alternates between $1$ and $0$ bits.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $R(\varepsilon)=-\varepsilon$. The product measure with $\mu=\tfrac12$ is invariant under $R$, and $\prod_{k=1}^t(R\varepsilon)_{i-k}=(-1)^t\prod_{k=1}^t\varepsilon_{i-k}$. For odd $t$ this gives $\eta^+(t)(R\varepsilon)=\eta^-(t)(\varepsilon)$, so the two laws coincide.
+(2) Even $t$: Theorem~\ref{thm:parity}(2), whose proof uses only $Q_t=H^N\Pi^t$ and therefore holds for all even $t$, including $t=0$ and $t>N$. Odd $t$: part (1). The mutual information is $1$ bit when $H$ is a function of $\delta_t$ and $0$ when $\delta_t$ is independent of $H$.
+\end{proof}
+
+Exact enumeration of all marker configurations for $N\in\{5,7,9\}$ and $0\le t\le 2N+1$ confirms the alternation.
+
+\begin{remark}[Reversibility, hidden state and data processing]\label{rem:dpi}
+Proposition~\ref{prop:fair} shows that $I(H;\delta_{t+1})$ can exceed $I(H;\delta_t)$, so in general $H$, $\delta_t$, $\delta_{t+1}$ do not form a Markov chain in this order: the macroscopic observations at successive times are different projections of the full state $S_t=(\eta(t),\varepsilon)$, which evolves reversibly, and not successive processings of one another.
+Proposition~\ref{prop:fair}(1) also shows that, when the markers are unknown, even the complete colour configuration $\eta(t)$ can carry no information about $H$.
+Statements that microscopic memory is never lost should therefore be read as statements about the full state $(\eta(t),\varepsilon)$, or about an observer who knows the markers.
+Non-Markovianity of the annealed Gaussian fluctuation process for non-equilibrium initial conditions is discussed in \cite{Hiu22}; Proposition~\ref{prop:fair} is a finite-$N$, information-theoretic instance of a related phenomenon.
+\end{remark}
+
+\begin{corollary}[Threshold memory versus exact memory]\label{cor:separation}
+Let $N\to\infty$ along odd integers and let $t=t(N)$ be even with $t-t_N\to+\infty$ and $t=o(N)$; for example $t=2\lfloor N^{1/4}/2\rfloor$.
+Then
+\[
+  \dK\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)\to0
+  \qquad\text{while}\qquad
+  \dTV\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)=1\ \text{for every }N .
+\]
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:cutoff}(4) and Theorem~\ref{thm:parity}(2).
+\end{proof}
+
+\subsection{Finite resolution}
+
+An observer who can only read $\delta_t$ to a finite resolution $h$ sees $Y=\lfloor\delta_t/h\rfloor$.
+Quantising $\delta_t$ with cells wider than its lattice spacing $2/N$ does not by itself remove the parity information at finite $N$.
+
+\begin{example}\label{ex:N5}
+Let $N=5$, $t=2$, $0<\mu<1$ and $h=3/N$, so that $Y=\lfloor N\delta_t/3\rfloor$.
+Under $H_+$, $B_2$ is the number of sign changes of the cyclic sequence $\varepsilon$, which takes each value $0,2,4$ with positive probability, so $N\delta^+_2\in\{5,1,-3\}$ and $Y\in\{1,0,-1\}$.
+Under $H_-$, $N\delta^-_2\in\{-5,-1,3\}$ and $Y\in\{-2,-1,1\}$.
+Thus $Y=0$ identifies $H_+$ and $Y=-2$ identifies $H_-$, although $h>2/N$.
+\end{example}
+
+Comparing each hypothesis separately with a Gaussian, however, controls the total variation distance at much finer resolutions.
+
+\begin{proposition}[Resolution-dependent memory]\label{prop:resolution}
+Let $0<|r|<1$, $h_N>0$, $Y^\pm_N=\lfloor\delta^\pm_t/h_N\rfloor$, and let $t=t(N)\le N/2$ satisfy $t-t_N\to+\infty$, $\Delta_N(t)\to0$ and $\Delta_N(t)/(h_N\sqrt N)\to0$. Then
+\[
+  \dTV\big(\mathcal L(Y^+_N),\mathcal L(Y^-_N)\big)\to0 .
+\]
+By Theorem~\ref{thm:BE2}, the hypotheses hold whenever $t-t_N\to+\infty$, $t=o(N)$ and $Nh_N/\sqrt t\to\infty$; for $t=O(\ln N)$ it suffices that $h_N\gg\sqrt{\ln N}/N$.
+\end{proposition}
+
+\begin{proof}
+Let $P^\pm=\mathcal L(\delta^\pm_t)$, $G^\pm=\mathcal N(\pm r^t,\sigma_t^2/N)$, and let $Q$ denote the push-forward under $x\mapsto\lfloor x/h_N\rfloor$. Then
+\[
+  \dTV(QP^+,QP^-)\le\dTV(QP^+,QG^+)+\dTV(QG^+,QG^-)+\dTV(QG^-,QP^-).
+\]
+The middle term is at most $\dTV(G^+,G^-)=2\Phi(\sqrt N|r|^t/\sigma_t)-1\to0$.
+For the first term, $\dK(P^+,G^+)\le\Delta_N(t)$ by definition, also for left limits, so each cell $[kh_N,(k+1)h_N)$ has $|P^+(\text{cell})-G^+(\text{cell})|\le2\Delta_N(t)$.
+By Proposition~\ref{prop:moments}, $N\E[(\delta^+_t)^2]=|r|^{2(t-t_N)}+\sigma_t^2\le C(r)$, and the same holds for $G^+$.
+Fix $R>0$. At most $2R/(h_N\sqrt N)+2$ cells meet $[-R/\sqrt N,R/\sqrt N]$, and the rest carry mass at most $C(r)/R^2$ under $P^+$ and under $G^+$, by Chebyshev. Hence
+\[
+  \dTV(QP^+,QG^+)\le\Big(\frac{2R}{h_N\sqrt N}+2\Big)\Delta_N(t)+\frac{C(r)}{R^2},
+\]
+and likewise for the third term. Let $N\to\infty$ and then $R\to\infty$.
+For the last statement, $\Delta_N(t)/(h_N\sqrt N)\le C(r)\sqrt t/(Nh_N)$ by Theorem~\ref{thm:BE2}.
+\end{proof}
+
+Under a uniform prior, $\dTV\to0$ also forces the mutual information between the hypothesis and $Y_N$ to vanish. Whether every resolution with $Nh_N\to\infty$ suffices remains open (Question~\ref{q:tv}).
+
+\subsection{Algebraic structure over $\mathbb F_2$}
+
+Write $b_j=(1-\varepsilon_j)/2$ and, under $H_+$, $c_i=(1-\eta_i(t))/2$, both in $\mathbb F_2$.
+Then $c=A_tb$ with $A_t=P+P^2+\dots+P^t$, where $(Pb)_i=b_{i-1}$ is the cyclic shift.
+
+\begin{proposition}[Kernel, rank and image]\label{prop:F2}
+Let $t\ge1$, $g=\gcd(N,t)$ and $q=t/g$. Then
+\[
+  \dim\ker A_t=\begin{cases}g,&q\text{ even},\\ g-1,&q\text{ odd},\end{cases}\qquad
+  \operatorname{rank}A_t=\begin{cases}N-g,&q\text{ even},\\ N-g+1,&q\text{ odd}.\end{cases}
+\]
+Moreover, with the class parities $p_j(c)=\sum_{i\equiv j\ (\mathrm{mod}\ g)}c_i$, $0\le j<g$, the image of $A_t$ is $\{c:p_0(c)=\dots=p_{g-1}(c)=0\}$ if $q$ is even and $\{c:p_0(c)=\dots=p_{g-1}(c)\}$ if $q$ is odd.
+\end{proposition}
+
+\begin{proof}
+$(A_tb)_{i+1}-(A_tb)_i=b_i-b_{i-t}$. Hence $A_tb=0$ forces $b_i=b_{i-t}$ for all $i$, i.e.\ $b$ has period $g$; then each window of length $t$ contains each residue class mod $g$ exactly $q$ times, so $(A_tb)_i=q\sum_{j<g}b_j$, and the kernel consists of the $g$-periodic $b$ with $q\sum_{j<g}b_j=0$. This gives the kernel dimension and, by rank--nullity, the rank.
+For the image: counted with multiplicity, $b_k$ occurs in $(A_tb)_i$ for the $t$ indices $i=k+1,\dots,k+t$ (mod $N$; for $t>N$ these are not distinct), and this list meets each residue class mod $g$ exactly $q$ times; hence $p_j(A_tb)=q\sum_kb_k$ for every $j$. So the image lies in the stated subspace, whose dimension is $N-g$ (if $q$ is even) or $N-g+1$ (if $q$ is odd), equal to the rank.
+\end{proof}
+
+We verified the rank formula for all $2\le N\le16$, $1\le t\le2N$, and the image description by exhaustive enumeration for $N\le12$.
+The global invariant of Theorem~\ref{thm:parity}(1) is the case $\sum_jp_j(c)=B_t\bmod2$.
+Since $\delta_t$ sees $c$ only through its Hamming weight $B_t$, the global observable cannot read the class parities directly, although they may still constrain its law and support (for instance $B_t^+\le N-g$ in Proposition~\ref{prop:fairB}); hence Proposition~\ref{prop:F2} does not by itself settle Question~\ref{q:tv}(a); for biased markers the law of $b$, and hence of $c$, is moreover not uniform on the image.
+
+Write $c^+=A_tb$ and $c^-=A_tb+\mathbf 1$ for the colours under $H_\pm$, $V_t=\operatorname{Im}A_t$, $m=N/g$, and let $v_2$ denote the $2$-adic valuation.
+
+\begin{corollary}[A $2$-adic criterion]\label{cor:2adic}
+Let $t\ge1$. Then $\mathbf 1\notin V_t$ if and only if $q$ is even, if and only if $v_2(t)>v_2(N)$.
+\begin{enumerate}
+  \item If $v_2(t)>v_2(N)$, then for every $0<\mu<1$ and every $j$, $p_j(c^+)=0$ and $p_j(c^-)=1$ almost surely. Thus the parity of the number of black balls on any single residue class mod $g$ identifies the initial state with certainty.
+  \item If $\mu=\tfrac12$, then $\dTV(\mathcal L(c^+),\mathcal L(c^-))$ equals $0$ if $v_2(t)\le v_2(N)$ and $1$ if $v_2(t)>v_2(N)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+$p_j(\mathbf 1)=m\bmod2$, and $\gcd(m,q)=1$. If $q$ is even then $m$ is odd, so $p_j(\mathbf 1)=1$ for all $j$ and $\mathbf 1\notin V_t$; if $q$ is odd, all $p_j(\mathbf 1)$ are equal and $\mathbf 1\in V_t$. Since $v_2(g)=\min\{v_2(N),v_2(t)\}$, $q$ is even if and only if $v_2(t)>v_2(N)$.
+(1) For $q$ even, $p_j(c^+)=0$ by Proposition~\ref{prop:F2}, and $p_j(c^-)=p_j(\mathbf 1)=1$.
+(2) For $\mu=\tfrac12$, $b$ is uniform on $\mathbb F_2^N$, and all non-empty fibres of the linear map $A_t$ have the same size, so $c^+$ is uniform on $V_t$ and $c^-$ uniform on $\mathbf 1+V_t$. These cosets coincide if $\mathbf 1\in V_t$ and are disjoint otherwise.
+\end{proof}
+
+For example, with $N=10000$ and $t=32$ we have $g=16$: the global parity carries no information (Theorem~\ref{thm:parity}(3)), but the parity of each of the $16$ sublattices of $625$ sites carries one full bit. For fair markers and odd $N$, Corollary~\ref{cor:2adic}(2) agrees with Proposition~\ref{prop:fair}, which concerns $\delta_t$ rather than the full colours; for general $N$ the full colours are informative exactly at the times $t$ with $v_2(t)>v_2(N)$.
+
+\begin{proposition}[Global observable: supports and fair markers]\label{prop:fairB}
+Let $0<\mu<1$. Items (1) and (2) assume that $q=t/g$ is even, so that $m$ is odd.
+\begin{enumerate}
+  \item $\operatorname{supp}B_t^+=\{0,2,\dots,N-g\}$ and $\operatorname{supp}B_t^-=\{g,g+2,\dots,N\}$.
+  \item If $\mu=\tfrac12$, the probability generating functions of $B_t$ under $H_\pm$ are $2^{-g(m-1)}E_m(z)^g$ and $2^{-g(m-1)}O_m(z)^g$, where $E_m(z)=\tfrac12[(1+z)^m+(1-z)^m]$ and $O_m(z)=\tfrac12[(1+z)^m-(1-z)^m]$. Consequently, if $g=2$, $\dTV(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t))=2^{1-N/2}$, and if $g$ is even, $\dTV(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t))\le\min\{1,g\,2^{-N/g}\}$.
+  \item If $\mu=\tfrac12$ and $q$ is odd, $\mathcal L(\delta^+_t)=\mathcal L(\delta^-_t)$.
+\end{enumerate}
+In particular, for fair markers and even $N$, $\dTV(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t))\to0$ uniformly over $1\le t\le\epsilon_NN/\ln N$ for any $\epsilon_N\to0$.
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition~\ref{prop:F2}, $V_t$ consists of the $c$ whose weight on each residue class is even; every such $c$ is attained with positive probability since every $b$ is. The class weights range independently over $\{0,2,\dots,m-1\}$, so $B^+_t$ ranges over all even integers in $[0,g(m-1)]=[0,N-g]$. Under $H_-$ the class weights are $m-w_j$, odd, with sum in $\{g,g+2,\dots,N\}$.
+(2) For $\mu=\tfrac12$, $c^+$ is uniform on $V_t$, a product over classes of even-weight subspaces of $\mathbb F_2^m$, so the class weights are independent with generating function $2^{-(m-1)}E_m(z)$; under $H_-$ each class weight is $m$ minus an even weight, with generating function $2^{-(m-1)}O_m(z)$. For $g=2$, $E_m^2-O_m^2=(1-z^2)^m$, so the difference of the two mass functions has generating function $2^{-2(m-1)}(1-z^2)^m$, and $\dTV=\tfrac12\,2^{-2(m-1)}\sum_k\binom mk=2^{1-m}$. Since $\delta_t=1-2B_t/N$ is a bijective function of $B_t$, this is the distance for $\delta_t$. For even $g$, group the classes into $g/2$ pairs; the pair weights are independent, each with $\dTV=2^{1-m}$ between the hypotheses, and $\dTV$ of product measures is at most the sum of the coordinatewise distances. As $B_t$ is a function of the pair weights, $\dTV\le(g/2)2^{1-m}=g\,2^{-N/g}$.
+(3) Corollary~\ref{cor:2adic}(2): the colour laws coincide.
+For the final claim: if $q$ is odd the distance is $0$; if $q$ is even, $N$ even forces $g$ even, and $g\,2^{-N/g}\le t\,2^{-N/t}$ since $g\le t$ and $x\mapsto x2^{-N/x}$ is increasing.
+\end{proof}
+
+For example, $N=6$, $t=4$ gives $g=2$, $m=3$: the full colours are perfectly informative while $\dTV(\mathcal L(\delta^+_4),\mathcal L(\delta^-_4))=1/4$.
+For biased markers the full colours remain informative over a long range of times.
+
+\begin{proposition}[Reconstructing the history from positioned colours]\label{prop:history}
+Let $0<|r|<1$ and suppose an observer who knows $N,t,\mu$ sees the full colour vector $c=h\mathbf 1+A_tb$, $h\in\mathbb F_2$, but neither $h$ nor $b$. There is an estimator $(\hat b,\hat h)$ with
+\[
+  \PP\big(\hat b\ne b\ \text{or}\ \hat h\ne h\big)\le\min\{1,\ g\,e^{-Nr^2/(2g)}\}
+\]
+under either hypothesis. Consequently $\dTV(\mathcal L(c^+),\mathcal L(c^-))\ge1-2g\,e^{-Nr^2/(2g)}$, which tends to $1$ whenever $t=o(N/\ln N)$.
+\end{proposition}
+
+\begin{proof}
+The differences $d_i=c_{i+1}+c_i=b_i+b_{i-t}$ do not depend on $h$. The relations $b_i=d_i+b_{i-t}$ link the indices along the $g$ cycles $\{j,j+t,j+2t,\dots\}$ of $i\mapsto i+t$ on $\Z_N$, each of length $m$. On each cycle, the choice of one bit determines all others, and since the true $b$ satisfies the relations, each cycle has exactly two consistent candidates, complementary to each other. On each cycle choose the candidate of smaller weight if $\mu<\tfrac12$ and of larger weight if $\mu>\tfrac12$ (ties arbitrarily). The true weight on a cycle is $\mathrm{Bin}(m,\mu)$, so by Hoeffding's inequality the wrong candidate is chosen with probability at most $e^{-2m(\mu-1/2)^2}=e^{-mr^2/2}$. A union bound over the $g$ cycles gives the estimate for $\hat b$; on the event $\hat b=b$, $c+A_t\hat b=h\mathbf 1$ determines $h$ (if this vector is not constant, output either value). Since the Bayes error under a uniform prior is $(1-\dTV)/2$, the lower bound on $\dTV$ follows. Finally $g\le t$ and $g\,e^{-Nr^2/(2g)}\le t\,e^{-Nr^2/(2t)}\to0$ if $t=o(N/\ln N)$.
+\end{proof}
+
+A Monte Carlo check ($N=60$, $t=4$, $\mu=0.2$; $N=61$, $t=6$, $\mu=0.3$; $N=64$, $t=8$, $\mu=0.15$; $300$ trials each) gave error rates $0.013$, $0$ and $0.097$, below the bound where it is non-trivial.
+Thus, for $t_N\ll t=o(N/\ln N)$, $\dK(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t))\to0$ while $\dTV(\mathcal L(c^+),\mathcal L(c^-))\to1$: the information discarded by the global average is not lost from the positioned colours, and it can be recovered by an observer who reads every site and solves the inverse problem (when $v_2(t)>v_2(N)$, a single sublattice parity already suffices, by Corollary~\ref{cor:2adic}). This statement concerns only the two uniform initial states $H^\pm$.
+
+\begin{remark}[Three layers of memory]\label{rem:layers}
+The Kac ring carries information about its macroscopic initial state on three levels.
+\emph{Microscopic memory} is never lost in the full state $(\eta(t),\varepsilon)$, since the dynamics is invertible; without knowledge of the markers it may be invisible even in $\eta(t)$ (Remark~\ref{rem:dpi}).
+\emph{Exact macroscopic memory} can survive in arithmetic properties of the observable, here the residue of $N\delta_t$ modulo $4$, which an observer able to count every ball can read.
+\emph{Threshold-accessible memory}, the information available to tests that compare $\delta_t$ with a level, is the only one that undergoes the cutoff of Corollary~\ref{cor:cutoff}.
+Observation at the fluctuation scale $h_N\gtrsim N^{-1/2}$ erases all memory above $t_N$ (Proposition~\ref{prop:resolution}); a finer but still coarse resolution need not (Example~\ref{ex:N5}).
+\end{remark}
+
+%=====================================================================
+\section{Numerical experiments}\label{sec:num}
+
+We sampled independent marker configurations and computed $\delta_t$ exactly via parity prefix sums: we extend the marker sequence $b_j=\mathbf 1\{\varepsilon_j=-1\}$ periodically to $0\le j<N+t_{\max}$ and let $p_k=\sum_{0\le j<k}b_j\bmod2$ be the prefix parity of the extended sequence (which need not itself be periodic); then $X_i^{(t)}=(-1)^{p_{i}\oplus p_{i+t}}$ up to a shift of labels, so each $\delta_t$ costs $O(N)$ operations.
+We used $\mu\in\{0.1,0.25\}$ ($r=0.8,0.5$), $N\in\{10^4,10^5,10^6\}$, and $M=4000,2000,400$ samples respectively; for the parity experiment we used the odd sizes $N\in\{10^4+1,10^5+1\}$ with $M=3000,1500$.
+Since $\delta^-_t=-\delta^+_t$ pathwise, we simulate only $H_+$ and obtain $H_-$ by reflection; the two empirical samples are therefore paired, not independent.
+The empirical Kolmogorov distance is still a consistent estimator of $D_N(t)$, but the null distribution of the independent two-sample Kolmogorov--Smirnov test does not apply to it, and we report no significance levels.
+The core sampler and the parity test are listed in Appendix~\ref{app:code}, together with the dependencies, seeds and commands needed to reproduce all figures and tables. Large-scale simulations have not yet been reproduced independently.
+Three kinds of evidence appear in this paper and should be distinguished: proofs; exhaustive enumeration over all marker configurations for small $N$ (Section~\ref{sec:main}); and Monte Carlo simulation (this section).
+
+Figure~\ref{fig:paths} shows individual trajectories: $|\delta_t|$ follows $r^t$ until it meets the noise floor $\sigma_\infty/\sqrt N$ near $t_N$, after which it fluctuates at that level.
+Figure~\ref{fig:var} compares the empirical $N\Var\delta_t$ with $\sigma_t^2$ from Proposition~\ref{prop:moments}; the agreement is within sampling error.
+Figure~\ref{fig:cutoff} plots the empirical Kolmogorov distance $\widehat D_N(t)$ (two-sample statistic between the samples of $\delta_t$ and $-\delta_t$) against $s=t-t_N$.
+For both values of $\mu$ the three system sizes collapse onto the predicted profile $2\Phi(r^s/\sigma_\infty)-1$.
+The plateau of the $N=10^6$ data for $s\gtrsim5$ is the sampling floor of the empirical statistic, of order $M^{-1/2}$ with $M=400$.
+
+Figure~\ref{fig:parity} shows the separation of Corollary~\ref{cor:separation} for odd $N$.
+The empirical Kolmogorov distance follows the cutoff profile, while the parity test of Theorem~\ref{thm:parity} is correct for every sampled ring at every even $t$ (normalised advantage $1$), and is at chance level at odd $t$ (empirical accuracies $0.503$ and $0.505$, consistent with the exact value $\tfrac12+\tfrac12r^N$).
+The triangles and squares measure the parity test only; they are not estimates of the total variation distance between the full laws of $\delta^\pm_t$.
+All sizes in the earlier experiments are even, for which the residue carries no information.
+
+Table~\ref{tab:quenched} reports the fraction of rings with $\delta_t>r^t/2$ for all $1\le t\le\lfloor t_N-w\rfloor$.
+The fractions depend on $w$ but hardly on $N$, as predicted by the $O(1)$ window, while the Chebyshev bound of Theorem~\ref{thm:quenched} is only informative for larger $w$ (it requires $|r|^{2w}<(1-r^2)/(4\sigma_\infty^2)$, i.e.\ $w\gtrsim 8.8$ for $r=0.8$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_paths.pdf}
+\caption{Five independent trajectories of $|\delta_t|$ for $\mu=0.1$ ($r=0.8$). Dashed: $r^t$. Dotted: noise level $\sigma_\infty/\sqrt N$. Dash-dotted: $t_N$.}
+\label{fig:paths}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{figs/fig2_variance.pdf}
+\caption{Empirical $N\Var\delta_t$ versus the exact formula $\sigma_t^2$ of Proposition~\ref{prop:moments}, $\mu=0.1$.}
+\label{fig:var}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig3_cutoff.pdf}
+\caption{Empirical macroscopic memory $\widehat D_N(t)$ against $s=t-t_N$, compared with the limiting profile of Corollary~\ref{cor:cutoff}(2).}
+\label{fig:cutoff}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig4_parity.pdf}
+\caption{Odd $N$, $\mu=0.1$: normalised advantage of the best threshold test ($\widehat D_N(t)$, circles) and of the parity test of Theorem~\ref{thm:parity} at even $t$ (squares) and odd $t$ (triangles).}
+\label{fig:parity}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $w=0$ & $w=2$ & $w=4$ & $w=6$ & $w=8$\\
+\midrule
+$N=10^4$ ($t_N=20.64$) & 0.529 & 0.624 & 0.718 & 0.843 & 0.946\\
+$N=10^5$ ($t_N=25.80$) & 0.532 & 0.634 & 0.738 & 0.843 & 0.954\\
+$N=10^6$ ($t_N=30.96$) & 0.550 & 0.638 & 0.760 & 0.885 & 0.958\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Fraction of sampled rings ($\mu=0.1$) for which $\delta_t>r^t/2$ for all $1\le t\le\lfloor t_N-w\rfloor$.}
+\label{tab:quenched}
+\end{table}
+
+%=====================================================================
+\section{Discussion}\label{sec:disc}
+
+\subsection*{A statistical, not chaotic, threshold}
+For fixed markers the Kac dynamics is an isometry of the Hamming distance (Proposition~\ref{prop:isometry}): perturbations of the initial colours are never amplified.
+Nevertheless, threshold-accessible macroscopic memory is lost at a sharply defined time.
+In units of the macroscopic relaxation time $\tau=1/\ln(1/|r|)$ of the ``Boltzmann equation'' $\bar\delta_{t+1}=r\bar\delta_t$,
+\[
+  t_N=\tfrac12\,\tau\ln N .
+\]
+The dependence on $N$ is logarithmic.
+For $N=10^{9}$ (roughly the number of grains in a litre of fine sand) $t_N\approx10.4\,\tau$, and even for $N=6\times10^{23}$ it is only $t_N\approx27.4\,\tau$.
+So enlarging the system barely postpones the moment after which only a statistical description is meaningful, provided the observer is restricted to the statistical procedures that such a description supports; an observer able to count every ball may retain exact information (Theorem~\ref{thm:parity}).
+
+In chaotic systems a second, microscopic horizon $t_{\rm chaos}\approx\lambda^{-1}\ln(1/\epsilon)$ governs the prediction of individual trajectories.
+The two horizons answer different questions: $t_{\rm chaos}$ concerns the microstate given imprecise initial data, and $t_N$ concerns the macroscopic initial condition given macroscopic observations.
+The Kac ring shows that the second can be sharp even when the first is infinite.
+
+\subsection*{A general heuristic}
+The proof uses only three facts: the means of the observable under the two hypotheses are separated by $2|m_t|$ with $|m_t|=e^{-\gamma t}$ (here $m_t=r^t$, $\gamma=\ln(1/|r|)$); under both hypotheses the variance is $\sigma_t^2/N$ with $\sigma_t$ bounded above and below; and a normal approximation holds uniformly for $t$ up to a power of $N$.
+Any macroscopic observable of an $N$-component system with these three properties exhibits a cutoff of threshold-accessible memory at $(2\gamma)^{-1}\ln N$.
+For independent components this is the mechanism of \cite{Yca99,BLY06}; the Kac ring shows that the mechanism survives shared quenched disorder and deterministic dynamics.
+
+\subsection*{Open questions}
+\begin{question}\label{q:tv}
+Theorem~\ref{thm:parity} rules out $\dTV\to0$ in general. Three refined questions remain; in each, $0<|r|<1$, $t-t_N\to\infty$ and $t=o(N)$.
+(a) Along even $N$, does $\dTV(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t))\to0$, or do further arithmetic invariants survive in the law of $B_t$? (For fair markers and $t=o(N/\ln N)$ the answer is affirmative by Proposition~\ref{prop:fairB}, but fair markers have no cutoff time $t_N$ and the biased case is open.)
+(b) Along odd $N$ and odd $t$, with biased markers ($0<|r|<1$), does $\dTV\to0$? Theorem~\ref{thm:parity}(4) only shows that the parity of $B_t$ carries $O(r^{2N})$ bits.
+(c) For an observation of resolution $h_N$ with $Nh_N\to\infty$ but $Nh_N/\sqrt t$ bounded, does the total variation distance tend to $0$? Proposition~\ref{prop:resolution} settles the case $Nh_N/\sqrt t\to\infty$.
+All three would follow from local limit theorems for $\sum_iX_i^{(t)}$, uniform in $t$, with the lattice and parity structure handled explicitly.
+\end{question}
+
+\begin{question}
+More generally, which functions of $\eta(t)$ are exact invariants of the Kac dynamics, and how much information about the initial macrostate can an observer extract from $\delta_t$ under a given restriction on the class of tests (thresholds, finite resolution, bounded computational complexity)?
+\end{question}
+
+\begin{question}
+What happens for $\epsilon N\le t\le N/2$?
+Theorem~\ref{thm:memory} remains valid, but the normal approximation of Theorem~\ref{thm:BE2} degenerates.
+Does $D_N(t)$ stay close to $0$ until times of order $N$, where recurrence (Remark~\ref{rem:recurrence}) sets in?
+\end{question}
+
+\begin{question}
+Extend the cutoff to general macroscopic initial states $\delta_0=a$ versus $\delta_0=b$, to the multi-dimensional and continuous-time versions of the model, and to genuinely chaotic $N$-particle systems such as the Ehrenfest wind-tree or Lorentz gas, where the macroscopic decay rate is related to the spectral gap of a transfer operator.
+\end{question}
+
+\subsection*{Acknowledgements}
+Several results were contributed by AI-assisted reviews of earlier versions, which the author organised: the parity invariant of Theorem~\ref{thm:parity}(1)--(2) (first review, ChatGPT), which refuted an earlier unconditional form of Question~\ref{q:tv}; the alternation between even and odd times (cross-review, Gemini); the parity-channel formula, Proposition~\ref{prop:fair}, Example~\ref{ex:N5}, the first version of Proposition~\ref{prop:resolution} and Proposition~\ref{prop:F2} (second review, ChatGPT); the $2$-adic criterion of Corollary~\ref{cor:2adic}, the sublattice memory, the supports in Proposition~\ref{prop:fairB}(1) and the case $g=2$ of Proposition~\ref{prop:fairB}(2) (cross-review, Gemini); and the bound for even $g$, Proposition~\ref{prop:history}, Theorem~\ref{thm:BE2}, the Gaussian-comparison form of Proposition~\ref{prop:resolution}, and the pinpoint references to \cite{Hiu22,DBP17,CS04} (third review, ChatGPT). All of them have been rechecked for this version, by proof and by exhaustive enumeration for small $N$ where applicable; the statement of \cite[Theorem~2.7]{CS04} and the pinpoint references were checked against the original texts in the final review.
+This note is an unpublished working draft. The research, proofs, numerical code and text were produced with an AI assistant (Claude, Anthropic) under the author's direction. The proofs were checked in four rounds of AI-assisted review, which is not a substitute for independent expert verification. This is the frozen version v5-final; the Python sources are embedded in this PDF as file attachments.
+
+%=====================================================================
+\appendix
+\section{Code and reproduction}\label{app:code}
+
+All scripts use Python~3 with NumPy and Matplotlib only. The figures and tables are produced by \texttt{kac\_sim.py} (seed \texttt{20261202}; Figures~\ref{fig:var}, \ref{fig:cutoff} for $\mu=0.1$, Table~\ref{tab:quenched}), \texttt{figs.py} (seed \texttt{7}; Figures~\ref{fig:paths}--\ref{fig:cutoff}), and \texttt{parity.py} (seed \texttt{31}; Figure~\ref{fig:parity}), run in this order from the \texttt{code} directory. The exhaustive checks quoted in Section~\ref{sec:main} are in \texttt{audit2\_check.py} and \texttt{audit3\_check.py}. The core sampler below is valid for $0\le t\le\texttt{tmax}\le N$ (the periodic extension uses \texttt{b[:tmax]}):
+\begin{verbatim}
+def sample_deltas(N, mu, tmax, M, rng):
+    """returns array (M, tmax+1) of delta_t, t=0..tmax"""
+    out = np.empty((M, tmax+1))
+    for m in range(M):
+        b = (rng.random(N) < mu).astype(np.int8)
+        bb = np.concatenate([b, b[:tmax]])          # wrap-around
+        p = np.concatenate([[0], np.cumsum(bb) & 1]).astype(np.int8)
+        base = p[:N]
+        for t in range(tmax+1):
+            odd = np.count_nonzero(p[t:t+N] ^ base)
+            out[m, t] = 1 - 2*odd/N
+    return out
+\end{verbatim}
+The parity test of Figure~\ref{fig:parity} uses $K=N\delta_t$ (an exact integer) and decides $H_+$ when $K\equiv N\pmod4$:
+\begin{verbatim}
+K = np.rint(N*D).astype(np.int64); kp = K[:, t]; km = -kp
+acc = 0.5*(np.mean((kp - N) % 4 == 0) + np.mean((km - N) % 4 != 0))
+\end{verbatim}
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BLY06}
+J.~Barrera, B.~Lachaud, and B.~Ycart,
+\emph{Cut-off for $n$-tuples of exponentially converging processes},
+Stochastic Process.\ Appl.\ \textbf{116} (2006), no.~10, 1433--1446.
+
+\bibitem{BGSS23}
+T.~Bodineau, I.~Gallagher, L.~Saint-Raymond, and S.~Simonella,
+\emph{Statistical dynamics of a hard sphere gas: fluctuating Boltzmann equation and large deviations},
+Ann.\ of Math.\ (2) \textbf{198} (2023).
+
+\bibitem{CS04}
+L.~H.~Y.~Chen and Q.-M.~Shao,
+\emph{Normal approximation under local dependence},
+Ann.\ Probab.\ \textbf{32} (2004), no.~3, 1985--2028.
+
+\bibitem{DHM24}
+Y.~Deng, Z.~Hani, and X.~Ma,
+\emph{Long time derivation of Boltzmann equation from hard sphere dynamics},
+arXiv:2408.07818, 2024.
+
+\bibitem{DHM25}
+Y.~Deng, Z.~Hani, and X.~Ma,
+\emph{Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory},
+arXiv:2503.01800, 2025.
+
+\bibitem{DBP17}
+S.~De~Bièvre and P.~E.~Parris,
+\emph{A rigourous demonstration of the validity of Boltzmann's scenario for the spatial homogenization of a freely expanding gas and the equilibration of the Kac ring},
+J.\ Stat.\ Phys.\ \textbf{168} (2017), 772--793.
+
+\bibitem{Dia96}
+P.~Diaconis,
+\emph{The cutoff phenomenon in finite Markov chains},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{93} (1996), no.~4, 1659--1664.
+
+\bibitem{GO09}
+G.~A.~Gottwald and M.~Oliver,
+\emph{Boltzmann's dilemma: an introduction to statistical mechanics via the Kac ring},
+SIAM Rev.\ \textbf{51} (2009), no.~3, 613--635.
+
+\bibitem{Hiu22}
+K.~Hiura,
+\emph{Macroscopic dynamical fluctuations in Kac ring model},
+J.\ Stat.\ Phys.\ \textbf{186} (2022), Paper No.~10.
+
+\bibitem{HS19}
+K.~Hiura and S.-i.~Sasa,
+\emph{Microscopic reversibility and macroscopic irreversibility: from the viewpoint of algorithmic randomness},
+J.\ Stat.\ Phys.\ \textbf{177} (2019).
+
+\bibitem{HR48}
+W.~Hoeffding and H.~Robbins,
+\emph{The central limit theorem for dependent random variables},
+Duke Math.\ J.\ \textbf{15} (1948), 773--780.
+
+\bibitem{Kac56}
+M.~Kac,
+\emph{Some remarks on the use of probability in classical statistical mechanics},
+Acad.\ Roy.\ Belg.\ Bull.\ Cl.\ Sci.\ (5) \textbf{42} (1956), 356--361.
+
+\bibitem{Kac59}
+M.~Kac,
+\emph{Probability and Related Topics in Physical Sciences},
+Interscience, New York, 1959.
+
+\bibitem{Lan75}
+O.~E.~Lanford III,
+\emph{Time evolution of large classical systems},
+in: Dynamical Systems, Theory and Applications, Lecture Notes in Phys.\ \textbf{38}, Springer, 1975, 1--111.
+
+\bibitem{Leb93}
+J.~L.~Lebowitz,
+\emph{Boltzmann's entropy and time's arrow},
+Physics Today \textbf{46} (1993), no.~9, 32--38.
+
+\bibitem{LP17}
+D.~A.~Levin and Y.~Peres,
+\emph{Markov Chains and Mixing Times}, 2nd ed.,
+American Mathematical Society, Providence, RI, 2017.
+
+\bibitem{She10}
+I.~G.~Shevtsova,
+\emph{An improvement of convergence rate estimates in the Lyapunov theorem},
+Dokl.\ Math.\ \textbf{82} (2010), no.~3, 862--864.
+
+\bibitem{She13}
+I.~G.~Shevtsova,
+\emph{On the absolute constants in the Berry--Esseen inequality and its structural and nonuniform improvements},
+Inform.\ Primen.\ \textbf{7} (2013), no.~1, 124--125.
+
+\bibitem{Yca99}
+B.~Ycart,
+\emph{Cutoff for samples of Markov chains},
+ESAIM Probab.\ Stat.\ \textbf{3} (1999), 89--106.
+
+\end{thebibliography}
+\embedfile{code/kac_sim.py}
+\embedfile{code/figs.py}
+\embedfile{code/parity.py}
+\embedfile{code/audit2_check.py}
+\embedfile{code/audit3_check.py}
+\end{document}
