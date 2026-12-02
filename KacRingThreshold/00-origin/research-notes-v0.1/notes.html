@@ -1,0 +1,349 @@
+<title>可追溯性阈值</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single 720px reading column, Apple-style generous whitespace; problem sections set off as soft panels. */
+:root{
+  --bg:#ffffff; --bg-soft:#f5f5f7; --fg:#1d1d1f; --fg-2:#515154; --fg-3:#86868b;
+  --line:#d2d2d7; --accent:#0066cc; --accent-soft:#e8f1fb; --ok:#1d7a3e; --warn:#b25000;
+  --font-display:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Noto Sans SC",sans-serif;
+  --font-mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --bg-soft:#161617; --fg:#f5f5f7; --fg-2:#c7c7cc; --fg-3:#8e8e93;
+  --line:#38383a; --accent:#2997ff; --accent-soft:#0d2338; --ok:#4cd17a; --warn:#ff9f45; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --bg-soft:#161617; --fg:#f5f5f7; --fg-2:#c7c7cc; --fg-3:#8e8e93;
+  --line:#38383a; --accent:#2997ff; --accent-soft:#0d2338; --ok:#4cd17a; --warn:#ff9f45; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding-block:56px 96px;display:flex;flex-direction:column;gap:0}
+header{padding-block:24px 40px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);font-weight:600}
+h1{font-family:var(--font-display);font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:12px 0 16px;text-wrap:balance}
+.lede{font-size:21px;line-height:1.5;color:var(--fg-2);margin:0;text-wrap:pretty}
+.meta{margin-top:20px;font-size:14px;color:var(--fg-3)}
+h2{font-family:var(--font-display);font-size:30px;letter-spacing:-.02em;line-height:1.2;margin:64px 0 12px;text-wrap:balance}
+h3{font-family:var(--font-display);font-size:20px;letter-spacing:-.01em;margin:36px 0 8px}
+h4{font-size:15px;margin:24px 0 6px;color:var(--fg-2);font-weight:600;letter-spacing:.02em}
+p{margin:0 0 16px} ul,ol{margin:0 0 16px;padding-left:1.3em} li{margin:4px 0}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+strong{font-weight:600}
+.panel{background:var(--bg-soft);border-radius:18px;padding:28px clamp(18px,4vw,36px);margin:28px 0}
+.panel > h2:first-child{margin-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.def{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0}
+.def b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.q{border-left:3px solid var(--warn);padding:4px 0 4px 16px;margin:18px 0}
+.q b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--warn);margin-bottom:4px}
+.math-block{overflow-x:auto;margin:14px 0}
+math[display="block"]{margin:14px 0;overflow-x:auto}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--fg-2);font-size:13px;letter-spacing:.03em}
+td.num{text-align:right;font-family:var(--font-mono);font-size:14px}
+.cap{font-size:14px;color:var(--fg-3);margin-top:-6px}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-soft);padding:1px 5px;border-radius:5px}
+.panel code{background:var(--bg)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.card .k{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-3);font-weight:600}
+.card .v{font-family:var(--font-display);font-size:18px;font-weight:600;margin:4px 0}
+.card p{font-size:15px;color:var(--fg-2);margin:0}
+.refs li{font-size:15px;line-height:1.55;margin:8px 0;color:var(--fg-2)}
+.refs i{color:var(--fg)}
+.rec{border:1px solid var(--accent);border-radius:18px;padding:24px clamp(18px,4vw,32px);margin:28px 0}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--fg-3)}
+@media (max-width:480px){body{font-size:16px}.lede{font-size:18px}h2{font-size:25px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">研究笔记 · v0.1 · 数学里的奇奇怪怪事</div>
+  <h1>从一把沙子到宇宙大爆炸：可追溯性阈值</h1>
+  <p class="lede">把三个直觉问题（何时必须统计化、宏观等价结构是什么、逻辑何时可回溯）翻译成同一个框架里的三个可计算量，并给出三个本科高年级可以动手的研究问题。</p>
+  <div class="meta">2026 年 12 月 2 日 · 附三组已跑通的数值实验 · 文献保留原文标题</div>
+</header>
+
+<h2>0. 先拆掉一个逻辑陷阱</h2>
+<p>“沙子引发了宇宙大爆炸”在<strong>实质蕴含</strong>下平凡为真：只要后件为真，\(P\to Q\) 就为真，与 \(P\) 是什么无关；若把 \(P\) 取为矛盾式，还可由爆炸原理推出任何命题。所以这句话在命题逻辑层面没有信息量。真正有内容的问题必须换一种“蕴含”。我建议区分四个层级：</p>
+<div class="grid3">
+  <div class="card"><div class="k">L0 实质蕴含</div><div class="v">\(\neg P\lor Q\)</div><p>真值表层面，平凡，不讨论。</p></div>
+  <div class="card"><div class="k">L1 动力学蕴含</div><div class="v">\(x_t=f^t(x_0)\)</div><p>给定定律 \(f\)，过去状态决定现在。正向总是成立的。</p></div>
+  <div class="card"><div class="k">L2 因果</div><div class="v">\(\mathrm{do}(X=x)\)</div><p>Pearl / Halpern–Pearl：干预与反事实，区分“导致”和“相关”。</p></div>
+  <div class="card"><div class="k">L3 观测可追溯</div><div class="v">\(H(X_0\mid Y_{0:T})\)</div><p>只看宏观量 \(Y=\pi(X)\)，能否唯一且稳定地反推过去。</p></div>
+</div>
+<p>你问的“反过来呢”，我把它读成 L3：<strong>给定宏观的现在（一把沙子），能否追溯到微观的过去（大爆炸）？</strong>正向（大爆炸 → 沙子）是 L1，由定律与初值给出；反向是一个反问题。经典力学是可逆的（Liouville），所以若掌握<em>完整</em>微观态，反推在原则上可行。难点全在于我们只掌握粗粒化后的 \(\pi(x)\)。下面的框架就是为此搭的。</p>
+
+<h2>1. 统一框架：一个交换图和三个量</h2>
+<p>微观系统 \((X,f,\mu)\)：状态空间、演化映射、初始分布。粗粒化 \(\pi:X\to Y\)（例如“只看沙丘高度场”或“只看每 2 个格子的多数”）。宏观过程 \(Y_t=\pi(f^t X_0)\)。</p>
+$$
+\begin{array}{ccc}
+X & \xrightarrow{\;f\;} & X\\
+\big\downarrow{\scriptstyle\pi} & & \big\downarrow{\scriptstyle\pi}\\
+Y & \xrightarrow{\;g\;?} & Y
+\end{array}
+$$
+<p>你的三个问题恰好对应这个图上的三个量：</p>
+<div class="tbl"><table>
+<thead><tr><th>你的问题</th><th>数学对象</th><th>核心量</th></tr></thead>
+<tbody>
+<tr><td>超过哪个阈值必须接受统计</td><td>预测视界</td><td>\(T^\ast(\delta,\varepsilon,N)\)</td></tr>
+<tr><td>自然界的等价结构</td><td>图是否（近似）交换</td><td>闭合缺陷 \(\Delta(\pi,g)\)</td></tr>
+<tr><td>逻辑何时可追溯</td><td>反问题的唯一性与稳定性</td><td>回溯熵 \(R_T=H(X_0\mid Y_{0:T})\)</td></tr>
+</tbody></table></div>
+
+<!-- ============ PROBLEM A ============ -->
+<div class="panel">
+<h2>问题 A · 统计阈值：预测视界的标度律</h2>
+<span class="tag">动力系统</span><span class="tag">大偏差</span><span class="tag">难度 ★★☆</span>
+
+<h3>直觉</h3>
+<p>风沙问题里有两种“必须统计化”的机制，应当分开：</p>
+<ol>
+<li><strong>混沌放大</strong>（单条轨道）：初始误差 \(\delta\) 以 \(e^{\lambda t}\) 放大，到达观测分辨率 \(\varepsilon\) 后微观预测失效。视界 \(T_{\text{chaos}}\approx\lambda^{-1}\ln(\varepsilon/\delta)\)，只随精度<em>对数</em>增长。</li>
+<li><strong>大数定律</strong>（\(N\) 个粒子）：宏观量（如落沙密度）的涨落是 \(O(N^{-1/2})\)，所以即使不知道每粒沙去哪，统计预测也足够准。</li>
+</ol>
+<p>“阈值”就是两者交叉处：微观预测所需的信息量 \(\approx N d\,(\lambda t/\ln 2+\log_2(1/\varepsilon))\) 比特随 \(N,t\) 线性增长，而宏观描述只要 \(O(1)\) 个参数、误差 \(O(N^{-1/2})\)。</p>
+<p>物理上还有一个硬下限。Borel（1914）算过：把天狼星上 1 克质量挪动 1 厘米，地球上气体分子的轨迹在约 1 微秒后就不可预测；Berry（1978）把它推到“可观测宇宙边缘一个电子的引力”，约 50 次碰撞后台球式预测失效。量子力学又给 \(\delta\) 一个不可再小的下界 \(\sim\hbar\)，得到 Ehrenfest 时间 \(t_E\sim\lambda^{-1}\ln(S/\hbar)\)。所以对风沙这类强混沌系统，阈值不是工程问题，而是<em>原则上</em>的。</p>
+
+<h3>定义草案</h3>
+<div class="def"><b>定义 A.1 信息视界</b>
+设 \(\xi_\delta\) 是尺度 \(\delta\) 的初始划分（初始测量精度），\(\zeta_\varepsilon\) 是尺度 \(\varepsilon\) 的观测划分。定义
+$$I_t(\delta,\varepsilon)=I\big(\xi_\delta(X_0);\;\zeta_\varepsilon(f^tX_0)\big),\qquad X_0\sim\mu,$$
+$$T^\ast_\eta(\delta,\varepsilon)=\inf\{t:\ I_t(\delta,\varepsilon)<\eta\}.$$
+\(T^\ast\) 之后，初始测量对预测“没有用”，只能使用平衡态（统计）描述。</div>
+<div class="def"><b>定义 A.2 统计阈值</b>
+对 \(N\) 粒子系统和宏观量 \(M^N_t\)（如经验测度），若其宏观极限为 \(m(t)\)，定义
+$$N^\ast(t,\varepsilon,\eta)=\min\{N:\ \mathbb P(|M^N_t-m(t)|>\varepsilon)<\eta\}.$$
+由 Cramér 大偏差，典型地 \(N^\ast\approx \log(1/\eta)/\mathcal I(\varepsilon)\approx 2\sigma^2\log(1/\eta)/\varepsilon^2\)。</div>
+
+<h3>已知结果</h3>
+<ul>
+<li><strong>一致双曲系统</strong>（倍增映射、Anosov 猫映射）：\(T^\ast\approx \log(1/\delta)/h_{\mathrm{KS}}\)，其中 \(h_{\mathrm{KS}}\) 是 Kolmogorov–Sinai 熵（Pesin 公式下等于正 Lyapunov 指数之和）。倍增映射配二进划分时阈值是精确的阶跃。</li>
+<li><strong>Newton → Boltzmann</strong>：Lanford（1975）只在碰撞时间的一个小分数内成立；Deng–Hani–Ma（2024）首次把硬球系统推到 Boltzmann 方程解存在的整个时间区间，随后（2025）连同 Hilbert/Chapman–Enskog 展开一起完成了 Newton → Boltzmann → Navier–Stokes/Euler 的推导，即 Hilbert 第六问题的这一形式。</li>
+<li><strong>涨落与大偏差</strong>：Bodineau–Gallagher–Saint-Raymond–Simonella（Ann. Math. 2023）给出硬球气体的涨落 Boltzmann 方程和大偏差，正是定义 A.2 在真实气体上的版本（短时间）。</li>
+<li><strong>Kac 环</strong>：一个完全可逆、可精确求解的玩具模型，宏观量服从 \(\delta_t\approx(1-2\mu)^t\delta_0\) 的“Boltzmann 型”衰减，复现时间 \(2N\)。最适合做阈值实验。</li>
+<li><strong>风沙</strong>：Bagnold（1941）给出跃移通量 \(q\propto \rho u_\ast^3/g\) 这种纯宏观定律；Kok 等（2012）综述说明颗粒尺度模拟（DEM）在沙丘尺度上计算不可行，于是工程上必然使用统计闭合。</li>
+</ul>
+
+<h3>已跑的实验：Kac 环的统计阈值</h3>
+<p>\(N\) 个格点，比例 \(\mu=0.1\) 的格点带标记，球全白起步。宏观量 \(\delta_t=(\#\text{白}-\#\text{黑})/N\)。“信号淹没于噪声”的时刻 \(t^\ast\)：确定性预测 \(r^t\)（\(r=1-2\mu\)）首次低于 2 倍涨落标准差。每个 \(N\) 重复 20 次。</p>
+<div class="tbl"><table>
+<thead><tr><th>N</th><th style="text-align:right">理论 \(\ln\sqrt N/|\ln r|\)</th><th style="text-align:right">观测 \(t^\ast\)</th><th style="text-align:right">\(\sqrt N\cdot\sup_t|\delta_t-r^t|\)</th></tr></thead>
+<tbody>
+<tr><td>10³</td><td class="num">15.5</td><td class="num">10.0</td><td class="num">5.38</td></tr>
+<tr><td>10⁴</td><td class="num">20.6</td><td class="num">15.2</td><td class="num">6.11</td></tr>
+<tr><td>10⁵</td><td class="num">25.8</td><td class="num">20.2</td><td class="num">5.62</td></tr>
+<tr><td>10⁶</td><td class="num">31.0</td><td class="num">25.4</td><td class="num">5.92</td></tr>
+</tbody></table></div>
+<p class="cap">观测值与理论值差一个与 \(N\) 无关的常数（约 5 步，来自“2 倍标准差”判据的选择），斜率吻合：\(N\) 每增 10 倍，视界只增加约 5 步。最后一列稳定，说明偏差确实是 \(O(N^{-1/2})\)。</p>
+<p><strong>结论</strong>：宏观信号的“可追踪寿命”只随 \(N\) 对数增长。这就是“必须接受统计”的第一个定量版本。</p>
+
+<h3>开放点</h3>
+<div class="q"><b>开放问题 A</b>
+对<em>非一致双曲</em>系统，信息视界 \(T^\ast\) 怎样随 \(\delta\) 标度？以 Liverani–Saussol–Vaienti 间歇映射 \(f_\alpha(x)=x(1+2^\alpha x^\alpha)\ (x<\tfrac12)\) 为例：相关性只按 \(t^{1-1/\alpha}\) 多项式衰减。猜想：\(T^\ast\) 对 \(\log(1/\delta)\) 不再线性，且出现由间歇区主导的重尾分布。这个问题能精确提出、能做数值，文献中尚无系统答案（就我所查）。</div>
+
+<h3>可行的第一步</h3>
+<ol>
+<li>用 Ulam 方法（把 \([0,1]\) 切成 \(K\) 格，构造转移矩阵）近似 Perron–Frobenius 算子，精确算 \(I_t(\delta,\varepsilon)\)。</li>
+<li>对比三个系统：倍增映射（基准，阶跃）、Logistic \(r=4\)、LSV \(\alpha\in\{0.3,0.5,0.8\}\)。画 \(T^\ast\) 对 \(\log_2(1/\delta)\)。</li>
+<li>再上一层：\(N\) 个粒子在混沌流（如标准映射）中，测量 \(N^\ast\) 与 \(T^\ast\) 的“相图”，这就是风沙问题的抽象版。</li>
+</ol>
+</div>
+
+<!-- ============ PROBLEM B ============ -->
+<div class="panel">
+<h2>问题 B · 等价结构：粗粒化何时闭合</h2>
+<span class="tag">遍历论</span><span class="tag">元胞自动机</span><span class="tag">难度 ★★☆</span>
+
+<h3>直觉</h3>
+<p>“自然界的等价结构”最干净的数学形式，是问上面那个图能否交换：存在宏观律 \(g\) 使 \(\pi\circ f=g\circ\pi\)。若成立，宏观世界自成一个封闭的动力系统，不必回看微观。物理里的普适类、重整化群不动点、流体方程，都是“近似交换”的例子。</p>
+
+<h3>定义草案</h3>
+<div class="def"><b>定义 B.1 精确闭合（三种口径）</b>
+<ul>
+<li><strong>拓扑/组合</strong>：\(\exists g,\ \pi\circ f^{T}=g\circ\pi\)（Israeli–Goldenfeld 对 CA 的定义，允许时间尺度 \(T\)）。</li>
+<li><strong>Markov</strong>：若 \(f\) 是 Markov 链 \(P\)，\(\pi\) 是划分，则 \(\pi(X_t)\) 仍为 Markov 当且仅当<em>强可合并</em>（Kemeny–Snell）：对同一块内任意 \(i,j\) 和任意块 \(B\)，\(\sum_{k\in B}P_{ik}=\sum_{k\in B}P_{jk}\)。</li>
+<li><strong>测度论</strong>：\(\pi\) 是一个因子映射。Ornstein（1970）：熵相同的 Bernoulli 移位同构；Sinai 因子定理：正熵遍历系统有任意不超过其熵的 Bernoulli 因子。所以在测度论层面，<em>熵是唯一的完全不变量</em>，这是“等价结构”最强的分类定理。</li>
+</ul></div>
+<div class="def"><b>定义 B.2 闭合缺陷</b>
+对给定 \(\pi\) 和 \(\mu\)：
+$$\Delta_T(f,\pi)=\min_{g}\ \mu\{x:\ \pi(f^Tx)\neq g(\pi x)\}.$$
+信息论版本（Bertschinger 等 2006）：\(\Delta^{\mathrm{info}}=I(Y_{t+1};X_t\mid Y_t)\)，即“宏观的未来还需要多少微观信息”。</div>
+
+<h3>已跑的实验：256 条初等 CA 的 2×2 粗粒化</h3>
+<p>块长 \(N=2\)、时间尺度 \(T=2\)，投影 \(P:\{0,1\}^2\to\{0,1\}\) 取全部 14 个非常数映射，宏观律 \(g\) 为初等 CA。对 \(2^6=64\) 个局部微观构型穷举，判断是否精确闭合，并在均匀测度下算出 \(\Delta_2\)。</p>
+<div class="grid3">
+  <div class="card"><div class="k">精确可粗粒化</div><div class="v">72 / 256</div><p>存在非平凡 \((P,g)\) 使 \(\Delta_2=0\)。共 276 组三元组。</p></div>
+  <div class="card"><div class="k">例：Rule 105</div><div class="v">→ Rule 150</div><p>线性规则粗粒化为线性规则，可用 GF(2) 多项式手算验证。</p></div>
+  <div class="card"><div class="k">不可闭合</div><div class="v">30 · 110 · 54</div><p>最优缺陷分别为 0.1875、0.172、0.141。</p></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>规则</th><th>Wolfram 类</th><th style="text-align:right">最小 \(\Delta_2\)</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>90, 150, 105</td><td>III（线性）</td><td class="num">0</td><td>线性规则在 GF(2) 上自相似</td></tr>
+<tr><td>128</td><td>I</td><td class="num">0</td><td>平凡收缩</td></tr>
+<tr><td>184（交通流）</td><td>II</td><td class="num">0.078</td><td>守恒律存在，但 2×2 下不闭合</td></tr>
+<tr><td>54</td><td>IV</td><td class="num">0.141</td><td></td></tr>
+<tr><td>110（图灵完备）</td><td>IV</td><td class="num">0.172</td><td>Israeli–Goldenfeld 报告在更大块长下可粗粒化</td></tr>
+<tr><td>30</td><td>III</td><td class="num">0.188</td><td>Israeli–Goldenfeld 的搜索范围内未找到</td></tr>
+</tbody></table></div>
+
+<h3>开放点</h3>
+<div class="q"><b>开放问题 B</b>
+定义 \(\Delta^\ast(f)=\inf_{N,T,P}\Delta_T(f,P)\)（对块长、时间尺度、投影取下确界，排除平凡投影）。<br>
+(i) Rule 30 是否有 \(\Delta^\ast>0\)？这是“计算不可约 ⇒ 不存在有效宏观理论”的一个可证伪的数学版本。<br>
+(ii) 以“\(f\) 可粗粒化为 \(g\)”为边，在 256 条规则上建有向图，这是一张离散的重整化群流图。它的不动点、吸引子是什么？与 Wolfram 四类有何对应？</div>
+
+<h3>可行的第一步</h3>
+<ol>
+<li>把实验推到 \(N=3,4\)（局部构型 \(2^{3N}\)，可穷举；投影数 \(2^{2^N}\)，\(N=4\) 需剪枝，比如只考虑对称或守恒的投影）。</li>
+<li>画每条规则的 \(\Delta^\ast_N\) 随 \(N\) 的曲线；Rule 30 若一直平稳在正值，就是一条有力的数值证据。</li>
+<li>理论侧：对线性规则（GF(2) 上的多项式 \(f(x)=x^{-1}+x\) 等）证明完整的粗粒化分类，这一段可以写成严格定理。</li>
+</ol>
+</div>
+
+<!-- ============ PROBLEM C ============ -->
+<div class="panel">
+<h2>问题 C · 可追溯性：从宏观现在反推微观过去</h2>
+<span class="tag">反问题</span><span class="tag">可判定性</span><span class="tag">难度 ★★★</span>
+
+<h3>直觉</h3>
+<p>回溯失败有三种不同原因，必须分开：</p>
+<ol>
+<li><strong>动力学不可逆</strong>：\(f\) 不单射，多个过去映到同一个现在（擦除，Landauer 1961：擦除 1 比特至少耗散 \(k_BT\ln2\)）。</li>
+<li><strong>观测不足</strong>：\(f\) 可逆，但我们只看到 \(\pi(x)\)，纤维 \(\pi^{-1}(y)\) 太大。</li>
+<li><strong>不稳定</strong>（Hadamard 意义的不适定）：解唯一，但对数据不连续依赖。典型例子是倒向热方程：高频模以 \(e^{k^2t}\) 放大误差。</li>
+</ol>
+<p>“沙子 → 大爆炸”同时撞上 2 和 3。更微妙的是：从一个中等熵的宏观态出发做统计回溯，最可能的过去是<em>更高熵</em>的（因为微观律时间反演对称），这与记忆和记录相矛盾。解决办法是额外假设一个低熵起点，即 Albert（2000）所说的 <em>Past Hypothesis</em>。所以“可追溯性”在统计意义上从来不是只靠定律就能得到的，它需要一个边界条件。</p>
+
+<h3>定义草案</h3>
+<div class="def"><b>定义 C.1 回溯熵</b>
+$$R_T(f,\pi,\mu)=H\big(X_0\mid \pi X_0,\pi fX_0,\dots,\pi f^TX_0\big),\qquad r(f,\pi)=\lim_{n\to\infty}\frac1n\lim_{T\to\infty}R_T^{(n)}.$$
+称系统 <strong>可追溯</strong>，若 \(R_T=0\)（在 \(\mu\)-几乎处处意义下）。对 \(\pi=\mathrm{id}\)，\(R_T\) 衡量的是纯动力学的信息丢失。</div>
+<div class="def"><b>定义 C.2 稳定可追溯</b>
+在先验界 \(\|x\|\le M\) 下，若存在模 \(\omega\) 使 \(\|x_0-x_0'\|\le\omega(\|\pi(x_T)-\pi(x_T')\|)\)，则称稳定可追溯。\(\omega\) 为 Lipschitz、Hölder 或对数型，对应良态、中度不适定、严重不适定。</div>
+
+<h3>已知结果</h3>
+<ul>
+<li><strong>CA 的可逆性</strong>：Curtis–Hedlund–Lyndon（Hedlund 1969）：CA 即与移位交换的连续映射；Garden of Eden 定理（Moore 1962，Myhill 1963）：满射 ⇔ 预单射；一维 CA 的单射/满射可判定（Amoroso–Patt 1972）；二维不可判定（Kari 1990/1994）。<strong>这直接回答了“逻辑系统在什么情况下可追溯”的一部分：在二维以上，连“能否追溯”本身都没有算法能判定。</strong></li>
+<li><strong>满射 CA 保持均匀测度</strong>（Hedlund），所以 \(\pi=\mathrm{id}\) 时其每格信息损失率为 0。</li>
+<li><strong>倒向热方程</strong>：F. John（1960）、Payne（1975）的对数凸性方法给出先验界下的 Hölder 稳定性，这是“有条件可追溯”的范本。</li>
+<li><strong>线性系统</strong>：Kalman 可观测性：\(x_{t+1}=Ax_t,\ y_t=Cx_t\) 可由 \(y_{0:n-1}\) 唯一恢复 \(x_0\) ⇔ \(\operatorname{rank}[C;CA;\dots;CA^{n-1}]=n\)。</li>
+<li><strong>因果抽象</strong>：Rubenstein 等（2017）、Beckers–Halpern（2019）给出“宏观因果模型何时忠实反映微观”的定义，与问题 B 的闭合缺陷是同一件事的因果版本。</li>
+</ul>
+
+<h3>已跑的实验：初等 CA 的回溯熵（完整观测）</h3>
+<p>环长 \(n\)，\(X_0\) 均匀分布于 \(2^n\) 个构型。由确定性得 \(R_t=n-H(X_t)\)。下表是 3 步内每格每步的平均信息丢失 \(R_3/(3n)\)（比特）：</p>
+<div class="tbl"><table>
+<thead><tr><th>规则</th><th style="text-align:right">n=10</th><th style="text-align:right">n=12</th><th style="text-align:right">n=14</th><th style="text-align:right">n=16</th><th style="text-align:right">n=18</th><th>趋势</th></tr></thead>
+<tbody>
+<tr><td>30</td><td class="num">0.0163</td><td class="num">0.0103</td><td class="num">0.0068</td><td class="num">0.0044</td><td class="num">0.0028</td><td>→ 0（满射）</td></tr>
+<tr><td>110</td><td class="num">0.0677</td><td class="num">0.0595</td><td class="num">0.0556</td><td class="num">0.0532</td><td class="num">0.0516</td><td>→ 约 0.05</td></tr>
+<tr><td>54</td><td class="num">0.0719</td><td class="num">0.0703</td><td class="num">0.0658</td><td class="num">0.0632</td><td class="num">0.0627</td><td>→ 约 0.06</td></tr>
+<tr><td>184</td><td class="num">0.0962</td><td class="num">0.0973</td><td class="num">0.0978</td><td class="num">0.0978</td><td class="num">0.0978</td><td>→ 约 0.098</td></tr>
+</tbody></table></div>
+<p class="cap">另有 n=16、t=1…6 的全表：可逆规则（15、51、105、150、170、204）恒为 0；Rule 0 第一步即丢失全部信息；Rule 4 只在第一步丢失约 0.49 比特/格，之后为不动点。</p>
+<p><strong>一个有意思的对比</strong>：Rule 30 正向“最混乱”，却几乎<em>不丢失</em>信息（满射）；Rule 184 正向很规则（交通流），却持续丢失信息。所以<strong>正向不可预测性和反向不可追溯性是两回事</strong>。这正好拆开了你的第一问和第三问。</p>
+
+<h3>开放点</h3>
+<div class="q"><b>开放问题 C</b>
+(i) <strong>粗粒化观测下的可追溯性判定</strong>：给定一维 CA \(f\) 与滑动块投影 \(\pi\)，“\(R_\infty=0\)”是否可判定？我猜想可判定（化归为某个 sofic 映射的单射性，沿用 Amoroso–Patt 的 de Bruijn 图方法），而在二维上由 Kari 的结果应当不可判定。<br>
+(ii) <strong>线性情形的完整刻画</strong>：对 GF(2) 上的线性 CA（如 90、150）配线性投影（如块奇偶），可追溯 ⇔ 一个多项式环上的 Kalman 秩条件。能否写出关于环长 \(n\) 的显式判据（类似 Martin–Odlyzko–Wolfram 1984 对 Rule 90 周期结构的分析）？<br>
+(iii) 回溯熵率 \(r(f,\pi)\) 与正向熵、问题 B 的闭合缺陷之间是否有不等式？直觉上，闭合越好，宏观越“自足”，微观就越不可追溯。</div>
+
+<h3>可行的第一步</h3>
+<ol>
+<li>(ii) 最容易出严格结果：线性代数 + 有限域多项式，用 Python/SageMath 先枚举 \(n\le 64\) 找规律，再证明。</li>
+<li>对 88 个等价类的 ECA，在块奇偶/多数投影下算 \(R_T\)，看哪些规则“宏观可追溯”。</li>
+<li>把 \((\Delta,R)\) 画成散点图，检验 (iii) 的直觉。</li>
+</ol>
+</div>
+
+<h2>2. 我推荐的起步路线</h2>
+<div class="rec">
+<p><strong>主线：问题 C(ii) + 问题 B，以初等元胞自动机为统一载体。</strong></p>
+<ul>
+<li><strong>原因</strong>：完全离散，能精确穷举，不依赖昂贵的模拟；有严格定理可证（线性情形），也有开放问题可探索（Rule 30）；三个问题共用同一套代码。</li>
+<li><strong>产出目标</strong>：一篇 arXiv 短文（分类 <code>nlin.CG</code>，交叉 <code>math.DS</code>），题目暂定 <em>Observability and coarse-graining of linear cellular automata</em>，核心是一个关于线性 CA 可追溯性的定理，加上一节对非线性规则的数值图景。</li>
+<li><strong>问题 A</strong>作为物理动机放进引言，并作为第二篇的候选（间歇映射的信息视界）。</li>
+</ul>
+<h4>前四周</h4>
+<ol>
+<li>第 1 周：读 Israeli–Goldenfeld 2006 与 Martin–Odlyzko–Wolfram 1984；跑通并扩展本笔记的代码。</li>
+<li>第 2 周：枚举线性 CA × 线性投影的可观测性，找规律，提出猜想。</li>
+<li>第 3 周：证明或修正猜想；同时把问题 B 推到 \(N=3\)。</li>
+<li>第 4 周：写 LaTeX 初稿；同时讲 arXiv 投稿流程（endorsement、分类、版本管理）。</li>
+</ol>
+</div>
+
+<h2>3. 文献</h2>
+<h4>A · 统计阈值与可预测性</h4>
+<ol class="refs">
+<li>Borel, É. (1914). <i>Le Hasard</i>. Paris: Alcan.</li>
+<li>Berry, M. V. (1978). <i>Regular and irregular motion</i>. AIP Conf. Proc. 46, 16–120.</li>
+<li>Lighthill, J. (1986). <i>The recently recognized failure of predictability in Newtonian dynamics</i>. Proc. R. Soc. A 407, 35–50.</li>
+<li>Lanford, O. E. (1975). <i>Time evolution of large classical systems</i>. Lecture Notes in Physics 38, 1–111.</li>
+<li>Gallagher, I., Saint-Raymond, L., Texier, B. (2013). <i>From Newton to Boltzmann: Hard Spheres and Short-range Potentials</i>. EMS Zurich Lectures.</li>
+<li>Bodineau, T., Gallagher, I., Saint-Raymond, L., Simonella, S. (2023). <i>Statistical dynamics of a hard sphere gas: fluctuating Boltzmann equation and large deviations</i>. Ann. of Math. 198.</li>
+<li>Deng, Y., Hani, Z., Ma, X. (2024). <i>Long time derivation of Boltzmann equation from hard sphere dynamics</i>. arXiv:2408.07818.</li>
+<li>Deng, Y., Hani, Z., Ma, X. (2025). <i>Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory</i>. arXiv:2503.01800.</li>
+<li>Gottwald, G. A., Oliver, M. (2009). <i>Boltzmann's dilemma: an introduction to statistical mechanics via the Kac ring</i>. SIAM Review 51(3).</li>
+<li>Liverani, C., Saussol, B., Vaienti, S. (1999). <i>A probabilistic approach to intermittency</i>. Ergodic Theory Dynam. Systems 19.</li>
+<li>Bagnold, R. A. (1941). <i>The Physics of Blown Sand and Desert Dunes</i>. London: Methuen.</li>
+<li>Kok, J. F., Parteli, E. J. R., Michaels, T. I., Karam, D. B. (2012). <i>The physics of wind-blown sand and dust</i>. Rep. Prog. Phys. 75, 106901.</li>
+</ol>
+<h4>B · 等价结构与粗粒化</h4>
+<ol class="refs">
+<li>Kemeny, J. G., Snell, J. L. (1960). <i>Finite Markov Chains</i>. Van Nostrand.</li>
+<li>Ornstein, D. (1970). <i>Bernoulli shifts with the same entropy are isomorphic</i>. Adv. Math. 4, 337–352.</li>
+<li>Kadanoff, L. P. (1966). <i>Scaling laws for Ising models near T<sub>c</sub></i>. Physics 2, 263.</li>
+<li>Wilson, K. G. (1971). <i>Renormalization group and critical phenomena. I</i>. Phys. Rev. B 4, 3174.</li>
+<li>Israeli, N., Goldenfeld, N. (2004). <i>Computational irreducibility and the predictability of complex physical systems</i>. Phys. Rev. Lett. 92, 074105.</li>
+<li>Israeli, N., Goldenfeld, N. (2006). <i>Coarse-graining of cellular automata, emergence, and the predictability of complex systems</i>. Phys. Rev. E 73, 026203.</li>
+<li>Bertschinger, N., Olbrich, E., Ay, N., Jost, J. (2006). <i>Information and closure in systems theory</i>. In: Explorations in the Complexity of Possible Life.</li>
+<li>Shalizi, C. R., Crutchfield, J. P. (2001). <i>Computational mechanics: Pattern and prediction, structure and simplicity</i>. J. Stat. Phys. 104.</li>
+<li>Hoel, E. P., Albantakis, L., Tononi, G. (2013). <i>Quantifying causal emergence shows that macro can beat micro</i>. PNAS 110(49).</li>
+<li>Rosas, F. E. et al. (2024). <i>Software in the natural world: A computational approach to hierarchical emergence</i>. arXiv:2402.09090.</li>
+</ol>
+<h4>C · 可追溯性、可逆性与因果</h4>
+<ol class="refs">
+<li>Hadamard, J. (1902). <i>Sur les problèmes aux dérivées partielles et leur signification physique</i>. Princeton Univ. Bull. 13, 49–52.</li>
+<li>John, F. (1960). <i>Continuous dependence on data for solutions of partial differential equations with a prescribed bound</i>. Comm. Pure Appl. Math. 13.</li>
+<li>Landauer, R. (1961). <i>Irreversibility and heat generation in the computing process</i>. IBM J. Res. Dev. 5.</li>
+<li>Bennett, C. H. (1973). <i>Logical reversibility of computation</i>. IBM J. Res. Dev. 17.</li>
+<li>Hedlund, G. A. (1969). <i>Endomorphisms and automorphisms of the shift dynamical system</i>. Math. Systems Theory 3.</li>
+<li>Myhill, J. (1963). <i>The converse of Moore's Garden-of-Eden theorem</i>. Proc. AMS 14.</li>
+<li>Amoroso, S., Patt, Y. N. (1972). <i>Decision procedures for surjectivity and injectivity of parallel maps for tessellation structures</i>. J. Comput. Syst. Sci. 6.</li>
+<li>Kari, J. (1994). <i>Reversibility and surjectivity problems of cellular automata</i>. J. Comput. Syst. Sci. 48.</li>
+<li>Martin, O., Odlyzko, A. M., Wolfram, S. (1984). <i>Algebraic properties of cellular automata</i>. Commun. Math. Phys. 93.</li>
+<li>Moore, C. (1990). <i>Unpredictability and undecidability in dynamical systems</i>. Phys. Rev. Lett. 64, 2354.</li>
+<li>Lebowitz, J. L. (1993). <i>Boltzmann's entropy and time's arrow</i>. Physics Today 46(9).</li>
+<li>Albert, D. Z. (2000). <i>Time and Chance</i>. Harvard Univ. Press.</li>
+<li>Pearl, J. (2009). <i>Causality: Models, Reasoning, and Inference</i>, 2nd ed. Cambridge Univ. Press.</li>
+<li>Halpern, J. Y., Pearl, J. (2005). <i>Causes and explanations: A structural-model approach. Part I: Causes</i>. Brit. J. Phil. Sci. 56.</li>
+<li>Rubenstein, P. K. et al. (2017). <i>Causal consistency of structural equation models</i>. UAI 2017.</li>
+<li>Beckers, S., Halpern, J. Y. (2019). <i>Abstracting causal models</i>. AAAI 2019.</li>
+</ol>
+
+<footer>
+实验代码（Python，numpy）已保存在项目文件 <code>research/traceability/code/</code>：<code>kac.py</code>、<code>eca.py</code>、<code>size.py</code>、<code>lump.py</code>。文献条目凭记忆整理，正式引用前请逐条对照原文核实卷号与页码。
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+try{
+  renderMathInElement(document.body,{
+    delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],
+    output:"mathml", throwOnError:false
+  });
+}catch(e){console.log("KaTeX render failed",e)}
+</script>

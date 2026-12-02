@@ -1,0 +1,566 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dK}{d_{\mathrm{K}}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+
+\title{A sharp threshold for macroscopic memory in the Kac ring}
+
+% TODO(Pan): fill in your full name and affiliation.
+\author{Pan}
+\address{}
+\email{}
+
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+The Kac ring is a deterministic, time-reversible model of $N$ balls moving on a ring of $N$ sites, a random set of which (each site independently with probability $\mu$) flips the colour of the passing ball.
+Its macroscopic observable, the colour imbalance $\delta_t$, follows on average the ``Boltzmann'' law $\E\delta_t = r^t\delta_0$ with $r = 1-2\mu$, while its fluctuations are of order $N^{-1/2}$.
+We ask how long an observer who sees only $\delta_t$ can tell which of two macroscopic initial states the system started from.
+We prove that this macroscopic memory exhibits a cutoff: the optimal threshold test distinguishes the all-white from the all-black initial state with vanishing error for $t \le t_N - \omega_N$ and does no better than chance for $t_N + \omega_N \le t \le N^{1/2-\kappa}$, where
+\[
+  t_N = \frac{\ln N}{2\ln(1/|r|)},\qquad \omega_N\to\infty .
+\]
+Inside the window $t = t_N + s$ the distinguishability converges to the explicit profile $2\Phi(|r|^{s}/\sigma_\infty)-1$ with $\sigma_\infty^2 = (1+r^2)/(1-r^2)$.
+The proofs rest on an exact formula for $\Var\delta_t$ and a Berry--Esseen bound for $\delta_t$ that holds uniformly for $t \le N/2$ with error $O((t^2/N)^{1/8})$.
+Since the dynamics is a permutation of a finite set and has no positive Lyapunov exponent, the threshold is purely statistical.
+We compare the result with chaotic predictability horizons and with the cutoff phenomenon for Markov chains, and we report simulations that confirm the predicted collapse.
+\end{abstract}
+
+\subjclass[2020]{82C05, 60F05, 37A60, 60J10}
+\keywords{Kac ring, macroscopic irreversibility, cutoff phenomenon, central limit theorem under local dependence, predictability}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+Macroscopic laws such as the Boltzmann equation or the equations of hydrodynamics forget the details of the microscopic state.
+Recent work has made this precise for hard-sphere gases on increasingly long time scales: from Lanford's short-time theorem \cite{Lan75} to the derivation of the Boltzmann equation for as long as its solution exists \cite{DHM24} and the subsequent passage to fluid equations \cite{DHM25}; fluctuations and large deviations around the Boltzmann limit were obtained in \cite{BGSS23}.
+A complementary and more elementary question is \emph{quantitative}: for a system of finite size $N$, after how much time does a macroscopic observation stop carrying any information about the macroscopic initial condition?
+Past that time a statistical (equilibrium) description is not only convenient but forced, since the observed signal is indistinguishable from noise.
+We call this time the \emph{statistical threshold}.
+
+Two mechanisms are usually invoked for such thresholds.
+The first is \emph{chaos}: an initial uncertainty $\epsilon$ grows like $\epsilon e^{\lambda t}$, giving a microscopic prediction horizon of order $\lambda^{-1}\ln(1/\epsilon)$.
+The second is the \emph{law of large numbers}: a macroscopic signal decaying like $e^{-\gamma t}$ is masked by fluctuations of order $N^{-1/2}$ after a time of order $(2\gamma)^{-1}\ln N$.
+The aim of this note is to isolate the second mechanism in a model where the first is absent, and to prove that the threshold it produces is \emph{sharp}.
+
+\subsection*{The model}
+Kac's ring model \cite{Kac56,Kac59} (see \cite{GO09} for a modern introduction) consists of $N$ sites on a circle, $\Z_N$, each carrying a ball that is white ($+1$) or black ($-1$).
+Some edges carry a marker.
+At each time step every ball moves one site clockwise, and changes colour if it crosses a marker.
+The dynamics is deterministic, reversible and $2N$-periodic, yet for a ``typical'' placement of markers with density $\mu$ the colour imbalance
+\[
+  \delta_t = \frac1N\sum_{i\in\Z_N}\eta_i(t)
+\]
+relaxes like $r^t\delta_0$, $r=1-2\mu$, over times much shorter than $N$.
+This is the toy version of Boltzmann's \emph{Stosszahlansatz}, and it is the standard illustration of how macroscopic irreversibility coexists with microscopic reversibility \cite{Kac59,Leb93,GO09}.
+Fluctuations of macroscopic paths at fixed times were recently studied by Hiura \cite{Hiu22}, who obtained a discrete Ornstein--Uhlenbeck description and a fluctuation relation.
+Here we study a different regime, in which $t$ grows with $N$ like $\ln N$.
+
+\subsection*{Main results}
+Let the markers be i.i.d.\ with probability $\mu\in(0,1)\setminus\{\tfrac12\}$, so that $0<|r|<1$.
+Consider two macroscopic hypotheses about the initial state, $H_+$: all balls white, and $H_-$: all balls black.
+An observer knows $N$ and $\mu$ but not the marker configuration, and observes $\delta_t$ only.
+Let $D_N(t)$ be the Kolmogorov distance between the laws of $\delta_t$ under $H_+$ and $H_-$; it is the largest advantage over random guessing of a threshold test (Remark~\ref{rem:tests}).
+Write $\Phi$ for the standard normal distribution function and
+\[
+  t_N=\frac{\ln N}{2\ln(1/|r|)},\qquad
+  \sigma_\infty^2=\frac{1+r^2}{1-r^2}.
+\]
+
+\begin{theorem}[Cutoff of macroscopic memory; informal version of Corollary~\ref{cor:cutoff}]\label{thm:main}
+Let $t=t(N)$ be integer valued.
+\begin{enumerate}
+  \item If $t-t_N\to-\infty$, then $D_N(t)\to1$.
+  \item If $t-t_N\to s\in\R$, then $D_N(t)\to 2\Phi\big(|r|^{s}/\sigma_\infty\big)-1$.
+  \item If $t-t_N\to+\infty$ and $t=o(\sqrt N)$, then $D_N(t)\to0$.
+\end{enumerate}
+\end{theorem}
+
+Thus the memory of the macroscopic initial state is lost abruptly, in a window of width $O(1)$ around $t_N$, in exact analogy with the cutoff phenomenon for Markov chains \cite{Dia96,LP17}.
+The ingredients are of independent interest:
+an exact formula for $\Var\delta_t$ valid for all $t\le N/2$ (Proposition~\ref{prop:moments}),
+a Berry--Esseen bound for $\delta_t$ with error $C(r)(t^2/N)^{1/8}$, uniform in $1\le t\le N/2$ (Theorem~\ref{thm:BE}),
+and a quenched statement: for a single typical ring, the sign of $\delta_t$ reports the initial state correctly at all times up to $t_N-w$ with probability at least $1-C|r|^{2w}$ (Theorem~\ref{thm:quenched}).
+
+\subsection*{Relation to other work}
+Cutoff for $n$-tuples of \emph{independent} exponentially converging processes, occurring at $(2\gamma)^{-1}\ln n$, was established by Ycart \cite{Yca99} and Barrera, Lachaud and Ycart \cite{BLY06}.
+The mechanism behind Theorem~\ref{thm:main} is the same signal-versus-$\sqrt N$ competition, but the Kac ring is not a product system: all balls share the same quenched markers, the terms of $\delta_t$ are $t$-dependent with $t\to\infty$, and the dynamics is deterministic.
+We also measure memory through a single macroscopic observable rather than through the full law of the microstate.
+To our knowledge the cutoff of macroscopic memory in the Kac ring has not been stated before; variance computations for the Kac ring go back to Kac \cite{Kac59} (see also \cite{GO09}), and we include a self-contained proof of the form we need.
+
+\subsection*{Organisation}
+Section~\ref{sec:model} sets up the model and computes the first two moments.
+Section~\ref{sec:BE} proves the uniform normal approximation.
+Section~\ref{sec:main} states and proves the cutoff and the quenched persistence result.
+Section~\ref{sec:num} reports simulations, and Section~\ref{sec:disc} discusses the physical meaning of $t_N$ and open problems.
+
+%=====================================================================
+\section{Model and exact moments}\label{sec:model}
+
+Fix $N\ge2$ and identify sites with $\Z_N$.
+Let $(\varepsilon_j)_{j\in\Z_N}$ be i.i.d.\ with $\PP(\varepsilon_j=-1)=\mu$ and $\PP(\varepsilon_j=+1)=1-\mu$; $\varepsilon_j=-1$ means that the edge from $j$ to $j+1$ carries a marker.
+Thus $\E\varepsilon_j=r:=1-2\mu$.
+The colours $\eta(t)\in\{\pm1\}^{\Z_N}$ evolve by
+\begin{equation}\label{eq:dyn}
+  \eta_{i+1}(t+1)=\varepsilon_i\,\eta_i(t),\qquad i\in\Z_N,\ t\ge0.
+\end{equation}
+
+\begin{lemma}\label{lem:rep}
+For $t\ge0$ and $i\in\Z_N$,
+$\eta_i(t)=\eta_{i-t}(0)\prod_{j=i-t}^{i-1}\varepsilon_j$, indices taken modulo $N$.
+In particular, under $H_\pm$ (i.e.\ $\eta(0)\equiv\pm1$),
+\begin{equation}\label{eq:delta}
+  \delta_t^{\pm}=\pm\frac1N\sum_{i\in\Z_N}X_i^{(t)},\qquad
+  X_i^{(t)}:=\prod_{j\in W_i}\varepsilon_j,\quad W_i:=\{i-t,\dots,i-1\}\subset\Z_N .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induction on $t$ using \eqref{eq:dyn}.
+\end{proof}
+
+For $1\le t\le N$ the window $W_i$ consists of $t$ distinct sites.
+Note that $\delta^-_t=-\delta^+_t$ pathwise; in particular the law of $\delta_t^-$ is the reflection of the law of $\delta_t^+$.
+We write $\delta_t:=\delta_t^+$.
+
+\begin{remark}[Recurrence]\label{rem:recurrence}
+At $t=N$ every window is all of $\Z_N$, so $\delta_N=\Pi\,\delta_0$ with $\Pi=\prod_{j}\varepsilon_j$; at $t=2N$, $\delta_{2N}=\delta_0$.
+So the microscopic memory always returns (Poincaré recurrence), but at $t=N$ the sign, which is the only information distinguishing $H_+$ from $H_-$, is retained only with advantage $|r|^N$.
+All results below concern $t\le N/2$.
+\end{remark}
+
+\begin{proposition}[Exact moments]\label{prop:moments}
+Let $1\le t\le N/2$.
+\begin{enumerate}
+  \item $\E\delta_t=r^t$.
+  \item For $i,k\in\Z_N$ at cyclic distance $d=\min(|i-k|,N-|i-k|)$,
+  \begin{equation}\label{eq:cov}
+    \Cov\big(X_i^{(t)},X_k^{(t)}\big)=r^{2\min(d,t)}-r^{2t}\ \ge 0 .
+  \end{equation}
+  \item $N\Var\delta_t=\sigma_t^2$, where
+  \begin{equation}\label{eq:sigma}
+    \sigma_t^2:=1+2\sum_{d=1}^{t-1}r^{2d}-(2t-1)\,r^{2t}=\sum_{k\in\Z_N}\Cov\big(X_i^{(t)},X_k^{(t)}\big)\quad\text{for every }i.
+  \end{equation}
+  \item $t\mapsto\sigma_t^2$ is strictly increasing, $\sigma_1^2=1-r^2$, and
+  \[
+    0<\sigma_\infty^2-\sigma_t^2\le\frac{(2t+1)\,r^{2t}}{1-r^2},\qquad \sigma_\infty^2=\frac{1+r^2}{1-r^2}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $X_i^{(t)}$ is a product of $t$ independent variables of mean $r$.
+
+(2) Since $\varepsilon_j^2=1$, $X_i^{(t)}X_k^{(t)}=\prod_{j\in W_i\triangle W_k}\varepsilon_j$, whence $\E[X_iX_k]=r^{|W_i\triangle W_k|}$.
+Both windows are arcs of length $t\le N/2$ whose starting points are at cyclic distance $d\le N/2$.
+If $d<t$, the arcs overlap on one side only (the complementary gap has length $N-d\ge N/2\ge t$), so they share $t-d$ sites and $|W_i\triangle W_k|=2d$.
+If $d\ge t$, the arcs are disjoint (again because $N-d\ge t$), and $|W_i\triangle W_k|=2t$.
+Hence $|W_i\triangle W_k|=2\min(d,t)$, which gives \eqref{eq:cov}; non-negativity holds because $r^{2m}=|r|^{2m}$ is non-increasing in $m$.
+
+(3) By (2), only offsets with $d<t$ contribute.
+For fixed $i$ there is one $k$ with $d=0$ and exactly two with $d=m$ for each $1\le m\le t-1$ (since $t-1<N/2$).
+Thus $\sum_k\Cov(X_i,X_k)=(1-r^{2t})+2\sum_{m=1}^{t-1}(r^{2m}-r^{2t})$, which equals \eqref{eq:sigma}.
+Summing over $i$ and dividing by $N^2$ gives $\Var\delta_t=\sigma_t^2/N$.
+
+(4) A direct computation gives $\sigma_{t+1}^2-\sigma_t^2=(2t+1)\,r^{2t}(1-r^2)>0$.
+Letting $t\to\infty$ in \eqref{eq:sigma} gives $\sigma_\infty^2=1+2r^2/(1-r^2)$, and
+$\sigma_\infty^2-\sigma_t^2=2r^{2t}/(1-r^2)+(2t-1)r^{2t}\le(2t+1)r^{2t}/(1-r^2)$.
+\end{proof}
+
+%=====================================================================
+\section{Normal approximation uniformly in time}\label{sec:BE}
+
+Let $s_t:=\sqrt N\,\sigma_t$ and $S_t:=N(\delta_t-r^t)=\sum_i Y_i$ with $Y_i:=X_i^{(t)}-r^t$.
+Define
+\[
+  \Delta_N(t):=\sup_{x\in\R}\max\Big\{\big|\PP(S_t\le x s_t)-\Phi(x)\big|,\ \big|\PP(S_t<x s_t)-\Phi(x)\big|\Big\}.
+\]
+
+\begin{theorem}\label{thm:BE}
+For all $N\ge2$ and all integers $1\le t\le N/2$,
+\[
+  \Delta_N(t)\le\frac{7}{\sqrt{1-r^2}}\Big(\frac{t^2}{N}\Big)^{1/8}.
+\]
+\end{theorem}
+
+For fixed $t$ the central limit theorem for $m$-dependent sequences \cite{HR48}, or the Stein-method bounds of \cite{CS04}, would suffice; the point here is uniformity in $t$, which allows $t$ to grow like $\ln N$ (and in fact up to $o(\sqrt N)$).
+We give an elementary proof by Bernstein blocking, using only the classical Berry--Esseen inequality for independent, non-identically distributed summands: if $B_1,\dots,B_K$ are independent, centred, with $V=\sum_k\Var B_k>0$, then
+\begin{equation}\label{eq:BEclassical}
+  \sup_x\Big|\PP\Big(\textstyle\sum_kB_k\le x\sqrt V\Big)-\Phi(x)\Big|\le C_0\,\frac{\sum_k\E|B_k|^3}{V^{3/2}},\qquad C_0\le0.56,
+\end{equation}
+see \cite{She10}.
+We also use the elementary bound, valid for $\lambda\ge1$,
+\begin{equation}\label{eq:scale}
+  \sup_x|\Phi(\lambda x)-\Phi(x)|\le\frac{\lambda-1}{\sqrt{2\pi e}},
+\end{equation}
+which follows from the mean value theorem, $\Phi(\lambda x)-\Phi(x)=(\lambda-1)x\varphi(\xi)$ with $|\xi|\ge|x|$, and $\sup_x|x|\varphi(x)=(2\pi e)^{-1/2}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:BE}]
+Write $\rho:=t^2/N$ and $\sigma:=\sigma_t$; recall $\sigma\ge\sigma_1=\sqrt{1-r^2}$ by Proposition~\ref{prop:moments}(4).
+
+\emph{Step 0 (trivial range).}
+If $\rho>2^{-13}$ then $\rho^{1/8}>2^{-13/8}>0.3$, so $\Delta_N(t)\le1<4\rho^{1/8}$ and the claim holds since $\sigma_1\le1$.
+Assume from now on $\rho\le2^{-13}$, i.e.\ $N\ge2^{13}t^2\ge 2^{13}$.
+
+\emph{Step 1 (blocks).}
+Let $L:=\lceil t^{1/4}N^{3/8}\rceil$.
+Then $L\ge t^{1/4}(2^{13}t^2)^{3/8}\ge 2^{4}t$ and $L\le N^{1/2}+1$, so $L+t\le 2N^{1/2}+1\le N/4$.
+Let $K:=\lfloor N/(L+t)\rfloor\ge4$.
+Partition $\Z_N$ into consecutive arcs $I_1,J_1,I_2,J_2,\dots,I_K,J_K$ (in cyclic order) with $|I_k|=L$, $|J_k|=t$ for $k<K$, and $|J_K|=N-KL-(K-1)t\ge t$.
+Put $I=\bigcup I_k$, $J=\bigcup J_k$, $B_k=\sum_{i\in I_k}Y_i$, $B=\sum_kB_k$, $G=\sum_{i\in J}Y_i$, so that $S_t=B+G$.
+The gap fraction $u:=|J|/N$ satisfies, since $K(L+t)>N-(L+t)$,
+\[
+  |J|=N-K(L+t)+Kt<(L+t)+\frac{Nt}{L+t}\le 2L+\frac{Nt}{L},
+  \qquad\text{so}\qquad u\le\frac{2L}{N}+\frac tL .
+\]
+Here $t/L\le t^{3/4}N^{-3/8}=\rho^{3/8}$, and $2L/N\le 3N^{-1/2}\le3\rho^{1/2}=3\rho^{1/8}\cdot\rho^{3/8}\le\rho^{3/8}$, because $N^{-1}\le\rho$ and $3\rho^{1/8}\le3\cdot2^{-13/8}<1$.
+Hence
+\begin{equation}\label{eq:u}
+  u\le 2\rho^{3/8}\le 2\cdot2^{-39/8}<\tfrac14 .
+\end{equation}
+
+\emph{Step 2 (independence).}
+$Y_i$ is a function of $(\varepsilon_j)_{j\in W_i}$.
+If $I_k=\{a,\dots,a+L-1\}$, then $B_k$ depends only on $\varepsilon_j$ with $j\in\{a-t,\dots,a+L-2\}$.
+Consecutive arcs $I_k,I_{k+1}$ are separated by a gap of length at least $t$, so these index sets are pairwise disjoint (also across the gap $J_K$ that closes the circle).
+Hence $B_1,\dots,B_K$ are independent.
+
+\emph{Step 3 (variances).}
+Let $c_i:=\sum_k\Cov(Y_i,Y_k)=\sigma^2$ by \eqref{eq:sigma}.
+All covariances are non-negative by \eqref{eq:cov}, so
+\begin{align*}
+  V:=\Var B&=\sum_{i,k\in I}\Cov(Y_i,Y_k)\le\sum_{i\in I}c_i\le N\sigma^2,\\
+  V&\ge\sum_{i\in I}c_i-\sum_{i\in I,\,k\in J}\Cov(Y_i,Y_k)\ge|I|\sigma^2-\sum_{k\in J}c_k=(1-2u)N\sigma^2\ge\tfrac12N\sigma^2,\\
+  \Var G&\le\sum_{i\in J}c_i=uN\sigma^2 .
+\end{align*}
+
+\emph{Step 4 (Berry--Esseen for $B$).}
+Since $|Y_i|\le2$, $|B_k|\le2L$ and $\E|B_k|^3\le2L\,\Var B_k$.
+By \eqref{eq:BEclassical}, for all $x$ (and, letting $x'\uparrow x$, also with strict inequality),
+\[
+  \Big|\PP(B\le x\sqrt V)-\Phi(x)\Big|\le\beta:=\frac{2C_0L}{\sqrt V}\le\frac{2\sqrt2\,C_0L}{\sigma\sqrt N}.
+\]
+As $L/\sqrt N\le t^{1/4}N^{-1/8}+N^{-1/2}\le 2\rho^{1/8}$, we get $\beta\le 4\sqrt2\,C_0\rho^{1/8}/\sigma_1\le 3.2\,\rho^{1/8}/\sigma_1$.
+
+\emph{Step 5 (adding the gaps).}
+Let $a>0$ and $\lambda:=s_t/\sqrt V\ge1$.
+By Chebyshev, $\PP(|G|>a)\le uN\sigma^2/a^2$.
+Hence
+\[
+  \PP(S_t\le xs_t)\le\PP(B\le xs_t+a)+\PP(|G|>a)\le\Phi\Big(\lambda x+\frac a{\sqrt V}\Big)+\beta+\frac{uN\sigma^2}{a^2},
+\]
+and similarly $\PP(S_t\le xs_t)\ge\Phi(\lambda x-a/\sqrt V)-\beta-uN\sigma^2/a^2$; the same bounds hold for $\PP(S_t<xs_t)$.
+Now $|\Phi(\lambda x\pm a/\sqrt V)-\Phi(\lambda x)|\le a/\sqrt{2\pi V}$, and by \eqref{eq:scale} $|\Phi(\lambda x)-\Phi(x)|\le(\lambda-1)/\sqrt{2\pi e}$, where $\lambda-1\le\lambda^2-1\le(1-2u)^{-1}-1\le4u$ by \eqref{eq:u}.
+Choose $a:=\sigma\sqrt N\,u^{1/3}$.
+Using $V\ge N\sigma^2/2$,
+\[
+  \Delta_N(t)\le\beta+u^{1/3}+\frac{u^{1/3}}{\sqrt\pi}+\frac{4u}{\sqrt{2\pi e}} .
+\]
+By \eqref{eq:u}, $u^{1/3}\le2^{1/3}\rho^{1/8}\le1.26\,\rho^{1/8}$ and $u\le2\rho^{3/8}\le2\cdot2^{-13/4}\rho^{1/8}\le0.3\,\rho^{1/8}$.
+Therefore
+\[
+  \Delta_N(t)\le\Big(\frac{3.2}{\sigma_1}+1.26\Big(1+\frac1{\sqrt\pi}\Big)+0.3\Big)\rho^{1/8}\le\frac{7}{\sigma_1}\,\rho^{1/8},
+\]
+using $\sigma_1\le1$.
+Together with Step~0 this proves the theorem.
+\end{proof}
+
+%=====================================================================
+\section{Cutoff of macroscopic memory}\label{sec:main}
+
+\begin{definition}
+Let $F_t^\pm(z):=\PP(\delta_t^\pm\le z)$. The \emph{macroscopic memory} at time $t$ is
+\[
+  D_N(t):=\dK\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)=\sup_{z\in\R}\big|F_t^+(z)-F_t^-(z)\big|.
+\]
+\end{definition}
+
+\begin{remark}[Operational meaning]\label{rem:tests}
+A threshold test decides $H_-$ when $\delta_t\le z$ (or, with the opposite orientation, when $\delta_t>z$).
+Its advantage over random guessing, $\PP_{H_-}(\text{decide }H_-)-\PP_{H_+}(\text{decide }H_-)$, is $\pm(F_t^-(z)-F_t^+(z))$, so $D_N(t)$ is the largest advantage achievable by threshold tests, and $(1-D_N(t))/2$ is the smallest Bayes error among them under a uniform prior.
+Since $\dTV\ge\dK$, the lower bounds below also hold for the total variation distance, i.e.\ for arbitrary tests.
+\end{remark}
+
+\begin{theorem}[Memory below $t_N$]\label{thm:memory}
+For all integers $1\le t\le N/2$,
+\[
+  \dTV\big(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t)\big)\ \ge\ D_N(t)\ \ge\ 1-\frac{2\sigma_t^2}{N\,r^{2t}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $m=r^t$ and suppose $m>0$ (the case $m<0$ is symmetric).
+By Chebyshev and Proposition~\ref{prop:moments}, $\PP(\delta_t\le0)\le\PP(|\delta_t-m|\ge m)\le\sigma_t^2/(Nm^2)$.
+Since $\delta^-_t=-\delta_t$, $F_t^-(0)=\PP(\delta_t\ge0)\ge1-\sigma_t^2/(Nm^2)$.
+Hence $D_N(t)\ge F_t^-(0)-F_t^+(0)\ge1-2\sigma_t^2/(Nm^2)$.
+\end{proof}
+
+\begin{theorem}[Profile]\label{thm:profile}
+For all integers $1\le t\le N/2$,
+\[
+  \Big|D_N(t)-\Big(2\Phi\Big(\frac{\sqrt N\,|r|^t}{\sigma_t}\Big)-1\Big)\Big|\le2\Delta_N(t)\le\frac{14}{\sqrt{1-r^2}}\Big(\frac{t^2}{N}\Big)^{1/8}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $m=r^t$ and $\alpha=\sqrt N/\sigma_t$.
+Since $\delta_t=m+S_t/N$ and $S_t/s_t=\alpha(\delta_t-m)$, the definition of $\Delta_N(t)$ gives
+$F_t^+(z)=\Phi(\alpha(z-m))+e_1$ with $|e_1|\le\Delta_N(t)$.
+Next, $F_t^-(z)=\PP(\delta_t\ge-z)=1-\PP(\delta_t<-z)=1-\Phi(\alpha(-z-m))+e_2=\Phi(\alpha(z+m))+e_2$ with $|e_2|\le\Delta_N(t)$.
+Hence $F_t^+(z)-F_t^-(z)=\Phi(\alpha(z-m))-\Phi(\alpha(z+m))+e_1-e_2$.
+The function $z\mapsto|\Phi(\alpha(z-m))-\Phi(\alpha(z+m))|$ is maximised at $z=0$, by symmetry and unimodality of the Gaussian density, where it equals $2\Phi(\alpha|m|)-1$.
+Taking suprema gives the first inequality; the second is Theorem~\ref{thm:BE}.
+\end{proof}
+
+\begin{corollary}[Cutoff]\label{cor:cutoff}
+Let $t_N=\ln N/(2\ln(1/|r|))$ and let $t=t(N)\in\{1,\dots,\lfloor N/2\rfloor\}$.
+\begin{enumerate}
+  \item If $t-t_N\le -w$ with $w\ge0$, then $D_N(t)\ge1-2\sigma_\infty^2|r|^{2w}$.
+  \item If $t-t_N\to s\in\R$, then $D_N(t)\to2\Phi(|r|^s/\sigma_\infty)-1$.
+  \item For every $\kappa\in(0,\tfrac12)$ and $w\ge0$,
+  \[
+    \sup_{t_N+w\le t\le N^{1/2-\kappa}}D_N(t)\le\sqrt{\frac2\pi}\,\frac{|r|^{w}}{\sqrt{1-r^2}}+\frac{14}{\sqrt{1-r^2}}N^{-\kappa/4}.
+  \]
+\end{enumerate}
+In particular the family $(D_N)$ exhibits a cutoff at $t_N$ with window of order one.
+\end{corollary}
+
+\begin{proof}
+Note that $N|r|^{2t}=|r|^{2(t-t_N)}$, i.e.\ $\sqrt N|r|^t=|r|^{t-t_N}$.
+(1) follows from Theorem~\ref{thm:memory} and $\sigma_t\le\sigma_\infty$.
+(2) Here $t\to\infty$ and $t^2/N\to0$, so $\sigma_t\to\sigma_\infty$ by Proposition~\ref{prop:moments}(4) and $\Delta_N(t)\to0$; apply Theorem~\ref{thm:profile}.
+(3) Use Theorem~\ref{thm:profile}, $2\Phi(y)-1\le y\sqrt{2/\pi}$, $\sigma_t\ge\sqrt{1-r^2}$ and $(t^2/N)^{1/8}\le N^{-\kappa/4}$.
+\end{proof}
+
+The next result is quenched: it concerns a single realisation of the markers, and the whole trajectory up to time $t_N-w$.
+
+\begin{theorem}[Quenched persistence]\label{thm:quenched}
+For every integer $1\le T\le N/2$,
+\[
+  \PP\Big(\big|\delta_t-r^t\big|<\tfrac12|r|^t\ \text{for all }1\le t\le T\Big)\ \ge\ 1-\frac{4\sigma_\infty^2}{1-r^2}\,\frac{|r|^{-2T}}{N}.
+\]
+In particular, if $T\le t_N-w$, this probability is at least $1-4\sigma_\infty^2|r|^{2w}/(1-r^2)$, and on this event $\operatorname{sign}(r^t\delta_t)=+1$ for all $t\le T$, so the sign of the macroscopic observable identifies the initial state at every such time.
+\end{theorem}
+
+\begin{proof}
+By Chebyshev and a union bound, the complementary probability is at most
+\[
+  \sum_{t=1}^T\frac{4\sigma_t^2}{Nr^{2t}}\le\frac{4\sigma_\infty^2}{N}\sum_{t=1}^Tx^t,\qquad x=|r|^{-2}>1,
+\]
+and $\sum_{t=1}^Tx^t\le x^T/(1-x^{-1})=|r|^{-2T}/(1-r^2)$.
+If $T\le t_N-w$ then $|r|^{-2T}\le|r|^{-2t_N}|r|^{2w}=N|r|^{2w}$.
+\end{proof}
+
+\begin{remark}[Total variation]
+Theorem~\ref{thm:memory} bounds the total variation distance from below.
+An upper bound on $\dTV$ above the cutoff would require a \emph{local} limit theorem: $N\delta_t$ lives on the lattice $N-2\Z$ under both hypotheses, and the Kolmogorov bound of Theorem~\ref{thm:BE} does not control point probabilities.
+We expect $\dTV\to0$ for $t-t_N\to\infty$, $t=o(\sqrt N)$, but leave this open (Question~\ref{q:tv}).
+\end{remark}
+
+%=====================================================================
+\section{Numerical experiments}\label{sec:num}
+
+We sampled independent marker configurations and computed $\delta_t$ exactly via parity prefix sums: with $b_j=\mathbf 1\{\varepsilon_j=-1\}$ and $p_k=\sum_{j<k}b_j\bmod2$ (indices extended periodically), $X_i^{(t)}=(-1)^{p_{i}\oplus p_{i+t}}$ up to a shift of labels, so each $\delta_t$ costs $O(N)$ operations.
+We used $\mu\in\{0.1,0.25\}$ ($r=0.8,0.5$), $N\in\{10^4,10^5,10^6\}$, and $M=4000,2000,400$ samples respectively.
+Code is available from the author.
+
+Figure~\ref{fig:paths} shows individual trajectories: $|\delta_t|$ follows $r^t$ until it meets the noise floor $\sigma_\infty/\sqrt N$ near $t_N$, after which it fluctuates at that level.
+Figure~\ref{fig:var} compares the empirical $N\Var\delta_t$ with $\sigma_t^2$ from Proposition~\ref{prop:moments}; the agreement is within sampling error.
+Figure~\ref{fig:cutoff} plots the empirical Kolmogorov distance $\widehat D_N(t)$ (two-sample statistic between the samples of $\delta_t$ and $-\delta_t$) against $s=t-t_N$.
+For both values of $\mu$ the three system sizes collapse onto the predicted profile $2\Phi(r^s/\sigma_\infty)-1$.
+The plateau of the $N=10^6$ data for $s\gtrsim5$ is the sampling floor of the two-sample statistic, of order $M^{-1/2}$ with $M=400$.
+
+Table~\ref{tab:quenched} reports the fraction of rings with $\delta_t>r^t/2$ for all $1\le t\le\lfloor t_N-w\rfloor$.
+The fractions depend on $w$ but hardly on $N$, as predicted by the $O(1)$ window, while the Chebyshev bound of Theorem~\ref{thm:quenched} is only informative for larger $w$ (it requires $|r|^{2w}<(1-r^2)/(4\sigma_\infty^2)$, i.e.\ $w\gtrsim 8.8$ for $r=0.8$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_paths.pdf}
+\caption{Five independent trajectories of $|\delta_t|$ for $\mu=0.1$ ($r=0.8$). Dashed: $r^t$. Dotted: noise level $\sigma_\infty/\sqrt N$. Dash-dotted: $t_N$.}
+\label{fig:paths}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{figs/fig2_variance.pdf}
+\caption{Empirical $N\Var\delta_t$ versus the exact formula $\sigma_t^2$ of Proposition~\ref{prop:moments}, $\mu=0.1$.}
+\label{fig:var}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig3_cutoff.pdf}
+\caption{Empirical macroscopic memory $\widehat D_N(t)$ against $s=t-t_N$, compared with the limiting profile of Corollary~\ref{cor:cutoff}(2).}
+\label{fig:cutoff}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $w=0$ & $w=2$ & $w=4$ & $w=6$ & $w=8$\\
+\midrule
+$N=10^4$ ($t_N=20.64$) & 0.529 & 0.624 & 0.718 & 0.843 & 0.946\\
+$N=10^5$ ($t_N=25.80$) & 0.532 & 0.634 & 0.738 & 0.843 & 0.954\\
+$N=10^6$ ($t_N=30.96$) & 0.550 & 0.638 & 0.760 & 0.885 & 0.958\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Fraction of sampled rings ($\mu=0.1$) for which $\delta_t>r^t/2$ for all $1\le t\le\lfloor t_N-w\rfloor$.}
+\label{tab:quenched}
+\end{table}
+
+%=====================================================================
+\section{Discussion}\label{sec:disc}
+
+\subsection*{A statistical, not chaotic, threshold}
+The Kac dynamics is a permutation of the finite set $\{\pm1\}^{\Z_N}$; it has no sensitive dependence on initial conditions in any sense.
+Nevertheless, macroscopic memory is lost at a sharply defined time.
+In units of the macroscopic relaxation time $\tau=1/\ln(1/|r|)$ of the ``Boltzmann equation'' $\bar\delta_{t+1}=r\bar\delta_t$,
+\[
+  t_N=\tfrac12\,\tau\ln N .
+\]
+The dependence on $N$ is logarithmic.
+For $N=10^{9}$ (roughly the number of grains in a litre of fine sand) $t_N\approx10.4\,\tau$, and even for $N=6\times10^{23}$ it is only $t_N\approx27.4\,\tau$.
+So enlarging the system barely postpones the moment after which only a statistical description is meaningful.
+
+In chaotic systems a second, microscopic horizon $t_{\rm chaos}\approx\lambda^{-1}\ln(1/\epsilon)$ governs the prediction of individual trajectories.
+The two horizons answer different questions: $t_{\rm chaos}$ concerns the microstate given imprecise initial data, and $t_N$ concerns the macroscopic initial condition given macroscopic observations.
+The Kac ring shows that the second can be sharp even when the first is infinite.
+
+\subsection*{A general heuristic}
+The proof uses only three facts: a macroscopic mean that decays exponentially, $\E\delta_t=r^t$; fluctuations of size $\sigma_t/\sqrt N$ with $\sigma_t$ bounded above and below; and a normal approximation that is uniform for $t$ up to a power of $N$.
+Any macroscopic observable of an $N$-component system with these three properties exhibits a memory cutoff at $(2\gamma)^{-1}\ln N$, $\gamma$ being the macroscopic decay rate.
+For independent components this is the mechanism of \cite{Yca99,BLY06}; the Kac ring shows that the mechanism survives shared quenched disorder and deterministic dynamics.
+
+\subsection*{Open questions}
+\begin{question}\label{q:tv}
+Does $\dTV(\mathcal L(\delta^+_t),\mathcal L(\delta^-_t))\to0$ whenever $t-t_N\to\infty$ and $t=o(\sqrt N)$?
+This would follow from a local limit theorem for $\sum_iX_i^{(t)}$ that is uniform in $t$.
+\end{question}
+
+\begin{question}
+What happens for $\sqrt N\lesssim t\le N/2$?
+Theorem~\ref{thm:memory} remains valid, but our normal approximation degenerates.
+Does $D_N(t)$ stay close to $0$ until times of order $N$, where recurrence (Remark~\ref{rem:recurrence}) sets in?
+\end{question}
+
+\begin{question}
+Extend the cutoff to general macroscopic initial states $\delta_0=a$ versus $\delta_0=b$, to the multi-dimensional and continuous-time versions of the model, and to genuinely chaotic $N$-particle systems such as the Ehrenfest wind-tree or Lorentz gas, where the macroscopic decay rate is related to the spectral gap of a transfer operator.
+\end{question}
+
+\subsection*{Acknowledgements}
+% arXiv policy: AI tools cannot be listed as authors; their use should be disclosed.
+The author used an AI assistant (Claude, Anthropic) for literature search, drafting, and numerical code. All statements and proofs were checked by the author, who takes full responsibility for the content.
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BLY06}
+J.~Barrera, B.~Lachaud, and B.~Ycart,
+\emph{Cut-off for $n$-tuples of exponentially converging processes},
+Stochastic Process.\ Appl.\ \textbf{116} (2006), no.~10, 1433--1446.
+
+\bibitem{BGSS23}
+T.~Bodineau, I.~Gallagher, L.~Saint-Raymond, and S.~Simonella,
+\emph{Statistical dynamics of a hard sphere gas: fluctuating Boltzmann equation and large deviations},
+Ann.\ of Math.\ (2) \textbf{198} (2023).
+
+\bibitem{CS04}
+L.~H.~Y.~Chen and Q.-M.~Shao,
+\emph{Normal approximation under local dependence},
+Ann.\ Probab.\ \textbf{32} (2004), no.~3, 1985--2028.
+
+\bibitem{DHM24}
+Y.~Deng, Z.~Hani, and X.~Ma,
+\emph{Long time derivation of Boltzmann equation from hard sphere dynamics},
+arXiv:2408.07818, 2024.
+
+\bibitem{DHM25}
+Y.~Deng, Z.~Hani, and X.~Ma,
+\emph{Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory},
+arXiv:2503.01800, 2025.
+
+\bibitem{Dia96}
+P.~Diaconis,
+\emph{The cutoff phenomenon in finite Markov chains},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{93} (1996), no.~4, 1659--1664.
+
+\bibitem{GO09}
+G.~A.~Gottwald and M.~Oliver,
+\emph{Boltzmann's dilemma: an introduction to statistical mechanics via the Kac ring},
+SIAM Rev.\ \textbf{51} (2009), no.~3, 613--635.
+
+\bibitem{Hiu22}
+K.~Hiura,
+\emph{Macroscopic dynamical fluctuations in Kac ring model},
+J.\ Stat.\ Phys.\ \textbf{186} (2022), Paper No.~10.
+
+\bibitem{HR48}
+W.~Hoeffding and H.~Robbins,
+\emph{The central limit theorem for dependent random variables},
+Duke Math.\ J.\ \textbf{15} (1948), 773--780.
+
+\bibitem{Kac56}
+M.~Kac,
+\emph{Some remarks on the use of probability in classical statistical mechanics},
+Acad.\ Roy.\ Belg.\ Bull.\ Cl.\ Sci.\ (5) \textbf{42} (1956), 356--361.
+
+\bibitem{Kac59}
+M.~Kac,
+\emph{Probability and Related Topics in Physical Sciences},
+Interscience, New York, 1959.
+
+\bibitem{Lan75}
+O.~E.~Lanford III,
+\emph{Time evolution of large classical systems},
+in: Dynamical Systems, Theory and Applications, Lecture Notes in Phys.\ \textbf{38}, Springer, 1975, 1--111.
+
+\bibitem{Leb93}
+J.~L.~Lebowitz,
+\emph{Boltzmann's entropy and time's arrow},
+Physics Today \textbf{46} (1993), no.~9, 32--38.
+
+\bibitem{LP17}
+D.~A.~Levin and Y.~Peres,
+\emph{Markov Chains and Mixing Times}, 2nd ed.,
+American Mathematical Society, Providence, RI, 2017.
+
+\bibitem{She10}
+I.~G.~Shevtsova,
+\emph{An improvement of convergence rate estimates in the Lyapunov theorem},
+Dokl.\ Math.\ \textbf{82} (2010), no.~3, 862--864.
+
+\bibitem{Yca99}
+B.~Ycart,
+\emph{Cutoff for samples of Markov chains},
+ESAIM Probab.\ Stat.\ \textbf{3} (1999), 89--106.
+
+\end{thebibliography}
+\end{document}
