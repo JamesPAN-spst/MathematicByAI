@@ -3,6 +3,7 @@
 **论文**：*A Sharp Threshold for Macroscopic Memory in the Kac Ring*（作者署名 James Edualc，未发表工作稿）
 **时间**：2026-12-02，一天之内完成
 **最终版本**：[`13-v5-final-frozen/`](13-v5-final-frozen/)，已冻结
+**合作模式**：**1-1-1-2（3）**（1 = Claude，2 = GPT，3 = Gemini；（3）表示附加环节：Gemini 审的是 GPT 的审稿意见。记法见 [`LOG.md`](../LOG.md)）
 
 ## 分工
 
