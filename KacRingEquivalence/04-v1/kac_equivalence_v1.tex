@@ -1,0 +1,624 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{embedfile}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cum}{\operatorname{cum}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+\newcommand{\Hyp}{\operatorname{Hyp}}
+\newcommand{\simW}{\sim_{\mathrm W}}
+
+\title[Macroscopic equivalence of Kac rings]{Macroscopic equivalence of Kac rings:\\ initial ensembles, finite windows and the minimal correlation order}
+
+\author{James Edualc}
+\address{GitHub stockroom}
+
+\date{v1 (review draft), December 4, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In the Kac ring, $N$ balls move around a circle and change colour when they cross one of the marked edges. An observer who cannot see the markers and records only the colour imbalance $S_t$ of the balls sees the marker configuration only through the laws of $(S_t)$. We ask when two marker configurations are \emph{macroscopically equivalent}, that is, indistinguishable from such records, and we show that the answer depends sharply on the initial ensemble.
+From the all-white initial state, $S_t$ is the twisted autocorrelation of the prefix-sign sequence of the markers, so equivalence is homometry of binary sequences: it contains the dihedral symmetry, and it is strictly coarser for $N\ge12$ and only then.
+For independent fair initial colours, the joint law of $(S_0,\dots,S_T)$ is equivalent to the multiset of marker words of length $T$, and to the joint cumulants of order at most $r_T=2\lfloor (T+1)/2\rfloor$; at $T=N-1$ the equivalence classes are exactly the rotation orbits, so reflection symmetry is broken by fourth-order correlations. The order $r_T$ cannot be lowered in general: an Eulerian-circuit construction gives marker configurations that agree in all lower-order cumulants whenever both the number of marked and unmarked edges is at least $2^T$, while with two markers and $3\le T\le N/2$ it is never needed. The same classification holds for a single uniformly placed black ball, and macroscopically preserving conjugacies of the dynamics are exactly rotations.
+We also determine all exact macroscopic laws valid for every marker configuration: they are the quotients by binary cyclic codes, so no such law determines $S_t$. Block parities give an exact renormalisation $r\mapsto r^b$ for odd block length $b$, whereas for even $b$ the mean block-parity magnetisation never relaxes.
+All statements are proved; exhaustive enumerations for small $N$, which also support two conjectures, are reproducible from the embedded scripts.
+\end{abstract}
+
+\subjclass[2020]{82C05, 05B10, 94B15, 60E05, 37B15}
+\keywords{Kac ring, macroscopic equivalence, homometric sets, cumulants, de Bruijn graphs, cyclic codes, exact closure}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+Kac's ring model \cite{Kac56,Kac59,GO09} is the simplest deterministic, reversible system whose macroscopic observable relaxes: $N$ balls sit on the sites of $\Z_N$, some edges carry a marker, at each time step every ball moves one site clockwise, and a ball changes colour ($+1$ white, $-1$ black) when it crosses a marker. In a companion note \cite{Ed26} we studied \emph{when} the macroscopic imbalance $\delta_t=S_t/N$ forgets the initial macrostate, and found a cutoff at $t_N=\ln N/(2\ln(1/|r|))$, $r=1-2\mu$, together with exact parity invariants that survive it.
+The present note asks the complementary, ``transverse'' question: \emph{which microscopic environments are macroscopically indistinguishable?}
+
+The environment is the marker configuration $\varepsilon\in\{\pm1\}^{\Z_N}$. An observer who knows $N$ but not $\varepsilon$ prepares the system in some macroscopic way, records $S_0,S_1,\dots$, possibly over many restarts, and asks what can be learned about $\varepsilon$. Two configurations are \emph{macroscopically equivalent} if the laws of the records coincide. The answer depends on the preparation, and this dependence is our main theme. We consider three ensembles of initial colourings: the all-white state (W), independent fair colours (I), and the microcanonical shells $C_w$ with exactly $w$ black balls.
+
+\subsection*{A motivating example}
+Take $N=12$ and the marker sets $A=\{1,3,4,5,6,11\}$, $B=\{1,2,3,6,7,11\}$ (edge $j$ joins sites $j$ and $j+1$). They are not related by a rotation or a reflection of the ring. Started from all white, both rings produce the same trajectory over a full period,
+\[
+(S_0,\dots,S_{12})=(12,0,0,0,0,0,4,0,0,0,0,0,12),
+\]
+and with independent fair colours all two-time covariances coincide. Nevertheless the fourth joint cumulant $\cum(S_0,S_1,S_2,S_3)$ equals $-8$ for $A$ and $+8$ for $B$ (Example~\ref{ex:12}). Two-point information cannot separate the rings; four-point information can.
+
+\subsection*{Main results}
+\begin{enumerate}
+\item \emph{All-white trajectories are autocorrelations} (Theorem~\ref{thm:dict}). With the prefix signs $h_j=\prod_{k<j}\varepsilon_k$, extended by $h_{j+N}=\Pi h_j$ where $\Pi=\prod_j\varepsilon_j$, one has $S_t=\sum_jh_jh_{j+t}$. Thus all-white equivalence $\simW$ is homometry of binary sequences in the periodic ($\Pi=1$) or antiperiodic ($\Pi=-1$) sector, i.e.\ equality of $|H(\xi)|$ over the $N$-th roots $\xi$ of $\Pi$. On a microcanonical shell, single-time laws see $\simW$ (up to a sign on the equilibrium shell) and two-time laws see it exactly (Proposition~\ref{prop:shell}).
+\item \emph{Non-rigidity} (Theorem~\ref{thm:nonrigid}). $\simW$ is strictly coarser than the dihedral orbit relation if and only if $N\ge12$; cyclic difference sets give whole families (Proposition~\ref{prop:diffset}).
+\item \emph{Finite windows} (Theorem~\ref{thm:window}, Corollary~\ref{cor:hier}). Under independent fair colours, equality of the laws of $(S_0,\dots,S_T)$ is equivalent to equality of the counts of marker words of length $T$, and to equality of all joint cumulants of order $\le r_T=2\lfloor(T+1)/2\rfloor$. The same holds for a single black ball placed uniformly (Proposition~\ref{prop:oneblack}). At $T=N-1$ the classes are the rotation orbits, so these ensembles are strictly finer than W.
+\item \emph{Minimal correlation order} (Theorem~\ref{thm:order}). The order $r_T$ is attained by explicit pairs built from Eulerian circuits in de Bruijn graphs whenever $\min(m,N-m)\ge2^T$ ($m$ the number of markers), but not when $m=2$, $3\le T\le N/2$. Exhaustive enumeration gives the exact region for $T\le5$, $N\le16$ (Figure~\ref{fig:phase}).
+\item \emph{Dynamical rigidity} (Theorem~\ref{thm:conj}). All Kac maps with the same $\Pi$ are conjugate, but a conjugacy that preserves the magnetisation up to a global sign exists only between rotations of the same ring (reflections if time reversal is allowed).
+\item \emph{Exact macroscopic laws} (Theorem~\ref{thm:codes}, Proposition~\ref{prop:block}). A partition of colourings is mapped into itself by the dynamics for \emph{every} marker configuration if and only if it consists of the cosets of a binary cyclic code. In particular no such exact law determines $S_t$ (Corollary~\ref{cor:noclosure}), and the parity invariants of \cite{Ed26} are of this form. Block parities over $b$ sites and $b$ time steps give an exact renormalisation to a Kac ring with markers of mean $r^b$; for odd $b$ the new markers are again i.i.d., whereas for even $b$ the mean block-parity magnetisation started from all white equals $r^b$ at all times $b\le t\le N-b+1$, so it never relaxes.
+\end{enumerate}
+
+\subsection*{Relation to other work}
+Homometric sets go back to Patterson's analysis of ambiguities in X-ray crystallography \cite{Pat44}; their algebraic structure was studied by Rosenblatt and Seymour \cite{RS82}, and the cyclic case under the name of $Z$-related sets in music theory \cite{JJ13,EJ24}. The pair used in Theorem~\ref{thm:nonrigid} for $N\ge18$ is Bloom's counterexample to Piccard's theorem \cite{Blo77}. Our contribution on this side is only the translation: we are not aware of a previous statement that all-white Kac trajectories are twisted autocorrelations, nor of the resulting classification problem for Kac rings, but we have not searched the literature exhaustively.
+The cumulant identity behind Theorem~\ref{thm:window} is elementary multilinearity of cumulants \cite{Kub62}; the lower-bound construction uses the BEST correspondence between balanced de Bruijn multigraphs and cyclic words \cite{AEdB51}.
+Exact and approximate closure of coarse-grainings, in the sense of lumpability of Markov chains \cite{KS60,Buc94} and of coarse-graining of cellular automata \cite{IG06}, is the background of Section~\ref{sec:codes}; the algebraic tools are those of linear cellular automata and cyclic codes \cite{MOW84,MS77}.
+
+\subsection*{Organisation}
+Section~\ref{sec:model} sets up the model and proves the dictionary. Section~\ref{sec:homo} studies the homometric layer, Section~\ref{sec:window} the finite-window classification, Section~\ref{sec:order} the minimal order, Section~\ref{sec:conj} conjugacies, and Section~\ref{sec:codes} exact macroscopic laws. Section~\ref{sec:disc} discusses the hierarchy and open problems. The code is described in Appendix~\ref{app:code}.
+
+%=====================================================================
+\section{Model, ensembles and the all-white dictionary}\label{sec:model}
+
+Fix $N\ge3$. A \emph{marker configuration} is $\varepsilon\in\{\pm1\}^{\Z_N}$, where $\varepsilon_j=-1$ means that the edge from $j$ to $j+1$ carries a marker; $m=\#\{j:\varepsilon_j=-1\}$ and $\Pi=\prod_j\varepsilon_j=(-1)^m$. A colouring is $x\in\Omega:=\{\pm1\}^{\Z_N}$, and the Kac map is
+\[
+(T_\varepsilon x)_{i+1}=\varepsilon_ix_i,\qquad i\in\Z_N .
+\]
+Write $V_i(t)=\prod_{s=0}^{t-1}\varepsilon_{i+s}$ (indices mod $N$, $V_i(0)=1$). The ball that starts at $i$ is at $i+t$ at time $t$, with colour $x_iV_i(t)$, so the total magnetisation is
+\begin{equation}\label{eq:S}
+S_t(x;\varepsilon)=\sum_{i\in\Z_N}(T_\varepsilon^tx)_i=\sum_{i\in\Z_N}x_iV_i(t).
+\end{equation}
+Since $T_\varepsilon^N=\Pi\cdot\mathrm{id}$, $S_{t+N}=\Pi S_t$ and $2N$ is a period.
+
+\subsection*{Prefix signs}
+Let $h_j=\prod_{k=0}^{j-1}\varepsilon_k$ for $0\le j<N$ ($h_0=1$) and extend by $h_{j+N}=\Pi h_j$. Then $h_{j+1}=\varepsilon_jh_j$ for all $j\in\Z$ (indices of $\varepsilon$ mod $N$), and therefore
+\begin{equation}\label{eq:Vh}
+V_i(t)=h_ih_{i+t}\qquad(i\in\Z,\ t\ge0).
+\end{equation}
+The map $\varepsilon\mapsto(h_0,\dots,h_{N-1},\Pi)$ is a bijection onto $\{h:h_0=1\}\times\{\pm1\}$; replacing $h$ by $-h$ does not change $\varepsilon$.
+
+\subsection*{Ensembles and equivalence}
+We consider the following laws $\nu$ of the initial colouring $x$, independent of $\varepsilon$:
+\begin{itemize}
+\item W: $x=\mathbf 1$ (all white);
+\item I: $x$ uniform on $\Omega$ (independent fair colours);
+\item $C_w$: $x$ uniform on the shell $\{x:\#\{i:x_i=-1\}=w\}$, $0\le w\le N$; we write $u=1-2w/N$. The shell $C_{N/2}$ ($N$ even) is called the equilibrium shell.
+\end{itemize}
+
+\begin{definition}
+For an ensemble $\nu$ and $T\ge0$, $\varepsilon\sim_{\nu,T}\varepsilon'$ if $(S_0,\dots,S_T)$ has the same law under $\nu$ for $\varepsilon$ and for $\varepsilon'$. We write $\simW$ for $\sim_{\mathrm W,N}$; by periodicity it means that the whole all-white trajectories coincide.
+\end{definition}
+
+Rotations act by $(\rho_a\varepsilon)_j=\varepsilon_{j+a}$ and the reflection by $(R\varepsilon)_j=\varepsilon_{-j-1}$; together they generate the dihedral group $D_N$. All the ensembles above are invariant under rotations of the colours, so $\sim_{\nu,T}$ always contains the rotation orbits.
+
+\begin{theorem}[All-white dictionary]\label{thm:dict}
+Let $S^{\mathrm W}_t=S_t(\mathbf 1;\varepsilon)$ and $H(z)=\sum_{j=0}^{N-1}h_jz^j$.
+\begin{enumerate}
+\item $S^{\mathrm W}_t=\sum_{j\in\Z_N}h_jh_{j+t}$ for all $t\ge0$: the periodic ($\Pi=1$) or antiperiodic ($\Pi=-1$) autocorrelation of $h$.
+\item $S^{\mathrm W}_t=\dfrac1N\displaystyle\sum_{\xi^N=\Pi}|H(\xi)|^2\,\xi^{t}$, the sum running over the $N$ complex roots of $\xi^N=\Pi$.
+\item $\varepsilon\simW\varepsilon'$ if and only if $\Pi=\Pi'$ and $|H(\xi)|=|H'(\xi)|$ for all $\xi^N=\Pi$, if and only if $S^{\mathrm W}_t(\varepsilon)=S^{\mathrm W}_t(\varepsilon')$ for $0\le t\le N$.
+\item $\simW$ is invariant under $D_N$.
+\item If $\Pi^t=1$ then $S^{\mathrm W}_t\equiv N\pmod4$. If $\Pi=1$ then $\sum_{t=0}^{N-1}S^{\mathrm W}_t=H(1)^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is \eqref{eq:S} with \eqref{eq:Vh}.
+(2) Fix $\xi$ with $\xi^N=\Pi$. The sequences $h_l\bar\xi^{\,l}$ and $\bar\xi^{\,t}$ satisfy $h_{l+N}\bar\xi^{\,l+N}=h_l\bar\xi^{\,l}$ (since $\Pi\bar\xi^N=\Pi^2=1$) and $S^{\mathrm W}_{t+N}\bar\xi^{\,t+N}=S^{\mathrm W}_t\bar\xi^{\,t}$, so
+\[
+\sum_{t=0}^{N-1}S^{\mathrm W}_t\bar\xi^{\,t}=\sum_{j=0}^{N-1}h_j\xi^{j}\sum_{l=j}^{j+N-1}h_l\bar\xi^{\,l}=H(\xi)\overline{H(\xi)}.
+\]
+The $N$ roots of $\xi^N=\Pi$ are $\xi_0\omega^k$ with $\omega=e^{2\pi i/N}$, so discrete Fourier inversion gives (2).
+(3) $S^{\mathrm W}_N=\Pi N$ recovers $\Pi$, and $S^{\mathrm W}_{t+N}=\Pi S^{\mathrm W}_t$; within a sector, (2) and its inverse identify $(S^{\mathrm W}_t)_{0\le t<N}$ with $(|H(\xi)|^2)_{\xi^N=\Pi}$.
+(4) $S^{\mathrm W}_t=\sum_iV_i(t)$ is a sum over all windows of length $t$, and rotations and the reflection permute these windows, preserving their products.
+(5) $\prod_iV_i(t)=\Pi^t$ because every $\varepsilon_j$ occurs in exactly $t$ windows; so the number $B_t$ of windows with $V_i(t)=-1$ is even when $\Pi^t=1$, and $S^{\mathrm W}_t=N-2B_t$. The sum rule is (2) summed over $t$, or directly $\sum_t\sum_jh_jh_{j+t}=(\sum_jh_j)^2$ for periodic $h$.
+\end{proof}
+
+Part (5) is the parity invariant of \cite{Ed26} in the language of $h$: for binary sequences the congruence $\sum_jh_jh_{j+t}\equiv N\pmod 4$ is classical. In the periodic sector, part (2) says that the all-white observer sees the power spectrum of $h$ and loses its phases; $\simW$-classification is a phase-retrieval problem for binary sequences.
+
+\subsection*{Microcanonical shells}
+Let $F_t=\{i:V_i(t)=-1\}$ and $M_t=|F_t|=(N-S^{\mathrm W}_t)/2$.
+
+\begin{proposition}[Shells]\label{prop:shell}
+Let $0<w<N$ and $x$ be uniform on $C_w$.
+\begin{enumerate}
+\item $S_t=N-2w-2M_t+4\mathcal H_t$ with $\mathcal H_t\sim\Hyp(N,M_t,w)$ (the number of black balls in $F_t$). Hence $\E S_t=uS^{\mathrm W}_t$ and $\Var S_t=(1-u^2)\frac{N^2-(S^{\mathrm W}_t)^2}{N-1}$.
+\item If $u\ne0$, the single-time laws of $S_t$, $0\le t\le N$, determine $(S^{\mathrm W}_t)_t$. If $u=0$, the law of $S_t$ is symmetric and depends on $S^{\mathrm W}_t$ only through $|S^{\mathrm W}_t|$, which it determines.
+\item The joint law of $(S_s,S_t)$, $s<t$, is a function of $S^{\mathrm W}_s$, $S^{\mathrm W}_t$ and $S^{\mathrm W}_{t-s}$, and
+\[
+\Cov(S_s,S_t)=(1-u^2)\frac{N}{N-1}\Big(S^{\mathrm W}_{t-s}-\frac{S^{\mathrm W}_sS^{\mathrm W}_t}{N}\Big).
+\]
+Consequently, for $\varepsilon,\varepsilon'$ with the same number of markers, the two-time laws on $C_w$ coincide for all $0\le s<t\le N$ if and only if $\varepsilon\simW\varepsilon'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $S_t=\sum_ix_i-2\sum_{i\in F_t}x_i=(N-2w)-2(M_t-2\mathcal H_t)$, and $\mathcal H_t$ is hypergeometric. The mean is $N-2w-2M_t+4M_tw/N=u(N-2M_t)$; the variance is $16\Var\mathcal H_t=16\frac{wM_t(N-w)(N-M_t)}{N^2(N-1)}$ and $w(N-w)=N^2(1-u^2)/4$, $4M_t(N-M_t)=N^2-(S^{\mathrm W}_t)^2$.
+(2) The first claim follows from the mean. If $u=0$, then $S_t=4\mathcal H_t-2M_t$ and $\Hyp(N,M,N/2)$ is symmetric about $M/2$ (the map $k\mapsto M-k$ preserves the weights $\binom Mk\binom{N-M}{N/2-k}$), so $S_t$ is symmetric; replacing $M$ by $N-M$ replaces $\mathcal H$ by $N/2-\mathcal H'$ with $\mathcal H'$ of the same type and maps $S_t$ to $-S_t$. So the law depends only on $\{M_t,N-M_t\}$, and the variance determines $M_t(N-M_t)$, hence $|S^{\mathrm W}_t|$.
+(3) Split $\Z_N$ into the four cells defined by the signs of $(V_i(s),V_i(t))$. The joint law of $(S_s,S_t)$ is that of fixed linear combinations of the numbers of black balls in the cells, which are multivariate hypergeometric with parameters the cell sizes. These sizes are determined by $N$, $\sum_iV_i(s)=S^{\mathrm W}_s$, $\sum_iV_i(t)=S^{\mathrm W}_t$ and $\sum_iV_i(s)V_i(t)=\sum_iV_{i+s}(t-s)=S^{\mathrm W}_{t-s}$. For the covariance, $\Cov(x_i,x_k)=(1-u^2)$ if $i=k$ and $-(1-u^2)/(N-1)$ otherwise, so
+\[
+\Cov(S_s,S_t)=(1-u^2)\Big(\sum_iV_i(s)V_i(t)-\frac{S^{\mathrm W}_sS^{\mathrm W}_t-\sum_iV_i(s)V_i(t)}{N-1}\Big),
+\]
+which is the stated formula. For the last claim, `if' is the first statement. Conversely $S^{\mathrm W}_0=N$ and $S^{\mathrm W}_1=N-2m$ are common, and $c:=(1-u^2)N/(N-1)\neq0$. If $m\ne N/2$, then $\Cov(S_1,S_t)=c(S^{\mathrm W}_{t-1}-S^{\mathrm W}_1S^{\mathrm W}_t/N)$ determines $S^{\mathrm W}_t$ recursively; if $m=N/2$ it equals $cS^{\mathrm W}_{t-1}$ directly.
+\end{proof}
+
+\begin{example}\label{ex:N6}
+On the equilibrium shell single times do not suffice: for $N=6$, $w=3$, the marker sets $\{0,1\}$ and $\{0,2\}$ give identical laws of every single $S_t$, but $S^{\mathrm W}_2=2$ and $-2$ respectively.
+\end{example}
+
+%=====================================================================
+\section{The homometric layer}\label{sec:homo}
+
+Call $\varepsilon$ \emph{rigid} if its $\simW$-class is a single $D_N$-orbit. In the periodic sector, if $h$ takes the value $-1$ exactly on $U\subset\Z_N$, then for $t\not\equiv0$
+\begin{equation}\label{eq:diff}
+S^{\mathrm W}_t=N-4\big(|U|-c_U(t)\big),\qquad c_U(t)=\#\{(a,b)\in U^2:b-a\equiv t\},
+\end{equation}
+because $h_jh_{j+t}=-1$ exactly when one of $j,j+t$ lies in $U$. So $\simW$ restricted to $\Pi=1$ is the relation ``same difference multiset'' (homometry) between the supports of $h$, up to complementation and the sign of $h$.
+
+\begin{lemma}\label{lem:dihedral}
+In the periodic sector, $\varepsilon$ and $\varepsilon'$ lie in the same $D_N$-orbit if and only if the $(-1)$-support $U'$ of $h'$ is of the form $\pm U+s$ or $\Z_N\setminus(\pm U+s)$.
+\end{lemma}
+
+\begin{proof}
+$\varepsilon_j=h_jh_{j+1}$ determines $h$ up to sign. Rotation by $a$ replaces $h$ by $\pm(h_{j+a})_j$, and the reflection by $\pm(h_{-j})_j$, since $\prod_{k=-j}^{-1}\varepsilon_k=h_{-j}h_0$. Changing the sign of $h$ complements the support.
+\end{proof}
+
+\begin{theorem}[Non-rigidity]\label{thm:nonrigid}
+There exist $\varepsilon\simW\varepsilon'$ in different $D_N$-orbits if and only if $N\ge12$. For $N\ge18$ such a pair is given in the periodic sector by the supports
+\[
+U=\{0,1,4,10,12,17\},\qquad V=\{0,1,8,11,13,17\}\quad(\text{mod }N).
+\]
+\end{theorem}
+
+\begin{proof}
+For $3\le N\le17$ we enumerated all $2^N$ configurations (Table~\ref{tab:white}). $U$ and $V$ have the same multiset of differences in $\Z$ \cite{Blo77}, hence mod $N$, so $c_U=c_V$ and \eqref{eq:diff} gives $\varepsilon\simW\varepsilon'$. For $N\ge18$ both sets have $6$ elements and their cyclic gap multisets are $\{1,2,3,5,6,g\}$ and $\{1,2,3,4,7,g\}$ with $g=N-17\ge1$. Affine maps $j\mapsto\pm j+s$ preserve cyclic gap multisets, and these differ for every $g$ (the first contains at most one of $4,7$). Complements have $N-6\ne6$ elements. Lemma~\ref{lem:dihedral} concludes; we also checked the pair numerically for $18\le N\le100$.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $D_N$-orbits & $\simW$-classes & non-trivial classes & non-rigid fraction & $\Pi=+1$ / $\Pi=-1$\\
+\midrule
+3--11 & & $=$ orbits & 0 & 0 & \\
+12 & 224 & 214 & 10 & 0.108 & 0.076 / 0.141\\
+13 & 380 & 374 & 6 & 0.032 & 0.032 / 0.032\\
+14 & 687 & 667 & 19 & 0.066 & 0.082 / 0.050\\
+15 & 1224 & 1144 & 80 & 0.146 & 0.146 / 0.146\\
+16 & 2250 & 2105 & 138 & 0.133 & 0.177 / 0.090\\
+17 & 4112 & 3928 & 184 & 0.089 & 0.089 / 0.089\\
+18 & 7685 & 6797 & 815 & 0.230 & 0.234 / 0.225\\
+19 & 14310 & 13662 & 648 & 0.092 & 0.092 / 0.092\\
+20 & 27012 & 24357 & 2478 & 0.195 & 0.245 / 0.144\\
+\bottomrule
+\end{tabular}
+\caption{All-white equivalence, by exhaustive enumeration of all $2^N$ marker configurations. The fraction is weighted by labelled configurations (uniform markers, $\mu=\frac12$). For odd $N$ the two sectors are exchanged by $\varepsilon\mapsto-\varepsilon$, which maps $S^{\mathrm W}_t$ to $(-1)^tS^{\mathrm W}_t$ and preserves rigidity.}
+\label{tab:white}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/fig1_nonrigid.pdf}
+\caption{Fraction of non-rigid rings for uniform markers. Composite $N$ (squares) carry more non-trivial homometry than prime $N$ (circles); no decay is visible up to $N=20$.}
+\label{fig:nonrigid}
+\end{figure}
+
+Cyclic difference sets produce larger classes. A $(v,k,\lambda)$ difference set $D\subset\Z_v$ has $c_D(t)=\lambda$ for all $t\ne0$; its multiplier group is $M(D)=\{c\in\Z_v^\times: cD=D+s\text{ for some }s\}$ \cite{Hal47}.
+
+\begin{proposition}[Difference-set families]\label{prop:diffset}
+Let $D\subset\Z_v$ be a cyclic $(v,k,\lambda)$ difference set with $2k\ne v$, and for $a\in\Z_v^\times$ let $\varepsilon^{(a)}$ be the ring whose $h$ has $(-1)$-support $aD$. Then every $\varepsilon^{(a)}$ has $S^{\mathrm W}_t=v-4(k-\lambda)$ for $0<t<v$, and the $\varepsilon^{(a)}$ fall into exactly $\varphi(v)/|{\pm}M(D)|$ distinct $D_v$-orbits.
+\end{proposition}
+
+\begin{proof}
+$aD$ is again a difference set with the same parameters, so \eqref{eq:diff} gives the trajectory. By Lemma~\ref{lem:dihedral} and $2k\ne v$, $\varepsilon^{(a)}$ and $\varepsilon^{(b)}$ are in the same orbit iff $bD=\pm aD+s$ for some $s$, i.e.\ iff $\pm a^{-1}b\in M(D)$.
+\end{proof}
+
+For the Singer difference sets \cite{Sin38} with $q=2,3,5,7$ ($v=7,13,31,57$; $\lambda=1$) we computed $|M(D)|=3$ and obtain $1,2,5,6$ orbits, with constant trajectories $-1,1,11,29$; at $v=13$ this gives one of the six non-trivial classes of Table~\ref{tab:white}. The classes for $N=12$ include the pair $A,B$ of the introduction, whose supports correspond to the $Z$-related tetrads $\{0,1,4,6\}$ and $\{0,1,3,7\}$ \cite{JJ13}.
+
+\begin{remark}
+In the periodic sector a product construction also works: under $\Z_{N_1N_2}\cong\Z_{N_1}\times\Z_{N_2}$ with $\gcd(N_1,N_2)=1$, $u\otimes v$ and $u\otimes\bar v$, $\bar v(y)=v(-y)$, are homometric. It produces non-trivial classes only when neither $u$ nor $v$ is equivalent to its own reversal up to shift and sign, and among $\pm1$ sequences this first happens at length $7$; so it is useful only for $N\ge56$.
+\end{remark}
+
+%=====================================================================
+\section{Finite windows and independent colours}\label{sec:window}
+
+For $T\ge1$ and $i\in\Z_N$ let $w_i=(\varepsilon_i,\dots,\varepsilon_{i+T-1})\in\{\pm1\}^T$ be the marker word of length $T$ read clockwise from $i$, and $n_{\varepsilon,T}(w)=\#\{i:w_i=w\}$. For $J\subseteq\{0,\dots,T-1\}$ let $\chi_J(w)=\prod_{j\in J}w_j$ and
+\[
+\widehat n_{\varepsilon,T}(J)=\sum_wn_{\varepsilon,T}(w)\chi_J(w)=\sum_{i}\prod_{j\in J}\varepsilon_{i+j}.
+\]
+View $J$ as a set of edges of the path $0-1-\dots-T$ and let $\partial J\subseteq\{0,\dots,T\}$ be its set of endpoints, i.e.\ the endpoints of the maximal runs of $J$; $|\partial J|$ is twice the number of runs, and its maximum over $J$ is
+\[
+r_T:=2\lfloor (T+1)/2\rfloor .
+\]
+Let $\kappa_r$ denote the $r$-th cumulant of a fair $\pm1$ variable: $\kappa_r=0$ for odd $r$, and $\log\cosh\theta=\sum_{k\ge1}\kappa_{2k}\theta^{2k}/(2k)!$ gives $\kappa_2=1$, $\kappa_4=-2$, $\kappa_6=16$, and in general $\kappa_{2k}=2^{2k}(2^{2k}-1)B_{2k}/(2k)\ne0$.
+
+\begin{lemma}[Cumulants as Walsh coefficients]\label{lem:cum}
+Under I, for times $0\le t_1,\dots,t_r\le T$ (repetitions allowed),
+\[
+\cum(S_{t_1},\dots,S_{t_r})=\kappa_r\,\widehat n_{\varepsilon,T}(J),
+\]
+where $J=\{s\in\{0,\dots,T-1\}:\#\{k:t_k>s\}\text{ is odd}\}$. For even $r$, $\partial J$ is the set of times occurring an odd number of times among $t_1,\dots,t_r$; in particular $|\partial J|\le r$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:S}, $S_t=\sum_ix_iV_i(t)$ with independent $x_i$. Joint cumulants are multilinear, and mixed cumulants of independent variables vanish, so $\cum(S_{t_1},\dots,S_{t_r})=\kappa_r\sum_i\prod_kV_i(t_k)$. Now $\prod_kV_i(t_k)=\prod_{s<T}\varepsilon_{i+s}^{\#\{k:t_k>s\}}=\prod_{s\in J}\varepsilon_{i+s}$. The parity of $\#\{k:t_k>s\}$ changes between $s-1$ and $s$ exactly when the multiplicity of $s$ among the $t_k$ is odd (for $1\le s\le T-1$); at the ends, $0\in J$ iff $r-\mathrm{mult}(0)$ is odd and $T-1\in J$ iff $\mathrm{mult}(T)$ is odd. For even $r$ this identifies $\partial J$ with the times of odd multiplicity.
+\end{proof}
+
+\begin{theorem}[Finite-window classification]\label{thm:window}
+For $T\ge1$ and marker configurations $\varepsilon,\varepsilon'$ the following are equivalent:
+\begin{enumerate}
+\item $\varepsilon\sim_{\mathrm I,T}\varepsilon'$;
+\item $n_{\varepsilon,T}=n_{\varepsilon',T}$;
+\item all joint cumulants of $(S_0,\dots,S_T)$ under I of order at most $r_T$ coincide.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(2)$\Rightarrow$(1): the vector $(V_i(0),\dots,V_i(T))$ is a function of $w_i$ (and conversely $w_{i,s}=V_i(s+1)V_i(s)$), so $(S_0,\dots,S_T)=\sum_ix_i\,v(w_i)$ is a sum of independent terms whose law depends only on the multiset $\{w_i\}$. (1)$\Rightarrow$(3) is clear for bounded variables. (3)$\Rightarrow$(2): for every non-empty $J$, choosing the times $\partial J$, each once, gives by Lemma~\ref{lem:cum} $\cum((S_t)_{t\in\partial J})=\kappa_{|\partial J|}\widehat n(J)$ with $\kappa_{|\partial J|}\ne0$ and $|\partial J|\le r_T$; also $\widehat n(\emptyset)=N$. Walsh inversion $n(w)=2^{-T}\sum_J\widehat n(J)\chi_J(w)$ recovers the counts.
+\end{proof}
+
+\begin{example}\label{ex:12}
+For $J=\{0,2\}$, $\partial J=\{0,1,2,3\}$ and $\cum(S_0,S_1,S_2,S_3)=-2\sum_i\varepsilon_i\varepsilon_{i+2}$. For the rings $A,B$ of the introduction this is $-8$ and $+8$; all second-order quantities $\widehat n(J)$ with $J$ an interval are values of $S^{\mathrm W}$ and coincide. Exactly, $\dTV$ between the laws of $(S_0,\dots,S_3)$ under I is $3/128\approx0.023$, while the laws of $(S_1,S_2)$ coincide.
+\end{example}
+
+\begin{proposition}[A single black ball]\label{prop:oneblack}
+Under $C_1$ (one black ball at a uniform site), $\varepsilon\sim_{C_1,T}\varepsilon'$ if and only if $n_{\varepsilon,T}=n_{\varepsilon',T}$.
+\end{proposition}
+
+\begin{proof}
+With the black ball at $K$, $(S_t)_{t\le T}=(S^{\mathrm W}_t)_{t\le T}-2v(w_K)$. The mean is $(1-2/N)(S^{\mathrm W}_t)_t$, which determines the deterministic part since $N\ge3$; the law of $v(w_K)$ with $K$ uniform is the empirical distribution $n_{\varepsilon,T}/N$, and $v$ is injective.
+\end{proof}
+
+\begin{corollary}[Hierarchy]\label{cor:hier}
+Let $1\le T\le T'\le N-1$ and $\nu\in\{\mathrm I,C_1,C_{N-1}\}$.
+\begin{enumerate}
+\item $\sim_{\nu,T'}\subseteq\sim_{\nu,T}$, and $\varepsilon\sim_{\nu,T}\varepsilon'$ implies $S^{\mathrm W}_t(\varepsilon)=S^{\mathrm W}_t(\varepsilon')$ for $t\le T$.
+\item $\varepsilon\sim_{\nu,N-1}\varepsilon'$ if and only if $\varepsilon'$ is a rotation of $\varepsilon$.
+\item Hence rotation orbits $=\sim_{\nu,N-1}\ \subsetneq\ \simW$ whenever $N\ge6$; the inclusion is strict both because of reflections of chiral rings and, for $N\ge12$, because of non-trivial homometry.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) The first part is marginalisation. Under I, $\Cov(S_0,S_t)=\sum_iV_i(t)=S^{\mathrm W}_t$; for $C_1$ use the mean, and $C_{N-1}$ is $C_1$ composed with $x\mapsto-x$.
+(2) The counts of words of length $N-1$ determine $m$ (count first letters) and hence $\Pi$; a word of length $N-1$ together with $\Pi$ determines the whole cyclic configuration. So if the counts agree, the word of $\varepsilon'$ starting at $0$ occurs in $\varepsilon$ at some $i$, and $\varepsilon'=\rho_i\varepsilon$.
+(3) By (1) and (2), rotation orbits are contained in $\simW$ (also directly from Theorem~\ref{thm:dict}(4)). A ring that is not a rotation of its reflection is $\simW$-equivalent to it but not $\sim_{\nu,N-1}$-equivalent; such rings exist for $N\ge6$ (e.g.\ markers $\{0,1,3\}$). Theorem~\ref{thm:nonrigid} gives the second reason.
+\end{proof}
+
+Thus fourth-order correlations under independent colours detect the chirality of the clockwise motion, which the all-white trajectory cannot see. Figure~\ref{fig:hier} shows the number of classes as a function of $T$ for $N=10$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/fig2_hierarchy.pdf}
+\caption{Number of classes of rotation orbits for $N=10$ as a function of the window $T$. Independent colours and a single black ball give identical partitions (Theorem~\ref{thm:window}, Proposition~\ref{prop:oneblack}); every non-equilibrium shell $C_w$, $2\le w\le4$, gives the same partition as well; the equilibrium shell is slightly coarser.}
+\label{fig:hier}
+\end{figure}
+
+\begin{remark}[Other shells]\label{rem:shells}
+Under $C_w$ the record is $(S^{\mathrm W}_t)_t-2\sum_{i\in B}v(w_i)$ with $B$ a uniform $w$-subset, so its law is the law of the $w$-subset sums of the multiset $\{v(w_i)\}$. Whether this determines the multiset is a vector version of the problem of Selfridge and Straus \cite{SS58}, where uniqueness can fail for special $(N,w)$. For all $5\le N\le10$, $2\le w<N/2$ and $1\le T<N$ we found by enumeration that $\sim_{C_w,T}=\sim_{\mathrm I,T}$. On the equilibrium shell the partition is coarser (Example~\ref{ex:N6}); at $T=N-1$ the only extra identification is between the empty and the full marker set, both of which give $S_t\equiv0$.
+\end{remark}
+
+\begin{conjecture}\label{conj:shells}
+For every $N\ge3$, $1\le w\le N-1$ with $2w\ne N$, and $1\le T\le N-1$, $\sim_{C_w,T}=\sim_{\mathrm I,T}$.
+\end{conjecture}
+
+%=====================================================================
+\section{The minimal correlation order}\label{sec:order}
+
+Theorem~\ref{thm:window} shows that cumulants of order $\le r_T$ suffice. We now ask whether lower orders suffice.
+
+\begin{definition}
+For $T\ge2$, a pair $\varepsilon,\varepsilon'$ with the same $N$ and $m$ is \emph{$T$-extremal} if all joint cumulants of $(S_0,\dots,S_T)$ under I of order $<r_T$ coincide but $n_{\varepsilon,T}\ne n_{\varepsilon',T}$.
+\end{definition}
+
+By Lemma~\ref{lem:cum}, $\varepsilon,\varepsilon'$ is $T$-extremal iff $\widehat n_\varepsilon(J)=\widehat n_{\varepsilon'}(J)$ for all $J$ with $|\partial J|<r_T$ and they differ for some $J$ with $|\partial J|=r_T$. Since odd cumulants vanish, for $T=2$ ($r_2=2$) any two configurations with different word counts are extremal.
+
+\begin{theorem}[Minimal order]\label{thm:order}
+Let $T\ge2$.
+\begin{enumerate}
+\item If $m\ge2^T$ and $N-m\ge2^T$, a $T$-extremal pair with $N$ sites and $m$ markers exists.
+\item If $m=2$ (or $N-m=2$) and $3\le T\le N/2$, no $T$-extremal pair exists.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $J_*=\{0,2,4,\dots\}\cap[0,T-1]\cup\{T-1\}$, so $0,T-1\in J_*$ and $|\partial J_*|=r_T$. Define counts on $\{\pm1\}^T$ by $n_\pm(w)=2\pm\chi_{J_*}(w)\in\{1,3\}$. Consider the de Bruijn multigraph whose vertices are words of length $T-1$ and in which each word $w$ of length $T$ is an edge from its prefix to its suffix, with multiplicity $n_\pm(w)$. For a vertex $y$, the in-degree is $\sum_an_\pm(ay)=4\pm\chi_{J_*\setminus\{0\}}(y')\sum_aa=4$, since $0\in J_*$ (here $y'$ is $y$ shifted); likewise the out-degree is $4$ because $T-1\in J_*$. All multiplicities are positive, so the graph is connected and balanced, and it has an Eulerian circuit \cite{AEdB51}. Reading the first letters of the edges along the circuit gives a cyclic word of length $N_0=\sum_wn_\pm(w)=2^{T+1}$ whose length-$T$ windows are exactly the edges, i.e.\ a marker configuration with $n_{\varepsilon,T}=n_\pm$. Its number of markers is $\sum_{w_0=-1}n_\pm(w)=2^T$, because $J_*\ne\{0\}$. Now $\widehat n_\pm(J)=2^{T+1}\mathbf 1_{J=\emptyset}\pm2^T\mathbf 1_{J=J_*}$, so the two configurations agree on every $J\ne J_*$ and differ at $J_*$, which has $|\partial J_*|=r_T$. Adding $k$ loops at the all-$(+1)$ vertex (resp.\ $\ell$ loops at the all-$(-1)$ vertex) to both multigraphs keeps them balanced and connected and changes $\widehat n(J)$ by the same amount in both, giving $N=2^{T+1}+k+\ell$ sites and $m=2^T+\ell$ markers.
+(2) By symmetry under $\varepsilon\mapsto-\varepsilon$ (which maps $\widehat n(J)$ to $(-1)^{|J|}\widehat n(J)$) assume $m=2$, markers on edges $0$ and $d$, $1\le d\le N/2$. Since $T\ge3$, $r_T\ge4$, so cumulants of order $2$ are among the lower ones; they are the $\widehat n(J)$ for intervals $J$, i.e.\ $S^{\mathrm W}_t$ for $t\le T$. A window of length $t\le N/2\le N-d$ contains both markers iff it contains the arc from $0$ to $d$, so $S^{\mathrm W}_t=N-4t+4(t-d)^+$. Equality for $t\le T$ forces $\min(d,T)=\min(d',T)$. If $d=d'<T$ the configurations are rotations of each other. If $d,d'\ge T$, no window of length $T$ contains two markers, and both have $n(w)=2$ for each word with a single $-1$ and $n(+\cdots+)=N-2T$. In either case the word counts coincide.
+\end{proof}
+
+The construction in (1) is far from sharp. Exhaustive enumeration over all rotation classes (Figure~\ref{fig:phase}) shows that $T$-extremal pairs exist, for $N\le16$ and $m\le N/2$, exactly when $m\ge2$ ($T=2$), $m\ge4$ ($T=3$), $m\ge3$ ($T=4$); for $T=5$ none exists with $N\le16$. The smallest examples are $(N,m)=(4,2)$, $(8,4)$, $(6,3)$. For odd $T$ the only $J$ with $|\partial J|=r_T$ is $J_*$ itself, whereas for even $T$ there are $T+1$ such sets ($T/2$ runs and $T/2-1$ gaps of length $1$ occupy $T-1$ positions, and the remaining position can lengthen any run or gap or lie at either end), which plausibly explains why odd windows need more markers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig3_phase.pdf}
+\caption{Existence of $T$-extremal pairs (dark) for $N\le16$, $1\le m\le N/2$, by exhaustive enumeration. For $T=5$ no pair exists in this range.}
+\label{fig:phase}
+\end{figure}
+
+\begin{question}\label{q:mT}
+Let $m_*(T)$ be the least value of $\min(m,N-m)$ over all $(N,m)$ for which a $T$-extremal pair with $N$ sites and $m$ markers exists. Determine $m_*(T)$. Is $m_*(T)$ exponential in $T$? Is it monotone along odd and along even $T$ separately?
+\end{question}
+
+\begin{remark}[Cost of high orders]
+In units of the fluctuation scale,
+\[\cum(S_{t_1}/\sqrt N,\dots,S_{t_r}/\sqrt N)=\kappa_rN^{-r/2}\,\widehat n(J)=O(N^{1-r/2}),\]
+so distinguishing $T$-extremal configurations from independent restarts requires many samples. For the pair $A,B$ ($N=12$) the plug-in estimator of $\cum(S_0,S_1,S_2,S_3)$ from $M$ restarts has standard deviation close to $90/\sqrt M$ (Table~\ref{tab:samp}), so about $M\approx500$ restarts are needed to separate $-8$ from $+8$ at two standard deviations of their difference.
+\end{remark}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$M$ & mean ($A$) & s.d.\ ($A$) & mean ($B$) & s.d.\ ($B$)\\
+\midrule
+100 & $-6.94$ & 9.13 & 7.97 & 9.15\\
+1000 & $-7.79$ & 3.00 & 8.27 & 2.75\\
+10000 & $-7.99$ & 0.88 & 7.94 & 0.87\\
+30000 & $-7.98$ & 0.49 & 7.97 & 0.52\\
+\bottomrule
+\end{tabular}
+\caption{Plug-in estimates of $\cum(S_0,S_1,S_2,S_3)$ for the rings $A$ and $B$ from $M$ independent restarts under I; $200$ repetitions per entry (seed $7$).}
+\label{tab:samp}
+\end{table}
+
+%=====================================================================
+\section{Conjugacies}\label{sec:conj}
+
+The previous sections compare laws of records. A more rigid notion compares the dynamics themselves.
+
+\begin{theorem}[Conjugacy and macroscopic rigidity]\label{thm:conj}
+Let $\varepsilon,\varepsilon'$ be marker configurations.
+\begin{enumerate}
+\item There is a bijection $\Psi$ of $\Omega$ with $\Psi\circ T_\varepsilon=T_{\varepsilon'}\circ\Psi$ if and only if $\Pi=\Pi'$; it can then be taken to be a gauge transformation $(\Psi x)_j=g_jx_j$.
+\item There is a bijection $\Psi$ with $\Psi\circ T_\varepsilon=T_{\varepsilon'}\circ\Psi$ and $S_0(\Psi x)=\sigma S_0(x)$ for all $x$, for a fixed $\sigma\in\{\pm1\}$, if and only if $\varepsilon'$ is a rotation of $\varepsilon$.
+\item With $\Psi\circ T_\varepsilon=T_{\varepsilon'}^{-1}\circ\Psi$ instead (time reversal), the same condition holds if and only if $\varepsilon'$ is a rotation of $R\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $T_\varepsilon^N=\Pi\cdot\mathrm{id}$, and $T_\varepsilon^k\ne\pm\mathrm{id}$ for $0<k<N$ because it moves coordinates; so $T_\varepsilon$ has order $N$ if $\Pi=1$ and $2N$ if $\Pi=-1$, and conjugate maps have equal orders. Conversely, $(\Psi T_\varepsilon\Psi^{-1}x)_{i+1}=g_{i+1}\varepsilon_ig_ix_i$, so $\Psi$ conjugates $T_\varepsilon$ to $T_{\varepsilon'}$ with $\varepsilon'_i=g_ig_{i+1}\varepsilon_i$; given $\varepsilon'$ with $\Pi'=\Pi$, choose $g_0=1$ and $g_{i+1}=g_i\varepsilon_i\varepsilon'_i$, which closes up because $\prod_i\varepsilon_i\varepsilon'_i=1$.
+(2) `If': rotations of the colours conjugate $T_\varepsilon$ to $T_{\rho_a\varepsilon}$ and preserve $S_0$. `Only if', $\sigma=1$: $\Psi$ preserves the level sets of $S_0$, so $\Psi(\mathbf 1)=\mathbf 1$ and $\Psi$ permutes the single-black states, $\Psi(\mathbf 1-2e_k)=\mathbf 1-2e_{\pi(k)}$. From the conjugacy, $S_t(\Psi x;\varepsilon')=S_0(T_{\varepsilon'}^t\Psi x)=S_0(\Psi T_\varepsilon^tx)=S_t(x;\varepsilon)$. With $x=\mathbf 1$ the all-white trajectories agree, and with $x=\mathbf 1-2e_k$ we get $S_t(x;\varepsilon)=S^{\mathrm W}_t-2V_k(t)$, hence $V_k(t;\varepsilon)=V_{\pi(k)}(t;\varepsilon')$ for all $t$. Taking ratios of consecutive $t$, $\varepsilon_{k+s}=\varepsilon'_{\pi(k)+s}$ for all $s$, so $\varepsilon=\rho_{\pi(k)-k}\varepsilon'$. For $\sigma=-1$, $\Psi(\mathbf 1)=-\mathbf 1$ and single-black states go to single-white states; since $S_t(-y)=-S_t(y)$, the same argument applies to $y=-\Psi x$.
+(3) $T_{\varepsilon'}^{-1}$ moves balls counterclockwise, flipping the colour when crossing an edge of $\varepsilon'$; it is conjugate by the reflection of sites $i\mapsto-i$ to $T_{R\varepsilon'}$. Apply (2).
+\end{proof}
+
+So the abstract dynamics sees only one bit of the environment, the parity of $m$, whereas any conjugacy that respects the macroscopic observable sees the full environment up to rotation. Note that the requirement in (2) involves $S_0$ on all of $\Omega$; Proposition~\ref{prop:oneblack} shows that its restriction to $\{\mathbf 1\}\cup C_1$ already suffices.
+
+%=====================================================================
+\section{Exact macroscopic laws}\label{sec:codes}
+
+A partition $\mathcal P$ of $\Omega$ is \emph{closed} under a map $T$ if $T$ maps every block into a block; the induced map on blocks is then an exact macroscopic law. Kemeny and Snell's lumpability \cite{KS60} is the Markov analogue. We call $\mathcal P$ \emph{uniformly closed} if it is closed under $T_\varepsilon$ for every $\varepsilon\in\{\pm1\}^{\Z_N}$, i.e.\ if it supports an exact macroscopic law that does not depend on the details of the environment. Identify $\Omega$ with $\F_2^N$ via $x_i=(-1)^{c_i}$; multiplication becomes addition, and the shift $\sigma$, $(\sigma x)_{i+1}=x_i$, becomes multiplication by $z$ in $\F_2[z]/(z^N-1)$.
+
+\begin{theorem}[Uniform exact closures]\label{thm:codes}
+A partition $\mathcal P$ of $\Omega$ is uniformly closed if and only if its blocks are the cosets $x+K$ of a cyclic code $K\subseteq\F_2^N$, i.e.\ of an ideal of $\F_2[z]/(z^N-1)$. Uniformly closed partitions are therefore in bijection with the monic divisors of $z^N-1$ in $\F_2[z]$; for $N=2^an$ with $n$ odd there are $(2^a+1)^s$ of them, where $s$ is the number of cyclotomic cosets of $2$ modulo $n$. The induced law on $\Omega/K$ is $y\mapsto\sigma(y+\bar\varepsilon)$, where $\bar\varepsilon$ is the class of the marker vector.
+\end{theorem}
+
+\begin{proof}
+`If': $T_\varepsilon(x+K)=\sigma(x+\varepsilon)+\sigma K=\sigma(x+\varepsilon)+K$.
+`Only if': take $\varepsilon=\mathbf 1$, so $\sigma$ maps blocks into blocks. If $\sigma(B)\subseteq B'$ then $|B|\le|B'|$; following $B\to B'\to\cdots$ we return to $B$ after $N$ steps since $\sigma^N=\mathrm{id}$, so all these blocks have equal size and $\sigma(B)=B'$. Thus $\sigma$, and hence $\sigma^{-1}$, permutes the blocks, and so does the translation $\tau_\varepsilon=\sigma^{-1}T_\varepsilon:x\mapsto x+\varepsilon$ (it maps blocks into blocks and is a bijection, so the same size argument applies). Let $K$ be the block of $0$. For $k\in K$, $\tau_k$ maps $K$ to the block containing $\tau_k(0)=k$, i.e.\ to $K$; so $K$ is closed under addition, hence a subgroup, and the block of $y$ is $\tau_y(K)=y+K$. Finally $\sigma(K)$ is the block containing $\sigma(0)=0$, so $\sigma K=K$. The count of ideals is standard \cite{MS77}: $z^N-1=(z^n-1)^{2^a}$ and $z^n-1$ has $s$ distinct irreducible factors.
+\end{proof}
+
+\begin{corollary}[No exact uniform law for the magnetisation]\label{cor:noclosure}
+If $\mathcal P$ is uniformly closed and $S_0$ is constant on its blocks, then $\mathcal P$ is the partition into points. In particular no exact macroscopic law valid for all environments determines $\delta_t$, unless it is the microscopic dynamics itself.
+\end{corollary}
+
+\begin{proof}
+The block $K$ of $\mathbf 1$ consists of colourings with $S_0=N$, i.e.\ $K=\{\mathbf 1\}$ (that is, $\{0\}$ in $\F_2^N$).
+\end{proof}
+
+The Boltzmann law $\E\delta_{t+1}=r\E\delta_t$ is thus necessarily statistical. The exact invariants of \cite{Ed26} are uniformly closed: the global parity of the number of black balls is the quotient by the even-weight code (generator $z+1$), and the vector of parities on the residue classes modulo $g\mid N$ is the quotient by the kernel of $c\mapsto(\sum_{i\equiv j\,(g)}c_i)_{j}$, a cyclic code. For $N=3,\dots,8$ we verified that all cosets of all cyclic codes are uniformly closed, that their numbers are $4,5,4,9,8,9$ as predicted, and, for $N=3$, by enumerating all $4140$ partitions of $\Omega$, that there are no other uniformly closed partitions.
+
+\subsection*{Block parities and renormalisation}
+Uniform closure for a single step is very restrictive. Over $b$ steps one obtains more, because $T_\varepsilon^b$ is a shift by $b$ composed with multiplication by the window vector $(V_i(b))_i$. For $b\mid N$ and $I\in\Z_{N/b}$ let $P_I(x)=\prod_{q=0}^{b-1}x_{Ib+q}$ be the block parities, and let
+\[
+p_t=\frac bN\sum_{I}P_I(T_\varepsilon^t\mathbf 1)
+\]
+be the block-parity magnetisation of the all-white state.
+
+\begin{proposition}[Block parities]\label{prop:block}
+Let $b\mid N$, $b\ge1$.
+\begin{enumerate}
+\item For all $\varepsilon$ and $x$, $P_{I+1}(T_\varepsilon^bx)=\tilde\varepsilon_IP_I(x)$ with $\tilde\varepsilon_I=\prod_{a=0}^{b-1}\varepsilon_{Ib+2a}$: the block parities observed every $b$ steps form a Kac ring on $\Z_{N/b}$ with markers $\tilde\varepsilon$.
+\item Let $\varepsilon$ be i.i.d.\ with $\E\varepsilon_j=r$. If $b$ is odd, $\tilde\varepsilon$ is i.i.d.\ with $\E\tilde\varepsilon_I=r^b$. If $b$ is even and $N/b\ge2$, consecutive $\tilde\varepsilon_I$ share $b/2$ markers.
+\item For $0\le t$ with $b+t-1\le N$, $\E p_t=r^{n_b(t)}$, where $n_b(t)$ is the number of $k$ for which $\#\{(q,s):0\le q<b,\ 0\le s<t,\ q+s=k\}$ is odd. Explicitly,
+\[
+n_b(t)=\begin{cases}\max(b,t),&\min(b,t)\text{ odd},\\ \min(b,t),&\min(b,t)\text{ even}.\end{cases}
+\]
+In particular, for even $b$ and $b\le t\le N-b+1$, $\E p_t=r^b$: the block-parity magnetisation does not relax.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $(T^b_\varepsilon x)_{i+b}=V_i(b)x_i$, so $P_{I+1}(T^b_\varepsilon x)=\prod_qV_{Ib+q}(b)\,P_I(x)$, and
+\[\prod_{q<b}V_{Ib+q}(b)=\prod_{k=0}^{2b-2}\varepsilon_{Ib+k}^{c_k}\]
+with $c_k=\min(k+1,2b-1-k)$, which is odd iff $k$ is even.
+(2) If $b$ is odd, $(I,a)\mapsto Ib+2a\bmod N$ is injective on $\Z_{N/b}\times\{0,\dots,b-1\}$: reducing mod $b$ gives $2a\equiv2a'$, so $a=a'$, and then $I=I'$. So the $\tilde\varepsilon_I$ are products over disjoint sets of $b$ markers. If $b$ is even, the positions used by $\tilde\varepsilon_{I+1}$ are $Ib+2(a+b/2)$, which coincide with those of $\tilde\varepsilon_I$ for $a<b/2$.
+(3) The block at time $t$ contains the balls that started at $Ib+q-t$, so $P_I(T^t\mathbf 1)=\prod_qV_{Ib+q-t}(t)=\prod_k\varepsilon_{Ib-t+k}^{c_k}$ with $c_k$ the stated count; for $b+t-1\le N$ the indices are distinct, so $\E P_I=r^{n_b(t)}$. The count is symmetric in $(b,t)$. For $t\ge b$, $c_k=k+1$ for $k<b-1$, $c_k=b$ for $b-1\le k\le t-1$ and $c_k=b+t-1-k$ for $k\ge t$; the two ends contribute $\lfloor b/2\rfloor$ odd values each, and the middle $t-b+1$ values are odd iff $b$ is odd. This gives $t$ for odd $b$ and $b$ for even $b$.
+\end{proof}
+
+For $b=2$, $P_I$ is the product of two adjacent colours and (3) is the elementary identity $\eta_i(t)\eta_{i+1}(t)=\varepsilon_{i-t}\varepsilon_i$: nearest-neighbour correlations of the all-white state never relax before the recurrence time. For odd $b$, Proposition~\ref{prop:block} is an exact renormalisation of the i.i.d.\ Kac ring, $r\mapsto r^b$ and $t\mapsto t/b$, under which the decay rate $\ln(1/|r|)$ and the cutoff time $t_N$ of \cite{Ed26} transform consistently; its fixed points are $r\in\{0,\pm1\}$. Figure~\ref{fig:block} compares (3) with simulations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/fig4_blockparity.pdf}
+\caption{Block-parity magnetisation $p_t$ of the all-white state for $N=1200$, $\mu=0.25$ ($r=0.5$), $200$ marker samples (seed $31$; dots, values below $5\times10^{-3}$ omitted), against $r^{n_b(t)}$ (lines). Even blocks ($b=2,4$) freeze at $r^b$.}
+\label{fig:block}
+\end{figure}
+
+%=====================================================================
+\section{Discussion}\label{sec:disc}
+
+\subsection*{A hierarchy of macroscopic equivalences}
+For a ring with unknown markers we have, for $3\le T\le N-1$,
+\[
+\{\text{rotation orbits}\}\ =\ {\sim_{\mathrm I,N-1}}\ \subseteq\ {\sim_{\mathrm I,T}}\ \subseteq\ {\sim_{\mathrm I,2}},
+\qquad
+\{\text{rotation orbits}\}\ \subsetneq\ \{D_N\text{-orbits}\}\ \subseteq\ {\simW},
+\]
+the last inclusion being strict exactly for $N\ge12$, and $\sim_{\mathrm I,T}$ fixes $S^{\mathrm W}_t$ for $t\le T$. The all-white observer sees second-order (two-point) information only, is blind to the direction of motion, and is subject to the phase ambiguity of homometry; observers with random preparations see the full word statistics at order $r_T$, and with a window of length $N-1$ the environment up to rotation. The microcanonical shells interpolate: single-time and two-time laws reduce to $\simW$ (Proposition~\ref{prop:shell}), whereas full window laws appear to coincide with the independent case except at equilibrium (Conjecture~\ref{conj:shells}).
+
+\subsection*{Relation to the threshold of the companion note}
+In \cite{Ed26} the memory of the initial macrostate in $\delta_t$ is lost after $t_N=\ln N/(2\ln(1/|r|))$ for threshold tests, while exact arithmetic invariants survive. Here the roles are exchanged: we compare environments rather than initial states, and the relevant resource is the order of correlations rather than time. The two notes meet in Theorem~\ref{thm:codes}: the exact invariants found there are precisely the uniform exact closures, and Corollary~\ref{cor:noclosure} explains why the magnetisation itself can only obey a statistical law. Proposition~\ref{prop:block}(3) adds an observable that does not obey the Boltzmann decay at all.
+
+\subsection*{Open questions}
+\begin{enumerate}
+\item Conjecture~\ref{conj:shells}, and the exact partition on the equilibrium shell.
+\item Question~\ref{q:mT} on the minimal number of markers for extremal pairs.
+\item The asymptotic fraction of rigid rings (Table~\ref{tab:white}); in the range computed it shows no tendency to vanish or to tend to $1$, and it is larger for composite $N$.
+\item The classification of partitions closed under $T^k_\varepsilon$ for all $\varepsilon$ and fixed $k\ge2$; the multipliers are then restricted to the image of the window map, and non-coset partitions occur (for $N=k=2$, $\{\{00,11\},\{01\},\{10\}\}$).
+\item The dual problem, which microscopic initial states are indistinguishable for a known environment, belongs to a separate study of traceability.
+\end{enumerate}
+
+\subsection*{Acknowledgements}
+The research plan was obtained by comparing three independent proposals written by AI systems (Claude, ChatGPT and Gemini) and an anonymous cross-review among them, organised by the author. The autocorrelation dictionary was found independently in all three proposals; Theorem~\ref{thm:window}, the Eulerian construction of Theorem~\ref{thm:order}(1) and the motivating example come from the ChatGPT proposal; the conjugacy rigidity of Theorem~\ref{thm:conj}(2), the hypergeometric shell laws and the shell variance come from the Gemini proposal; the homometry formulation, Theorem~\ref{thm:codes} and the block-parity renormalisation come from the Claude proposal. The reviews contributed the counterexample for $m=2$ behind Theorem~\ref{thm:order}(2) and the limitation of the product construction (Gemini), and Example~\ref{ex:N6}, the two-time recursion of Proposition~\ref{prop:shell}(3), and the use of Bloom's pair (ChatGPT); the Singer families (Gemini); and the parity condition on $b$ in Proposition~\ref{prop:block}(2) (both reviews). All results were rechecked for this version by proof and, where applicable, by exhaustive enumeration.
+This note is an unpublished working draft. The research, proofs, numerical code and text were produced with an AI assistant (Claude, Anthropic) under the author's direction; it has not been independently verified by experts. The Python sources are embedded in this PDF as file attachments.
+
+%=====================================================================
+\appendix
+\section{Code and reproduction}\label{app:code}
+
+All scripts use Python~3 with NumPy, and Matplotlib for the figures. Run from the \texttt{code} directory:
+\begin{enumerate}
+\item \texttt{python3 eq\_numerics.py} (about one minute; writes \texttt{../figs/eq\_results.json}). Part A enumerates all $2^N$ marker configurations for $3\le N\le20$, asserts Theorem~\ref{thm:dict}(1) for each of them and produces Table~\ref{tab:white}. Part B computes the partitions of rotation classes under I (by enumerating all $2^N$ colourings, $N\le9$), under $C_1$ and under all shells $C_w$ ($5\le N\le10$), asserting Theorem~\ref{thm:window} and Proposition~\ref{prop:oneblack}; it also checks Lemma~\ref{lem:cum} for orders $2$ and $4$ (maximal error $0$). Part C gives Figure~\ref{fig:phase} and verifies the Eulerian construction for $2\le T\le6$. Part D treats the $N=12$ example and Table~\ref{tab:samp} (seed $7$). Part E checks Bloom's pair for $18\le N\le100$ and the Singer families. Part F verifies Theorem~\ref{thm:codes} for $N\le8$ and enumerates all partitions for $N=3$. Part G checks Proposition~\ref{prop:block}(1) and simulates Figure~\ref{fig:block} (seed $31$).
+\item \texttt{python3 eq\_figs.py} produces Figures~\ref{fig:nonrigid}--\ref{fig:block}.
+\end{enumerate}
+The core of Theorem~\ref{thm:window} in code:
+\begin{verbatim}
+def words(e, T):   # e: array of +-1 markers
+    N = len(e)
+    return Counter(tuple(e[(i + np.arange(T)) % N]) for i in range(N))
+# law of (S_0..S_T) under I depends only on words(e, T)
+\end{verbatim}
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AEdB51}
+T.~van~Aardenne-Ehrenfest and N.~G.~de~Bruijn,
+\emph{Circuits and trees in oriented linear graphs},
+Simon Stevin \textbf{28} (1951), 203--217.
+
+\bibitem{Blo77}
+G.~S.~Bloom,
+\emph{A counterexample to a theorem of S.~Piccard},
+J.\ Combin.\ Theory Ser.\ A \textbf{22} (1977), 378--379.
+
+\bibitem{Buc94}
+P.~Buchholz,
+\emph{Exact and ordinary lumpability in finite Markov chains},
+J.\ Appl.\ Probab.\ \textbf{31} (1994), 59--75.
+
+\bibitem{Ed26}
+J.~Edualc,
+\emph{A sharp threshold for macroscopic memory in the Kac ring},
+v5-final, December 2026, GitHub repository \texttt{MathematicByAI}.
+
+\bibitem{EJ24}
+W.~Q.~Erickson and N.~B.~Jones,
+\emph{Homometric subsets of $\Z_n$ with cardinality $5$: classification and enumeration},
+arXiv:2412.08997.
+
+\bibitem{GO09}
+G.~A.~Gottwald and M.~Oliver,
+\emph{Boltzmann's dilemma: an introduction to statistical mechanics via the Kac ring},
+SIAM Rev.\ \textbf{51} (2009), no.~3, 613--635.
+
+\bibitem{Hal47}
+M.~Hall, Jr.,
+\emph{Cyclic projective planes},
+Duke Math.\ J.\ \textbf{14} (1947), 1079--1090.
+
+\bibitem{IG06}
+N.~Israeli and N.~Goldenfeld,
+\emph{Coarse-graining of cellular automata, emergence, and the predictability of complex systems},
+Phys.\ Rev.\ E \textbf{73} (2006), 026203.
+
+\bibitem{JJ13}
+F.~Jedrzejewski and T.~Johnson,
+\emph{The structure of $Z$-related sets},
+in: Mathematics and Computation in Music (MCM 2013), Lecture Notes in Comput.\ Sci.\ \textbf{7937}, Springer, 2013; arXiv:1304.6608.
+
+\bibitem{Kac56}
+M.~Kac,
+\emph{Some remarks on the use of probability in classical statistical mechanics},
+Acad.\ Roy.\ Belg.\ Bull.\ Cl.\ Sci.\ (5) \textbf{42} (1956), 356--361.
+
+\bibitem{Kac59}
+M.~Kac,
+\emph{Probability and Related Topics in Physical Sciences},
+Interscience, New York, 1959.
+
+\bibitem{KS60}
+J.~G.~Kemeny and J.~L.~Snell,
+\emph{Finite Markov Chains},
+Van Nostrand, Princeton, 1960.
+
+\bibitem{Kub62}
+R.~Kubo,
+\emph{Generalized cumulant expansion method},
+J.\ Phys.\ Soc.\ Japan \textbf{17} (1962), 1100--1120.
+
+\bibitem{MS77}
+F.~J.~MacWilliams and N.~J.~A.~Sloane,
+\emph{The Theory of Error-Correcting Codes},
+North-Holland, Amsterdam, 1977.
+
+\bibitem{MOW84}
+O.~Martin, A.~M.~Odlyzko, and S.~Wolfram,
+\emph{Algebraic properties of cellular automata},
+Comm.\ Math.\ Phys.\ \textbf{93} (1984), 219--258.
+
+\bibitem{Pat44}
+A.~L.~Patterson,
+\emph{Ambiguities in the X-ray analysis of crystal structures},
+Phys.\ Rev.\ \textbf{65} (1944), 195--201.
+
+\bibitem{RS82}
+J.~Rosenblatt and P.~D.~Seymour,
+\emph{The structure of homometric sets},
+SIAM J.\ Algebraic Discrete Methods \textbf{3} (1982), 343--350.
+
+\bibitem{SS58}
+J.~L.~Selfridge and E.~G.~Straus,
+\emph{On the determination of numbers by their sums of a fixed order},
+Pacific J.\ Math.\ \textbf{8} (1958), 847--856.
+
+\bibitem{Sin38}
+J.~Singer,
+\emph{A theorem in finite projective geometry and some applications to number theory},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{43} (1938), 377--385.
+
+\end{thebibliography}
+
+\embedfile{code/eq_numerics.py}
+\embedfile{code/eq_figs.py}
+
+\end{document}
