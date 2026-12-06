@@ -1,0 +1,13 @@
+C-022 LP check N=5: ['1/16', '31/256', '19/64', '39/64', '241/256']
+C-022 LP check N=6: ['1/32', '63/1024', '21/128', '453/1024', '753/1024', '873/1024']
+C-023 p=7 N=21 sigma_min=2.198e-01  2|sum v z^j|=2.198e-01  p2^{-p/2}=6.187e-01
+C-023 p=11 N=33 sigma_min=5.018e-02  2|sum v z^j|=5.018e-02  p2^{-p/2}=2.431e-01
+C-023 p=13 N=39 sigma_min=1.680e-02  2|sum v z^j|=1.680e-02  p2^{-p/2}=1.436e-01
+C-023 p=17 N=51 sigma_min=5.698e-04  2|sum v z^j|=5.698e-04  p2^{-p/2}=4.696e-02
+C-024 r=0.0 N=512  P(smin<=0.5)=0.145 P(smin<=0.25)=0.070  median sum|H|^-2/lnN=1.08
+C-024 r=0.0 N=2048  P(smin<=0.5)=0.142 P(smin<=0.25)=0.044  median sum|H|^-2/lnN=1.08
+C-024 r=0.5 N=512  P(smin<=0.5)=0.218 P(smin<=0.25)=0.090  median sum|H|^-2/lnN=1.76
+C-024 r=0.5 N=2048  P(smin<=0.5)=0.212 P(smin<=0.25)=0.075  median sum|H|^-2/lnN=1.75
+C-025: H_c=1 at c=2.4216 ; H_c(4.5)=0.1902
+A-023 two-marker check done (N<=12)
+# separate check (same session): deg gcd(H, x^{3p}-1) = 0 for p = 7, 11, 13, 17 (full rank)

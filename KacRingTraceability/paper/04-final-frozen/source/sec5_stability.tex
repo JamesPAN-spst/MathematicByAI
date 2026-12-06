@@ -1,0 +1,175 @@
+%=====================================================================
+\section{Stability, precision and algorithms}\label{sec:stab}
+
+\subsection{The spectrum of the full record}
+
+\begin{proposition}[Twisted spectral decomposition]\label{prop:C1}
+For every marker configuration:
+\begin{enumerate}
+\item $C_N$ is a real symmetric Hankel-type (nega)circulant matrix. It maps $\operatorname{span}\{v_\zeta,v_{\bar\zeta}\}$ to itself by $\begin{psmallmatrix}0&\overline{H(\zeta)}\\H(\zeta)&0\end{psmallmatrix}$ for non-real $\zeta\in\Omega_P$, and $C_Nv_\zeta=H(\zeta)v_\zeta$ for $\zeta\in\Omega_P\cap\{\pm1\}$. Hence the singular values of $W_N$ (and of $C_N$) are $\{|H(\zeta)|:\zeta\in\Omega_P\}$ with multiplicity, while the eigenvalues of $C_N$ are $\pm|H(\zeta)|$ (for conjugate pairs $\{\zeta,\bar\zeta\}\subset\Omega_P\setminus\{\pm1\}$) and $H(\zeta)$ (for $\zeta\in\Omega_P\cap\{\pm1\}$).
+\item If $G$ holds, $\eta_0=D_hC_N^{-1}S_{0:N-1}$ is computed in $O(N\log N)$ operations by a twisted FFT. In model G with $K$ full periods, the signed average $\bar Y_t=K^{-1}\sum_{k<K}P^kY_{t+kN}$ and $\widehat\eta=D_hC_N^{-1}\bar Y_{0:N-1}$ give an error $e=\widehat\eta-\eta_0$ with the same variance at every site,
+\[
+  \Var e_j=\frac{\sigma^2}{KN}\sum_{\zeta\in\Omega_P}|H(\zeta)|^{-2}\qquad(0\le j<N).
+\]
+\item If $G$ holds, for single-period adversarial errors, $\sup_{\|\xi\|_\infty\le\tau}\|e\|_\infty=\tau\|g\|_1\le\tau\bigl(\sum_\zeta|H(\zeta)|^{-2}\bigr)^{1/2}$, where $g$ is the first row of $C_N^{-1}$.
+\item If $\gcdH=\Phi_1$ (or $\Phi_2$), only the pair $\{\pm h\}$ (or $\{\pm((-1)^jh_j)_j\}$) collides; every other colouring is recovered in $O(N\log N)$ operations by the pseudo-inverse followed by a one-dimensional correction, and its record lies at distance at least $2\sqrt{1-1/N}\,\min\{|H(\zeta)|:\zeta\in\Omega_P,\ H(\zeta)\ne0\}$ from the records of all other colourings.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By \eqref{eq:Cv}, $C_Nv_\zeta=H(\zeta)v_{\bar\zeta}$ and $C_Nv_{\bar\zeta}=\overline{H(\zeta)}v_\zeta$, since $H$ has real coefficients and $\bar\zeta=\zeta^{-1}$. For non-real $\zeta\in\Omega_P$ the vectors $v_\zeta,v_{\bar\zeta}$ are orthogonal, because $\sum_j\zeta^{2j}=(P^2-1)/(\zeta^2-1)=0$. $D_h$ is orthogonal.
+(2) $C_N^2v_\zeta=|H(\zeta)|^2v_\zeta$, so $C_N^{-2}=\sum_\zeta|H(\zeta)|^{-2}v_\zeta v_\zeta^*$ has constant diagonal $N^{-1}\sum_\zeta|H(\zeta)|^{-2}$. The averaged noise has covariance $(\sigma^2/K)I$ and $e=D_hC_N^{-1}\bar\xi$.
+(3) $C_N^{-1}$ is again of Hankel type, so its rows are signed shifts of $g$ and all have $\ell_1$-norm $\|g\|_1\le\sqrt N\|g\|_2=\sqrt N(C_N^{-2})_{00}^{1/2}$.
+(4) For $\Phi_1$, $\ker W_N=\operatorname{span}(h)$, so $W_N\eta=W_N\eta'$ with $\eta\ne\eta'$ forces $\eta-\eta'=\pm2h$. In gauge coordinates $u=u_\perp+c\mathbf 1$, and $u_\perp$ takes two values; $c=-(\max u_\perp+\min u_\perp)/2$ recovers $u$ unless $u_\perp$ is constant. For a difference $\delta\in\{0,\pm2\}^N$ of support $k$ with $\delta\ne\pm2h$, its component orthogonal to $h$ has squared norm $4k-(\delta\cdot h)^2/N\ge4k(1-k/N)\ge4(1-1/N)$ if $k<N$, and at least $16(1-1/N)$ if $k=N$; the case $\Phi_2$ is the same with $((-1)^jh_j)_j$ in place of $h$.
+\end{proof}
+
+\subsection{Conditioning of deterministic rings}
+
+\begin{theorem}[Extremal conditioning]\label{thm:C2}
+\begin{enumerate}
+\item \emph{(Lower bound.)} Let $\zeta\in\Omega_P$ have order $d$ and $H(\zeta)\ne0$. If $d\in\{1,2\}$ then $|H(\zeta)|\ge1$, and $|H(\zeta)|\ge2$ for even $N$. If $d\ge3$, put $k=\varphi(d)/2$; then $|H(\zeta)|\ge1$ for $k=1$, and
+\[
+  |H(\zeta)|\ge\Bigl(\frac{\sqrt{2(k-1)}}{N}\Bigr)^{k-1}\qquad(k\ge2).
+\]
+In particular $\sigma_{\min}(W_N)\ge e^{-(1/4+o(1))N\ln N}$ for every full-rank ring.
+\item \emph{(Superpolynomially small.)} For $N=2^\ell$, $P=-1$ and $H(z)=\prod_{j<\ell}(1-z^{2^j})$ (Thue--Morse prefix signs), the ring has full rank and $|H(e^{i\pi/N})|\le\pi^\ell2^{-\ell(\ell+1)/2}$.
+\item \emph{(Exponentially small.)} For every sufficiently large prime $p$ there is a full-rank ring with $N=3p$, $P=1$ and $0<\sigma_{\min}(W_N)\le Cp\,2^{-p/2}$. Hence along these $N$, $\sigma_{\min}\le e^{-cN}$ for every $c<(\ln2)/6$, and the condition number grows exponentially.
+\item \emph{(Leakage.)} Let $\zeta\in\Omega_P$ be non-real of order $d$, $L=d/\gcd(d,2)$, and $E_\zeta=D_h\operatorname{span}_\R\{\Re v_\zeta,\Im v_\zeta\}$, the plane of the singular value $|H(\zeta)|$. For every difference $\delta\eta=\eta'-\eta\ne0$ of colourings,
+\[
+  \frac{\|\Pi_{E_\zeta}\delta\eta\|_2^2}{\|\delta\eta\|_2^2}\le K_L:=\max_{1\le s\le L}\frac{2}{Ls}\Bigl(\frac{\sin(\pi s/(2L))}{\sin(\pi/(2L))}\Bigr)^2,
+\]
+and the bound is sharp. $K_L=1$ exactly for the crystallographic orders $d\in\{3,4,6\}$; for all other orders $K_L\le K_4=(3+2\sqrt2)/6\approx0.9714$, attained at $d=8$, and $K_L\to\max_{0<\beta\le1}\frac{8\sin^2(\pi\beta/2)}{\pi^2\beta}\approx0.9226$ as $L\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+So at least $2.86\%$ of the energy of any colouring difference leaks out of a singular plane of non-crystal\-lographic order, and asymptotically at least $7.74\%$. A colouring difference never lies in the plane of a single small singular value of non-crystallographic order, although a cyclotomic factor can make several conjugate planes vanish at once (Theorem~\ref{thm:full}).
+
+\begin{proof}
+(1) All conjugates $\zeta^a$, $a\in(\Z/d)^\times$, lie in $\Omega_P$ (for $P=-1$, $d$ is even and $a$ odd), and the norm $\prod_a H(\zeta^a)$ is a nonzero integer. Group the conjugates into $k$ complex-conjugate pairs. By Parseval, $\sum_{\zeta\in\Omega_P}|H(\zeta)|^2=N\|h\|_2^2=N^2$, so the other $k-1$ pairs satisfy $\sum|H|^2\le N^2/2$, and the AM--GM inequality bounds their product. For $d\le2$, $H(\pm1)\equiv N\pmod2$.
+(2) The product expands to $\sum_{k<N}(-1)^{s_2(k)}z^k$, where $s_2$ is the binary digit sum, so all coefficients are $\pm1$ and $h_0=1$; choosing $\varepsilon_{N-1}$ makes $P=-1$. The zeros of $1-z^{2^j}$ satisfy $z^N=1$, so none lies in $\Omega_{-1}$. Finally $|1-e^{i\pi2^j/N}|\le\pi2^j/N$.
+(3) Let $\zeta=e^{2\pi i/p}$. The $2^{p-1}$ sums $\sum_ja_j\zeta^j$ with $a\in\{0,1\}^p$, $a_0=0$, are distinct (a difference divisible by $\Phi_p$ with zero constant term and degree $<p$ vanishes), and they lie in a square of side $2p$. Cutting it into fewer than $2^{p-1}$ squares of side $O(p2^{-p/2})$, two sums share a square, which gives $v\in\{0,\pm1\}^p$ with $v_0=0$ and $0<|\sum_jv_j\zeta^j|\le Cp2^{-p/2}$. For each $j<p$ choose $h_j,h_{j+p},h_{j+2p}\in\{\pm1\}$ with sum $1+2v_j\in\{-1,1,3\}$. Then $H(\zeta)=2\sum_jv_j\zeta^j\ne0$ and $H(1)$ is odd. The remaining possible orders are $3$ and $3p$. In the group $j=0$ (sum $1$) the single minus sign has three possible positions, and for a primitive root $\lambda$ of order $3$ or $3p$ the three choices give three different values of $H(\lambda)$, because $\lambda^p$ is a primitive cube root of unity. Each of the two orders excludes at most one position, so one position avoids both, and $\gcdH=1$. Flip the global sign if necessary and set $\varepsilon_j=h_jh_{j+1}$. By Parseval $\sigma_{\max}\ge\sqrt N$.
+(4) Write $u=D_h\delta\eta/2\in\{0,\pm1\}^N$ with $\|u\|_0=k$. Since $v_\zeta,v_{\bar\zeta}$ are orthonormal (Proposition~\ref{prop:C1}), the projection onto the plane is $2|\sum_ju_j\zeta^j|^2/(Nk)$ of the energy. Modulo $\pi$ the directions of $\zeta^j$ form $L$ equally spaced lines, each used $M=N/L$ times. For a fixed direction $\theta$ of the resultant, the best signs make all projections positive and the best support takes the $k$ largest values of $|\cos(\arg\zeta^j-\theta)|$. Between consecutive multiples of $M$ the projected sum is affine in $k$, so its square divided by $k$ is convex and the maximum is attained at $k=Ms$; then the $s$ chosen lines are consecutive and the centred $\theta$ gives the geometric sum in $K_L$. The values $K_2=K_3=1$ and $K_4=(3+2\sqrt2)/6$ are direct, the limit is a Riemann sum, and for $L\ge5$, $K_L\le0.9226\cdot[(\pi/10)/\sin(\pi/10)]^2<0.954$. In particular, a difference of colourings can lie in $E_\zeta$ only if $L\le3$, i.e.\ $d\in\{3,4,6\}$.
+\end{proof}
+
+The gap between the lower bound $e^{-(1/4+o(1))N\ln N}$ in (1) and the construction $e^{-cN}$ in (3) is an open problem.
+
+\subsection{Random rings are well conditioned}
+
+\begin{theorem}[Random markers]\label{thm:C3}
+Let the markers be i.i.d.\ with fixed mean $r\in(-1,1)$, and fix $P$.
+\begin{enumerate}
+\item $\PP\bigl(\sigma_{\max}(W_N)>C_r\sqrt{N\ln N}\bigm|P\bigr)\to0$ for a constant $C_r$ depending only on $r$.
+\item For every fixed $0<s\le1$, $\ \limsup_{N\to\infty}\PP(\sigma_{\min}(W_N)\le s\mid P)\le C_rs^2$. Hence $\sigma_{\min}^{-1}=O_{\PP}(1)$ on $G$.
+\item On $G$, $\sum_{\zeta\in\Omega_P}|H(\zeta)|^{-2}=O_{\PP}(\ln N)$ and $\kappa(W_N)=O_{\PP}(\sqrt{N\ln N})$.
+\item If $r=0$ and either $P=1$, or $P=-1$ and $N$ is odd, then $\PP(\sigma_{\min}(W_N)>t\mid P)\to e^{-t^2/2}$ for every $t\ge0$ (and hence also conditionally on $G\cap\{P\}$).
+\item Quantitatively, $\PP(\sigma_{\min}(W_N)\le N^{-3}\mid P)=O_r(N^{-1/8+o(1)})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Under the unconditional marker law, $e_j=h_j-rh_{j-1}$ ($1\le j<N$) is a bounded martingale difference sequence and $(1-rz)H(z)=h_0+\sum_{j=1}^{N-1}e_jz^j-rh_{N-1}z^N$, with $|1-r\zeta|\ge1-|r|$ on the unit circle. Applying the Azuma inequality to the real and imaginary parts at each point of the deterministic set $\Omega_1\cup\Omega_{-1}$ ($2N$ points) and taking a union bound gives the claim unconditionally, hence also given $P$ since $\PP(P=\pm1)=(1\pm r^N)/2\to\frac12$.
+
+(2) Use $\tilde h$ and colour $\Z_N$ with three classes of pairwise non-adjacent indices. Freezing two classes leaves conditionally independent signs, each with both values of probability at least $\delta_r$, so $|\E e^{iu\tilde h_j}|\le\exp(-c_r\sin^2u)$. For vectors $v_j\in\R^2$, choosing the class that maximises $\sum_j\sin^2\langle t,v_j\rangle$ gives
+\[
+  \Bigl|\E\exp\Bigl(i\Bigl\langle t,\sum_j\tilde h_jv_j\Bigr\rangle\Bigr)\Bigr|\le\exp\Bigl[-c'_r\sum_j\sin^2\langle t,v_j\rangle\Bigr].
+\]
+For non-real $\zeta$ put $v_j=(\Re\zeta^j,\Im\zeta^j)$; then $\sum_jv_jv_j^\top=(N/2)I$, so for $|t|\le1$ the right side is at most $e^{-c_rN|t|^2}$. The two-dimensional smoothing inequality
+\[
+  \sup_z\PP(|H(\zeta)-z|\le s)\le Cs^2\int_{|t|\le1/s}|\phi_\zeta(t)|\,dt,
+\]
+proved with the kernel $\prod_{i=1,2}(\sin(x_i/4)/(x_i/4))^2$ \cite{Esseen1966}, gives the bound $C_rs^2/N$ for every non-real root and $s\ge1$, and the one-dimensional version gives $C_rs/\sqrt N$ for the real roots. For fixed $0<s<1$ and order $d\to\infty$, the lines spanned by the $v_j$ equidistribute, and on the compact set $1\le|t|\le1/s$ the average $N^{-1}\sum_j\sin^2\langle t,v_j\rangle$ converges uniformly to $\frac1{2\pi}\int_0^{2\pi}\sin^2(|t|\cos\theta)\,d\theta$, which has a positive minimum there. So the roots of order $d>D_s$ contribute $C_rs^2+o(1)$ in total, the $O_s(1)$ non-real roots of order at most $D_s$ contribute $O_{r,s}(1/N)$, and the real roots $O_r(N^{-1/2})$.
+
+(3) Let $A(t)=\#\{\zeta:|H(\zeta)|\le t\}$. By (2), $\E A(1)=O_r(1)$, and for $t\ge1$ the expected number of non-real roots with $|H|\le t$ is at most $\min(N,C_rt^2)$. Summing dyadically over $t=1,2,4,\dots,\sqrt N$ gives $\E\sum_\zeta\min(1,|H(\zeta)|^{-2})=O_r(\ln N)$, and on $G$ the roots with $|H|<1$ add at most $A(1)\sigma_{\min}^{-2}=O_{\PP}(1)$. Conditioning on $G$ preserves these statements because $\PP(G)\to1$.
+
+(4) By Lemma~\ref{lem:gauge}, for $r=0$ the sequence $\tilde h$ is i.i.d.\ fair, and for $P=1$ the singular values of $W_N$ are those of the circulant matrix generated by $\tilde h$. The limit is the Rayleigh law for random circulant matrices \cite[Cor.~1.3(iii)]{BarreraManrique2022}; the normalisation follows from $\E|H(\zeta)|^2=N$ for the $N/2$ asymptotically independent complex values. For odd $N$ and $P=-1$, $\Omega_{-1}=-\Omega_1$ and $H(-z)$ has the i.i.d.\ coefficients $(-1)^j\tilde h_j$.
+
+(5) Take $D=N^{1/4}$. Real roots must vanish exactly, with probability $O_r(N^{-1/2})$. For $3\le d\le D$, freeze everything except the pairs $(\tilde h_{qd},\tilde h_{qd+1})$ in two separated intervals; these pairs are conditionally independent, each with all four values of probability at least $c_r>0$, and the lattice $\Z+\Z\zeta$ has minimal distance at least $\min(1,|\Im\zeta|)\gtrsim d^{-1}\gg N^{-3}$, so a two-dimensional local limit theorem bounds the probability by $O_r(d/N)$. For $d>D$, keep one index for each distinct nonzero value of $|\Re\zeta^j|$ among the first $\min(d,N)$ indices (at least $d/8-1$ values), then a non-adjacent third of them. Since $\cos a+\cos b=2\cos\frac{a+b}2\cos\frac{a-b}2$ and $\cos a-\cos b=-2\sin\frac{a+b}2\sin\frac{a-b}2$, the values $\pm\Re\zeta^j$ are pairwise separated by $\gtrsim d^{-2}$. Representing each kept sign as an activated fair sign with probability $2\delta_r$, Hal\'asz's inequality \cite{Halasz1977} for separated coefficients (in the form of \cite[Thm.~16]{DiakonikolasServedio2009}; see also \cite[Thm.~6.1]{NguyenVu2013}) bounds the probability of an interval of length $N^{-3}$ by $O_r(d^{-3/2})$. Summing over the at most $d$ roots of each order $d\mid2N$ gives $O_r(\tau(2N)D^{-1/2})=N^{-1/8+o(1)}$.
+\end{proof}
+
+Theorem~\ref{thm:C3}(4) is not available for $r\ne0$, nor for even $N$ with $P=-1$. Numerically (Appendix~\ref{app:num}) the mean of $\sigma_{\min}$ for $r=0.4$ and $r=0.7$ matches the heuristic law $\PP(\sigma_{\min}>t\mid G)\approx\exp\bigl(-\frac{1+r^2}{2(1-r^2)}t^2\bigr)$, where $\frac{1+r^2}{1-r^2}=\frac1{2\pi}\int_0^{2\pi}P_r(\theta)^{-1}\,d\theta$ is the circle average of the reciprocal spectral density $P_r(\theta)=(1-r^2)/(1-2r\cos\theta+r^2)$ of the Markov chain $h$.
+
+\subsection{Finite precision}
+
+\begin{theorem}[Precision]\label{thm:C4}
+\begin{enumerate}
+\item \emph{(Converse.)} Fix $0\le\alpha<\frac12$ and any marker configuration. In model Q with $\Delta=N^\alpha$, or model G with $\sigma=N^\alpha$, if $R_{m-1}=o(N)$ or the probability of recovering the whole colouring tends to $1$, then
+\[
+  m\ge\Bigl(\frac{2}{1-2\alpha}-o(1)\Bigr)\frac N{\log_2N}.
+\]
+In model G with any number of periods, exact recovery with probability tending to $1$ requires $m/\sigma^2\to\infty$.
+\item \emph{(Sparse achievability.)} Let $r=0$, fix a twist, and let $1\le m\le N$. Put $s=\lfloor c\,m/\ln^4(2N)\rfloor$ for a sufficiently small absolute constant $c>0$. With probability at least $1-N^{-2}$, $\|C_mx\|_2^2\ge\frac12m\|x\|_2^2$ for every $x$ with $\|x\|_0\le s$. On this event, for $m\asymp N/\log N$, $\sigma=N^\alpha$ and fixed $0\le\alpha<\frac12$, the probability that the maximum-likelihood decoder in model G prefers a colouring at Hamming distance $1\le k\le s$ from the truth tends to $0$; and in model Q no colouring at distance $\Delta^2/2<k\le s$ falls into the same bins as the truth.
+\item \emph{(Central-limit barrier.)} Let $\eta_0$ be uniform, the markers arbitrary, and use $Q^*_\Delta$.
+\begin{enumerate}
+\item If $\Delta/\sqrt N\to\infty$, then $R_\infty=N-o(N)$. If moreover $\Delta^2\ge8N(\ln N+\ln\ln N+\omega_N)$ with $\omega_N\to\infty$, the whole record is zero with probability tending to $1$.
+\item If $\Delta/\sqrt N\to c>0$, then $\liminf_{N}R_\infty/N\ge\max(0,1-H_c)$, where $H_c=H(\lfloor Z/c+\frac12\rfloor)$ in bits and $Z\sim\mathcal N(0,1)$. The bound is positive if and only if $c>c_*\approx2.4216195$.
+\item For every $N$ and $\Delta=c\sqrt N$ with $c>0$, $R_\infty\ge(1-\bar h(c))N$, where with $\rho=e^{-c^2/8}$ and $\mu=2\rho/(1-\rho)$,
+\[
+  \bar h(c)=(1+\mu)\log_2(1+\mu)-\mu\log_2\mu+\mu .
+\]
+$\bar h(c)<1$ if and only if $c>4.35691\ldots$; $c\ge4.357$ suffices.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In model Q let $J_t=Y_t/\Delta$. Since $\Var S_t=N$ and the rounding error is at most $\frac12$, $\operatorname{sd}J_t\le\sqrt N/\Delta+\frac12$. Adding an independent uniform variable on $[-\frac12,\frac12]$ turns $H(J_t)$ into a differential entropy, which the Gaussian bound controls:
+\[
+  H(J_t)\le\tfrac12\log_2\bigl(2\pi e[(\sqrt N/\Delta+\tfrac12)^2+\tfrac1{12}]\bigr)=(\tfrac12-\alpha)\log_2N+O(1).
+\]
+In model G, $\Var Y_t=N+\sigma^2$ and the noise is independent, so $I(\eta_0;Y_{0:m-1})\le\frac m2\log_2(1+N/\sigma^2)$. Both bounds combine with $N-R_{m-1}=I(\eta_0;Y_{0:m-1})$, and with Fano's inequality for the error probability. For the second statement, reveal all colours but one to the decoder: the remaining colour is observed through $m$ independent Gaussian readings with known signs, and the optimal error is $\Phi(-\sqrt m/\sigma)$.
+
+(2) For $P=1$ this is the restricted isometry property of partial random circulant matrices \cite[Thms.~3.1, 4.1]{KrahmerMendelsonRauhut2014} with isometry constant $\frac12$ and failure probability $N^{-2}$. For $P=-1$ put $g_j=\omega^{-j}\tilde h_j$ with $\omega^N=P$, $|\omega|=1$; then $C_mx$ becomes an ordinary partial circulant applied to a modulated, reflected copy of $x$, multiplied on both sides by fixed unitary diagonal matrices. These operations preserve the Frobenius and operator norms and the covering numbers used in \cite{KrahmerMendelsonRauhut2014}, so the proof applies verbatim. A competitor at distance $k$ differs from the truth by $2C_md$ with $\|d\|_2^2=k$, so in model G it wins with probability at most $\exp(-mk/(4\sigma^2))$, and $\sum_{1\le k\le s}\binom Nke^{-mk/(4\sigma^2)}=o(1)$ in the stated range. In model Q, equal bins force $\|2C_md\|_2^2<m\Delta^2$, i.e.\ $k<\Delta^2/2$.
+
+(3) Let $J^*_t=Q^*_\Delta(S_t)/\Delta$. Then $|J^*_t|\ge k$ if and only if $|S_t|\ge(k-\frac12)\Delta$, and $(k-\frac12)^2\ge k/4$ for $k\ge1$, so Hoeffding's inequality gives $\PP(|J^*_t|\ge k)\le2\rho^k$ when $\Delta=c\sqrt N$. Hence $\E|J^*_t|\le\mu$ and $\PP(J^*_t\ne0)\le2\rho\le\mu$. A geometric law maximises entropy on $\Z_{\ge0}$ for a given mean, and its entropy increases with the mean, so $H(J^*_t)\le H(|J^*_t|)+\PP(J^*_t\ne0)\le\bar h(c)$. Since $Y_{t+N}=PY_t$, $H(Y_{0:\infty})\le\sum_{t<N}H(J^*_t)\le N\bar h(c)$, which proves (c). For (a), $\bar h(c)\to0$ as $c\to\infty$; and if $\Delta^2\ge8N(\ln N+\ln\ln N+\omega_N)$, then $\PP(\exists t<N:|S_t|\ge\Delta/2)\le2Ne^{-\Delta^2/(8N)}\to0$. For (b), the central limit theorem gives convergence of the bin probabilities of each $J^*_t$, and the uniform tail bound gives $H(J^*_t)\to H_c$ uniformly in $t$.
+\end{proof}
+
+For the half-up quantizer $Q_\Delta$, (3)(b) still holds: the extra information of the second period is an indicator of readings exactly at a bin edge, whose entropy is $o(1)$ per phase. (3)(c) then holds with $1-2\bar h(c)$.
+
+At $m\asymp N/\log N$, Theorem~\ref{thm:B3}(2) excludes exact collisions at distances $1\le k\le K$ with high probability for every fixed marker mean $|r|<1$. For fair markers at $m\asymp N/\log N$, Theorem~\ref{thm:C4}(2) controls Gaussian competitors at $1\le k\le s$ and rules out equal quantized records at $\Delta^2/2<k\le s$. The smaller quantized distances remain open. In model Q the competitors at distance $k\le\Delta^2/2$ can only be separated through the position of the bin edges relative to the true record. These, and the dense competitors in both models, are the positive-radius part of Conjecture~\ref{conj:B4}. An elementary version of the isometry statement, valid for $\|x\|_0\le c\sqrt{m/\ln N}$, follows from McDiarmid's inequality applied to the column inner products of $C_m$.
+
+\subsection{Polynomial-time decoders}
+
+For a ring and $m$ readings, let
+\[
+  U_m(\varepsilon)=2^{-N}\#\bigl\{\eta\in\cube:(\eta+\ker W_m)\cap[-1,1]^N=\{\eta\}\bigr\}
+\]
+be the fraction of colourings that the box-constrained linear program $\{x\in[-1,1]^N:W_mx=S_{0:m-1}\}$ recovers uniquely. Let $F_N(m)=\PP(\Bin(N,\frac12)\le m)$.
+
+\begin{theorem}[Linear programming and FFT decoding]\label{thm:C5}
+\begin{enumerate}
+\item \emph{(Box LP.)}
+\begin{enumerate}
+\item For every ring, $U_m(\varepsilon)\le\PP\bigl(\Bin(N-1,\tfrac12)\le\rank W_m-1\bigr)\le F_N(m)$.
+\item For fair markers, uniformly in $1\le m\le N$,
+\[
+  0\le F_N(m)-\E_\varepsilon U_m(\varepsilon)=O\Bigl(\frac{\log(2N)}{\sqrt N}\Bigr).
+\]
+Hence, if $m=N/2+x\sqrt N/2+O(1)$, then $U_m(\varepsilon)\to\Phi(x)$ in probability, also conditionally on either value of $P$; and $U_m\to0$ or $1$ if $m-N/2\to-\infty$ or $+\infty$ faster than $\sqrt N$.
+\item The kernel of $W_m$ is not in general position: for fixed $r\ne0$ and $\frac12<m/N<\frac{1+|r|}2$, bounded away from both ends, some $m$ columns of $W_m$ are linearly dependent with probability tending to $1$; for fair markers the same holds at $m=\lceil N/2+g_N\sqrt N\rceil$ for some $g_N\to\infty$.
+\end{enumerate}
+\item \emph{(Twisted FFT with rounding.)}
+\begin{enumerate}
+\item For every full-rank ring and $K$ periods in model G, rounding the twisted-FFT estimate recovers $\eta_0$ with probability tending to $1$ if
+\[
+  \sigma\le\Bigl(\frac1{\sqrt2}-o(1)\Bigr)\sqrt{\frac{KN}{\ln N\,\sum_\zeta|H(\zeta)|^{-2}}} .
+\]
+\item For i.i.d.\ markers with fixed $|r|<1$, on $G$, $\sigma=o(\sqrt{KN}/\ln N)$ suffices with probability tending to $1$. For $\sigma=N^\alpha$, $\alpha\ge\frac12$, this means $m=KN\gg\sigma^2\ln^2N$ readings, against the necessary condition $m/\sigma^2\to\infty$ of Theorem~\ref{thm:C4}(1).
+\item The condition in (a) is not necessary: for a prime $N\equiv3\pmod4$, let $P=1$, $h_0=1$ and $h_j$ the Legendre symbol of $j$ modulo $N$. Then $C_N^\top C_N=(N+1)I-J$ and $\sum_\zeta|H(\zeta)|^{-2}=2N/(N+1)$, so (a) allows $\sigma\approx0.5\sqrt{(N+1)/\ln N}$, while single-period rounding succeeds with probability tending to $1$ already at $\sigma=0.6\sqrt{(N+1)/\ln N}$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)(a) $\eta$ has another box solution if and only if $V=\ker W_m$ meets the closed orthant $\{x:\eta_jx_j\le0\}$ in a nonzero vector. A subspace of dimension $D=N-\rank W_m$ in general position meets exactly $2\sum_{k<D}\binom{N-1}k$ open orthants \cite{Wendel1962,Cover1965}. Approximate $V$ by subspaces in general position, pass to a subsequence along which the set of met orthants is constant, and take limits of unit vectors; the limits are nonzero vectors of $V$ in the corresponding closed orthants. This gives $1-U_m\ge\PP(\Bin(N-1,\frac12)\le D-1)$, and the second inequality uses $\rank W_m\le m$.
+
+(1)(b) \emph{Step 1.} By Gordan's alternative, $\eta$ is the unique box solution if and only if there is $y$ with $\eta_j\langle y,a_j\rangle>0$ for all columns $a_j$ of $W_m$. So $2^NU_m$ is the number of regions of the central arrangement $\{a_j^\perp\}$. By the theorems of Zaslavsky and Whitney \cite{Zaslavsky1975,Stanley2007}, this number equals the number of column subsets containing no broken circuit (for a fixed order of the columns; parallel columns are allowed). Hence $U_m=\PP_J(J\text{ contains no broken circuit})$ for a random subset $J$ that contains each column independently with probability $\frac12$. Such $J$ are independent, and $J$ contains no broken circuit as soon as $J\cup\{j\}$ is independent for every $j$.
+\emph{Step 2.} Keep the first row and replace the others by $(w_t-w_{t+1})/2$, $t<M=m-1$, an invertible real row operation. Modulo $2$ these rows are $B_M(t,j)=b_{j+t}$ with $b_j=(1-\varepsilon_j)/2\in\F_2$, because $w_{t+1}(j)=w_t(j)\varepsilon_{j+t}$. Columns independent over $\F_2$ in $B_M$ have an odd minor, so the original real columns are independent. For a nonzero $d\in\F_2^N$ with cyclic-shift span of dimension $r(d)$, Lemma~\ref{lem:krylov} gives $\PP_b(B_Md=0)=2^{-\min(M,r(d))}$, and if $r(d)<M$ then $B_Md=0$ implies $B_Nd=0$.
+\emph{Step 3.} $v=\dim_{\F_2}\ker B_N=\deg\gcd(b(x),x^N-1)$, and since $\PP(f^i\mid b)=2^{-i\deg f}$ for irreducible $f$, $\E v\le\sum_{f\mid x^N-1}\deg f/(2^{\deg f}-1)=O(\log(2N))$. For a nonzero word of weight $w$ in $\ker B_N$, choose a basis of its own cyclic-shift span from among its shifts. This basis has at most $v$ elements. Its supports cover all $N$ coordinates, since a coordinate vanishing on the basis would vanish on every shift of the word. Thus $vw\ge N$. Given $b$, a word of weight $w$ has at most one support point outside $J$ with probability $(w+1)2^{-w}$; summing over the kernel gives at most $(N+1)2^{v-N/v}$ when $0<v\le\sqrt N/2$, while $\PP(v>\sqrt N/2)=O(\log(2N)/\sqrt N)$.
+\emph{Step 4.} Take $L=\lceil3\log_2(N+1)\rceil+2$. For $|J|=k\le m-L$ there are at most $(N+1)2^{k+1}$ binary words supported in some $J\cup\{j\}$; those with $r(d)\ge M$ vanish under $B_M$ with probability $2^{-M}$ each, in total at most $4(N+1)2^{-L}$, and those with $r(d)<M$ are covered by Step 3. Hence $F_N(m)-\E U_m\le\PP(m-L<\Bin(N,\frac12)\le m)+4(N+1)2^{-L}+O(\log(2N)/\sqrt N)$, and the binomial point masses are $O(N^{-1/2})$. Together with (a), which gives $U_m\le F_N(m)$ pointwise, the expectation bound is an $L^1$ bound, so it yields convergence in probability.
+
+(1)(c) Row $0$ of $W_m$ is all ones and row $1$ is $(\varepsilon_j)$. If one marker value occurs at least $m$ times, the corresponding $m$ columns have proportional first two rows. For fair markers, let $A_\ell=\sum_j\prod_{i<\ell}\varepsilon_{j+i}$; rows $0$ and $\ell$ agree or are opposite on $(N+|A_\ell|)/2$ columns, and $(A_1,\dots,A_L)/\sqrt N$ converges to independent standard normals for every fixed $L$ (a central limit theorem for finitely dependent bounded variables), so $\max_{\ell\le N/3}|A_\ell|/\sqrt N\to\infty$ in probability.
+
+(2)(a) The errors are Gaussian with the variance of Proposition~\ref{prop:C1}(2); a union bound over $N$ sites with the Gaussian tail gives the condition. (b) follows from Theorem~\ref{thm:C3}(3). (c) For $\chi$ the Legendre symbol with $\chi(0)=0$, $\sum_j\chi(j)\chi(j+s)=-1$ for $s\ne0$, and setting $h_0=1$ adds $\chi(s)+\chi(-s)=0$ because $N\equiv3\pmod4$. Hence $(C_N^\top C_N)^{-1}=(I+J)/(N+1)$, and the single-period error in gauge coordinates is $\sigma(Z_*+Z_j)/\sqrt{N+1}$ with i.i.d.\ standard normals $Z_*,Z_0,\dots,Z_{N-1}$. Since $\max_j|Z_j|/\sqrt{\ln N}\to\sqrt2$ and $|Z_*|/\sqrt{\ln N}\to0$, the maximal error is below $1$ with probability tending to $1$. The common component $Z_*$ explains why the per-site variance overestimates the difficulty.
+\end{proof}
+
+Part (1)(a) is a deterministic, every-ring version of the weak threshold $\delta=\frac12$ for randomly projected orthants \cite{DonohoTanner2010}. Box uniqueness implies Boolean uniqueness, which gives Corollary~\ref{cor:LPbool}. The proof of (1)(b) tolerates vanishing minors, so it is consistent with (1)(c). For biased markers no asymptotic curve is known; numerically (Table~\ref{tab:lp}) the uniqueness rate for $r=0.8$ lags behind the fair curve up to $m\approx0.8N$, within the window $\frac12<m/N<0.9$ of (1)(c).

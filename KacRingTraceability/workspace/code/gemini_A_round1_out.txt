@@ -1,0 +1,19 @@
+=== Check 1 (A3 Prime N): Exhaustive over all 2^p markers for p in {2,3,5,7,11,13} ===
+p= 2: 2^2=   4 markers -> exactly 2 rank-deficient (all +1 and all -1)
+p= 3: 2^3=   8 markers -> exactly 2 rank-deficient (all +1 and all -1)
+p= 5: 2^5=  32 markers -> exactly 2 rank-deficient (all +1 and all -1)
+p= 7: 2^7= 128 markers -> exactly 2 rank-deficient (all +1 and all -1)
+p=11: 2^11=2048 markers -> exactly 2 rank-deficient (all +1 and all -1)
+p=13: 2^13=8192 markers -> exactly 2 rank-deficient (all +1 and all -1)
+
+=== Check 2 (A4 Explicit Families: Single Marker & Two Markers Exact T_inj) ===
+Single marker T_inj == N - 1 verified for all 2 <= N <= 10.
+Two-marker graph-component criterion mismatches across 3<=N<=10, all a: 0
+Adjacent two-marker (a=1) (N, T_inj): [(3, 2), (4, 3), (5, 3), (6, 4), (7, 5), (8, 6), (9, 7), (10, 8)]
+
+=== Check 3 (Theorem A2+A5 Disproof of A5 on N=105, 210 including 3-odd-prime d=105, 210) ===
+(N=105, Pi=+1, d=105): d* in {0,+-1}^N, ||d*||_0 =  8 (formula= 8), (x^N - Pi) | Phi_d * F exact, C_105 @ d* == 0 verified!
+(N=210, Pi=+1, d=105): d* in {0,+-1}^N, ||d*||_0 = 16 (formula=16), (x^N - Pi) | Phi_d * F exact
+(N=210, Pi=+1, d=210): d* in {0,+-1}^N, ||d*||_0 = 16 (formula=16), (x^N - Pi) | Phi_d * F exact
+(N=105, Pi=-1, d=210): d* in {0,+-1}^N, ||d*||_0 =  8 (formula= 8), (x^N - Pi) | Phi_d * F exact
+(N=120, Pi=-1, d=240): d* in {0,+-1}^N, ||d*||_0 =  4 (formula= 4), (x^N - Pi) | Phi_d * F exact

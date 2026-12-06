@@ -1,0 +1,108 @@
+%=====================================================================
+\section{Numerical checks}\label{app:num}
+
+All scripts are embedded in this PDF file (attachments panel) and are kept in the repository folder of this paper. Every theorem above has a proof; the computations below check statements, constants and indices on small cases. Unless stated otherwise, ``random'' means fair markers and the time index $T=m-1$ is reported.
+
+\subsection{Exact algebra}
+\emph{Rank formula.} Theorem~\ref{thm:rank} was checked for all markers and all $T$ with $3\le N\le10$: $0$ violations in $18424$ cases. The criterion of Theorem~\ref{thm:full} (injective $\Leftrightarrow$ full rank $\Leftrightarrow$ $\gcd=1$) was checked by enumerating all colourings for all $508$ marker configurations with $2\le N\le8$; the witnesses $B_d$ were checked for $(N,P,d)=(105,1,105)$, $(210,1,105)$, $(210,1,210)$, $(105,-1,210)$, $(120,-1,240)$, with weights $8,16,16,8,4$ equal to $(N/d)2^{\omega(d)}$.
+
+\emph{Rank-deficiency probability.} With $400$ random rings per $N$:
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$N$ & 32 & 34 & 36 & 38 & 40 & 25 & 35\\
+\midrule
+observed & 0.180 & 0.130 & 0.152 & 0.125 & 0.135 & 0.007 & 0.003\\
+Theorem~\ref{thm:rankprob} & 0.141 & 0.137 & 0.133 & 0.129 & 0.126 & 0.0072 & 0.0037\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $N=25,35$ ($p=5$) the prediction is that of Theorem~\ref{thm:rankprob}(4). For $N\in\{21,27,33,39\}$ ($p=3$) the observed $N\cdot\PP$ is $1.2$--$1.4$, against the limit $\frac{6}{\pi\sqrt3}\approx1.10$. For all primes $15<N\le37$ no rank-deficient ring was observed, and an exhaustive check over all markers for primes $N\le13$ found exactly the two configurations of Theorem~\ref{thm:rankprob}(1).
+
+\emph{Explicit families.} Proposition~\ref{prop:families}(3) ($T_{\rm inj}=N-1$, $2\le N\le10$), the two-marker criterion ($3\le N\le10$, all $a$) and the values $T_{\rm inj}=N-1,N-1,N-2,\dots$ for adjacent markers were checked exhaustively. The formula $s_{\min}=2N/g$ of Proposition~\ref{prop:A7}(2) was checked for all admissible $(N,a)$ with $N\le12$; for $N=18$, $a=6$ all $2^{18}$ colourings were enumerated ($218491$ distinct records, minimum collision distance $6$); for $N=45$, $a=15$ the kernel vector of support $6$ and $\gcd=\Phi_3\Phi_5\Phi_{15}$ were verified. Number of marker configurations with $\varepsilon_0=+1$ and $s_{\min}<\min_ds_d$ (search over ternary vectors of support at most $N/2+1$, so these are lower bounds):
+\begin{center}\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$N$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\midrule
+all & 1 & 0 & 4 & 0 & 8 & 0 & 16 & 0 & 184\\
+without proper period & 0 & 0 & 0 & 0 & 4 & 0 & 0 & 0 & 150\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the family of Proposition~\ref{prop:A7}(3), $\gcd$ was computed exactly for $N=6,30,210$, and $s_{\min}=2$ was confirmed by enumeration for $N=6,30$.
+
+\subsection{Small rings}
+For $10$ random rings per even $N\le18$, the exact fibre sizes give the following ($T_{\rm typ}$ is the least $T$ with $R_T/N\le0.01$). Every rank-deficient ring in the sample was also non-injective, as Theorem~\ref{thm:full} requires.
+\begin{center}\footnotesize
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$N$ & $2N/\log_2N$ & full rank & $T_{\rm inj}$ (injective rings) & $T_{\rm typ}$\\
+\midrule
+8 & 5.3 & 6/10 & 5,5,6,7,7,7 & 5,5,5,5,5,6,6,7\\
+10 & 6.0 & 6/10 & 7,7,7,8,9,9 & 6,6,6,7,7,7,8,8,8,9\\
+12 & 6.7 & 6/10 & 8,8,8,9,9,10 & 7,7,7,7,7,7,8\\
+14 & 7.4 & 7/10 & 9,10,10,10,10,11,12 & 8,8,8,8,8,8,8,9,9,11\\
+16 & 8.0 & 8/10 & 10,10,11,11,12,12,12,12 & 8,9,9,9,9,9,9,9,11,12\\
+18 & 8.6 & 8/10 & 11,11,11,12,12,12,13,13 & 9,9,9,9,10,10,10,11,11,11\\
+\bottomrule
+\end{tabular}
+\end{center}
+At these sizes $2N/\log_2N$ and $N/2$ are too close to be separated ($8.6$ and $9$ at $N=18$); separating them numerically would require $N\gtrsim64$.
+
+\subsection{Spectrum and conditioning}
+Proposition~\ref{prop:C1}: the singular values of $W_N$ agree with $\{|H(\zeta)|\}$ to $5.6\times10^{-14}$ ($N=18,19$); full-rank rings were decoded exactly ($18/18$) and the rank-one repair succeeded in $50/50$ cases.
+Theorem~\ref{thm:C2}(3): for $p=7,11,13,17$ the constructed rings have full rank and $\sigma_{\min}=0.220,\ 0.0502,\ 0.0168,\ 5.70\times10^{-4}$, equal to $2|\sum_jv_j\zeta^j|$ and below $p2^{-p/2}$.
+Theorem~\ref{thm:C3}: on full-rank rings, $\E\sigma_{\min}$ was $1.22$--$1.28$ for $r=0$ (Rayleigh mean $1.253$), $1.07$ for $r=0.4$ and $0.72$--$0.75$ for $r=0.7$, against $1.067$ and $0.733$ from the heuristic biased law. With $1500$ rings per cell:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{$r=0$} & \multicolumn{2}{c}{$r=0.5$}\\
+& $N=512$ & $N=2048$ & $N=512$ & $N=2048$\\
+\midrule
+$\PP(\sigma_{\min}\le0.5)$ & 0.145 & 0.142 & 0.218 & 0.212\\
+$\PP(\sigma_{\min}\le0.25)$ & 0.070 & 0.044 & 0.090 & 0.075\\
+median $\sum|H|^{-2}/\ln N$ & 1.08 & 1.08 & 1.76 & 1.75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Noise}
+Full-period decoding at $N=256$ by twisted FFT and rounding. Model G uses standard deviation $\sigma=N^\alpha$; model Q uses the half-up quantizer $Q_\Delta$ with bin width $\Delta=N^\alpha$ (the two columns are therefore not comparable at equal $\alpha$). ``Exact'' is the fraction of colourings recovered exactly, BER the fraction of wrong colours.
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$\alpha$ & $N^\alpha$ & G: exact / BER & Q: exact / BER\\
+\midrule
+0.10 & 1.74 & 0.863 / 0.010 & 0.993 / 0.002\\
+0.20 & 3.03 & 0.217 / 0.040 & 0.990 / 0.000\\
+0.30 & 5.28 & 0.000 / 0.129 & 0.923 / 0.007\\
+0.40 & 9.19 & 0.000 / 0.256 & 0.407 / 0.026\\
+0.50 & 16.0 & 0.000 / 0.349 & 0.000 / 0.103\\
+\bottomrule
+\end{tabular}
+\end{center}
+The collapse of model G near $\sigma\approx2$--$3$ is of the order $\sqrt N/\ln N=2.89$ of Theorem~\ref{thm:C5}(2).
+Theorem~\ref{thm:C4}(3): exact residual entropies for $N=16$ and three random rings with $Q^*_\Delta$ are $R_\infty=13.58,\ 13.45,\ 13.36$ at $c=4.5$, against the bound $16(1-\bar h(4.5))=1.91$, and $4.58,\ 4.02,\ 3.66$ at $c=3$, where the non-asymptotic bound does not apply. Numerically $\bar h(4.5)=0.8804$, $\bar h(5)=0.5469$, $H_{4.5}=0.190$, and $H_c=1$ at $c=2.42161946$ ($H_{2.421}=1.00034$).
+
+\subsection{Box-constrained linear programming}\label{app:lp}
+Uniqueness rate of the box LP (closed-orthant criterion), $60$ random rings and colourings per cell, compared with $F$, the general-position value $\PP(\Bin(N-1,\frac12)\le m-1)$ at $N=80$:
+\begin{table}[ht]
+\centering\small
+\caption{Box LP uniqueness rates.}\label{tab:lp}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$m/N$ & $r=0$, $N=40$ & $r=0$, $N=80$ & $r=0.5$, $N=80$ & $r=0.8$, $N=80$ & $F$ ($N=80$)\\
+\midrule
+0.30 & 0.000 & 0.000 & -- & -- & 0.000\\
+0.40 & 0.083 & 0.033 & -- & -- & 0.036\\
+0.45 & 0.233 & 0.183 & 0.150 & 0.100 & 0.184\\
+0.50 & 0.550 & 0.483 & 0.450 & 0.233 & 0.500\\
+0.55 & 0.800 & 0.817 & 0.733 & 0.750 & 0.816\\
+0.60 & 0.817 & 0.983 & 0.983 & 0.767 & 0.964\\
+0.70 & 0.983 & 1.000 & 1.000 & 0.967 & 1.000\\
+0.80 & -- & -- & 1.000 & 0.967 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+In all biased samples $W_m$ had full row rank, so the lag at $r=0.8$ comes from the position of the kernel, not from its dimension. Exact rates averaged over all fair markers and colourings were computed in three independent ways (enumeration of feasible sign patterns, the Whitney subset formula, and an LP solver for every colouring), with identical results for all $640$ pairs $(\varepsilon,m)$ with $2\le N\le6$; for $N=6$ and $m=1,\dots,6$ they are $\frac1{32},\frac{63}{1024},\frac{21}{128},\frac{453}{1024},\frac{753}{1024},\frac{873}{1024}$.

@@ -1,0 +1,52 @@
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+The Kac ring \cite{Kac1956} is the standard toy model for the tension between reversible microscopic dynamics and irreversible macroscopic behaviour. There are $N$ sites on a circle, each carrying a ball that is white ($+1$) or black ($-1$). A subset of the $N$ edges is marked. At each time step every ball moves one site clockwise, and it changes colour if it crosses a marked edge. The dynamics is a permutation of the $2^N$ colourings, it is reversible, and it returns to the initial colouring after $2N$ steps. Yet the colour imbalance $\delta_t=S_t/N$ relaxes, for typical markers and on time scales $t\ll N$, according to the ``Boltzmann'' law $\E\delta_t=r^t\delta_0$, where $r$ is the mean of the marker signs.
+
+Two companion papers studied what an observer of $\delta_t$ can learn when the markers are \emph{unknown}. In \cite{EdualcThreshold}, an observer who sees $\delta_t$ at a single time and averages over i.i.d.\ markers can tell the all-white from the all-black initial state with threshold tests only up to the cutoff time $t_N=\ln N/(2\ln(1/|r|))$. In \cite{EdualcEquivalence}, the question was which marker configurations are distinguishable from records of $\delta_t$.
+
+Here we ask the reverse question for the \emph{quenched} observer. The markers are known. The initial colouring $\eta_0\in\cube$ is unknown, and the observer records the integer magnetizations
+\[
+  S_0,S_1,\dots,S_{m-1},\qquad S_t=\sum_{j\in\Z_N}\eta_t(j).
+\]
+\emph{When does this record determine $\eta_0$, and how robust is the answer?} Since $S_t$ takes only $N+1$ values, a single reading carries at most $\log_2(N+1)$ bits, so at least about $N/\log_2N$ readings are needed. On the other hand, the record is a linear image $S=W_m\eta_0$ of the colouring with a $\pm1$ matrix $W_m$, and linear algebra over $\Q$ needs $m\ge N$. The gap between these two counts is a coin-weighing problem \cite{ErdosRenyi1963,Lindstrom1965,CantorMills1966} in which the weighings cannot be designed: they are dictated by the dynamics, and consecutive weighings are shifts of one another.
+
+We distinguish worst-case injectivity and typical recovery for the exact record, and also study recovery under specified observation channels:
+\begin{enumerate}
+\item \emph{worst-case injectivity}: the map $\eta_0\mapsto(S_0,\dots,S_{m-1})$ is injective on $\cube$;
+\item \emph{typical recovery}: for uniform $\eta_0$, the probability $a_m$ that another colouring produces the same record tends to $0$;
+\item \emph{stable recovery}: typical recovery survives a specified observation noise.
+\end{enumerate}
+They separate sharply, and the paper is organised around their separation. The results come in three blocks: exact algebra for a fixed ring (Section~\ref{sec:algebra}), information thresholds for random rings (Section~\ref{sec:info}), and stability, precision and algorithms (Section~\ref{sec:stab}).
+
+\subsection{Main results}
+
+Write $h_j$ for the prefix products of the marker signs, $P=\pm1$ for their total product, $H(x)=\sum_{j<N}h_jx^j$ for the prefix polynomial, and $\Omega_P=\{\zeta\in\C:\zeta^N=P\}$ (Section~\ref{sec:model}).
+
+\emph{Exact algebra (Section~\ref{sec:algebra}).} For every ring, $\rank_\Q W_m=\min(m,\,N-\deg\gcdH)$ (Theorem~\ref{thm:rank}). Hence rational inversion always needs the full period, and the advantage of the count $N/\log_2N$ comes entirely from the constraint $\eta_0\in\cube$. For the full record, injectivity on colourings, full rational rank and $\gcdH=1$ are equivalent; every missing cyclotomic factor $\Phi_d$ gives an explicit pair of colliding colourings at Hamming distance $(N/d)2^{\omega(d)}$, which is the minimum when $\Phi_d$ is the only missing factor (Theorem~\ref{thm:full}). For i.i.d.\ markers of mean $r$, the full record fails with probability $\sqrt{2/(\pi N(1-r^2))}(1+o(1))$ for even $N$, exactly $((1+r)/2)^N+((1-r)/2)^N$ for prime $N$, and $\sim p^{-1/2}(2p/(\pi N))^{(p-1)/2}$ for fair markers and odd composite $N$ with fixed least prime factor $p$ (Theorem~\ref{thm:rankprob}). Explicit families and the effect of several missing factors are in Propositions~\ref{prop:families} and~\ref{prop:A7}.
+
+\emph{Information thresholds (Section~\ref{sec:info}).} For every ring, if $m\le(2-\gamma)N/\log_2N$ then every decoder recovers a uniform colouring with probability $o(1)$ (Theorem~\ref{thm:B1}). For i.i.d.\ markers with fixed $|r|<1$, put $K=\lfloor N/(\log_2N)^2\rfloor$. At $m\asymp N/\log N$, with high probability no two distinct colourings at distance at most $K$ collide (Theorem~\ref{thm:B3}), and no nonzero near-periodic difference of step at most $K$ collides. At $m=\lceil(2+\gamma)N/\log_2N\rceil$ for fixed $\gamma>0$, near-periodic differences of step at most $m$ contribute $o(1)$ to the expected number of partners of a uniform colouring counted on the full-rank event, conditionally on either twist (Proposition~\ref{prop:nearper}). For fair markers, typical recovery at this scale remains conjectural (Conjecture~\ref{conj:B4}). Proposition~\ref{prop:counter} shows that the difficulty is genuine: a dense difference pattern outside the sparse and near-periodic classes can have collision probability $2^{-m+o(m)}$, so no uniform per-pattern bound $N^{-cm}$ exists; that pattern satisfies a short recurrence, and such classes are excluded by counting.
+
+\emph{Stability and algorithms (Section~\ref{sec:stab}).} The singular values of the full record are exactly $|H(\zeta)|$, $\zeta\in\Omega_P$ (Proposition~\ref{prop:C1}). Full-rank rings can be exponentially ill-conditioned, with $\sigma_{\min}\le e^{-cN}$, against a universal lower bound $e^{-(1/4+o(1))N\ln N}$ (Theorem~\ref{thm:C2}). For random markers with any fixed bias, however, $\sigma_{\min}^{-1}=O_{\PP}(1)$ and $\sum_\zeta|H(\zeta)|^{-2}=O_{\PP}(\ln N)$ (Theorem~\ref{thm:C3}). For fixed $0\le\alpha<1/2$ and a uniform initial colouring, quantization with bin width $N^\alpha$, or Gaussian noise with standard deviation $N^\alpha$, requires $m\ge(\frac{2}{1-2\alpha}-o(1))\frac{N}{\log_2N}$ for $R_{m-1}=o(N)$ or for whole-state recovery with probability tending to one, for every ring. At bin width $c\sqrt N$, quantization leaves a residual entropy at least $(1-H_c-o(1))N$, which is linear as soon as $H_c<1$, i.e.\ $c>c_*\approx2.42162$ (Theorem~\ref{thm:C4}). Finally, for fair markers the box-constrained linear program recovers a typical colouring with probability tending to $\Phi(x)$ at $m=N/2+x\sqrt N/2$ (Theorem~\ref{thm:C5}).
+
+\subsection{Two axes}\label{ssec:axes}
+
+We first state the picture for fair markers, where the results are most complete. By Theorem~\ref{thm:B1} and Corollary~\ref{cor:LPbool}, the proven bounds on typical recovery are
+\begin{equation}\label{eq:fairchain}
+\begin{aligned}
+ m\le(2-\gamma)N/\log_2N
+   &\quad\Longrightarrow\quad a_m\to1
+        &&\text{uniformly over rings},\\
+ m=\lceil N/2+s_N\rceil,\quad \sqrt N\ll s_N\ll N
+   &\quad\Longrightarrow\quad a_m\to0
+        &&\text{in probability over the markers}.
+\end{aligned}
+\end{equation}
+Here $0<\gamma<2$ is fixed. Conjecture~\ref{conj:B4} would match the lower bound to first order. On $G$, rational linear inversion first becomes possible at $m=N$ (Theorem~\ref{thm:rank}). The three scales answer three questions: how much information the record carries, what a convex relaxation can extract, and what linear algebra can extract.
+
+The first axis compares observers. The annealed observer of \cite{EdualcThreshold} does not know the markers and sees $\delta_t$ at one time. For biased markers, say $r=1/2$, it loses the initial macrostate at $t_N=\frac12\log_2N$. The quenched observer of this paper knows the markers, and its threshold lies between $2N/\log_2N$ and $N$. This is not a comparison of resolutions: an observer that knows the markers distinguishes the all-white from the all-black colouring from a single exact reading whenever $\sum_jw_t(j)\ne0$, which always holds for odd $N$. The information that the annealed observer loses is lost by averaging over the markers. For fair markers $t_N$ degenerates and the annealed memory disappears in $O(1)$ steps; this is why the comparison is made at $r=1/2$.
+
+The second axis is precision, for the quenched observer. With integer readings the information bound is $2N/\log_2N$. For a uniform initial colouring and fixed $0\le\alpha<1/2$, model Q with bin width $N^\alpha$ and model G with standard deviation $N^\alpha$ both require $m\ge(2/(1-2\alpha)-o(1))N/\log_2N$ for $R_{m-1}=o(N)$ or for whole-state recovery with probability tending to one. At $\alpha=1/2$, when the noise reaches the size of the central-limit fluctuations of $S_t$, quantization with bin width $c\sqrt N$ destroys a linear amount of information for every ring once $c>c_*\approx2.42162$, and Gaussian observation needs many periods. The phase diagram and the open problems are collected in Section~\ref{sec:phase}, together with a table that lists the exact hypotheses of every result (Table~\ref{tab:scope}).
+
+\subsection{How the paper was written}
+The problem was split into three strongly coupled blocks, each led by a different language model; the other two models wrote proofs and checked them, and every claim, error and correction was logged. Appendix~\ref{app:prov} describes the protocol and gives, for every result, the log entries and models that produced and checked it. Numerical checks are in Appendix~\ref{app:num}; the scripts are embedded in the PDF file.

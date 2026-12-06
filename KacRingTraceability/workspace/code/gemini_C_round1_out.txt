@@ -1,0 +1,32 @@
+=== Test 1: Exact SVD vs Twisted Littlewood Spectrum & Rank-1 Repair ===
+Max |SVD(W_N) - |H(zeta)|| error: 5.596e-14, Full-rank FFT exact trials: 18
+Rank-1 (H(1)=0) pseudoinverse+1D repair exact recovery: 50/50
+
+=== Test 2: Spectral Conditioning & Rayleigh Law across Biases r ===
+r=0.0, N= 128 | FullRank=0.945 | E[smin]=1.282 (th=1.253), P(smin>1)=0.629 (th=0.607) | med(sum|H|^-2)/lnN=1.071 | med(||W^-1||_inf)/sqrt(lnN)=0.837 | med(kappa)/sqrt(N lnN)=0.807
+r=0.0, N= 512 | FullRank=0.961 | E[smin]=1.225 (th=1.253), P(smin>1)=0.583 (th=0.607) | med(sum|H|^-2)/lnN=1.095 | med(||W^-1||_inf)/sqrt(lnN)=0.841 | med(kappa)/sqrt(N lnN)=0.874
+r=0.0, N=1024 | FullRank=0.974 | E[smin]=1.219 (th=1.253), P(smin>1)=0.589 (th=0.607) | med(sum|H|^-2)/lnN=1.090 | med(||W^-1||_inf)/sqrt(lnN)=0.841 | med(kappa)/sqrt(N lnN)=0.853
+r=0.4, N= 128 | FullRank=0.919 | E[smin]=1.078 (th=1.067), P(smin>1)=0.515 (th=0.501) | med(sum|H|^-2)/lnN=1.505 | med(||W^-1||_inf)/sqrt(lnN)=0.987 | med(kappa)/sqrt(N lnN)=1.189
+r=0.4, N= 512 | FullRank=0.970 | E[smin]=1.073 (th=1.067), P(smin>1)=0.523 (th=0.501) | med(sum|H|^-2)/lnN=1.426 | med(||W^-1||_inf)/sqrt(lnN)=0.960 | med(kappa)/sqrt(N lnN)=1.203
+r=0.4, N=1024 | FullRank=0.968 | E[smin]=1.066 (th=1.067), P(smin>1)=0.517 (th=0.501) | med(sum|H|^-2)/lnN=1.432 | med(||W^-1||_inf)/sqrt(lnN)=0.961 | med(kappa)/sqrt(N lnN)=1.231
+r=0.7, N= 128 | FullRank=0.906 | E[smin]=0.728 (th=0.733), P(smin>1)=0.217 (th=0.232) | med(sum|H|^-2)/lnN=3.127 | med(||W^-1||_inf)/sqrt(lnN)=1.418 | med(kappa)/sqrt(N lnN)=2.350
+r=0.7, N= 512 | FullRank=0.945 | E[smin]=0.745 (th=0.733), P(smin>1)=0.253 (th=0.232) | med(sum|H|^-2)/lnN=3.099 | med(||W^-1||_inf)/sqrt(lnN)=1.411 | med(kappa)/sqrt(N lnN)=2.521
+r=0.7, N=1024 | FullRank=0.954 | E[smin]=0.724 (th=0.733), P(smin>1)=0.223 (th=0.232) | med(sum|H|^-2)/lnN=3.060 | med(||W^-1||_inf)/sqrt(lnN)=1.401 | med(kappa)/sqrt(N lnN)=2.670
+
+=== Test 3: Single-Period (T=N-1, N=256) Twisted-FFT Decoding vs Precision Exponent alpha ===
+N=256, reference scale sqrt(N)/ln(N) = 2.89 (alpha_ref = 0.191)
+alpha=0.10 (Delta= 1.74) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+alpha=0.20 (Delta= 3.03) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+alpha=0.25 (Delta= 4.00) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+alpha=0.30 (Delta= 5.28) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+alpha=0.35 (Delta= 6.96) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+alpha=0.40 (Delta= 9.19) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+alpha=0.45 (Delta=12.13) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+alpha=0.50 (Delta=16.00) | Model G: Exact=1.000, BER=0.0000 | Model Q: Exact=1.000, BER=0.0000
+
+=== Test 4: Exact Conditional Entropy R_T(Delta)/N on N=14 (All 16384 States, Model Q) ===
+Delta= 1.0 (Delta/sqrt(N)=0.27) | R_T/N -> T=3:0.401, T=6:0.096, T=9:0.010, T=13:0.000
+Delta= 3.0 (Delta/sqrt(N)=0.80) | R_T/N -> T=3:0.411, T=6:0.098, T=9:0.010, T=13:0.000
+Delta= 5.0 (Delta/sqrt(N)=1.34) | R_T/N -> T=3:0.551, T=6:0.265, T=9:0.083, T=13:0.015
+Delta= 8.0 (Delta/sqrt(N)=2.14) | R_T/N -> T=3:0.685, T=6:0.474, T=9:0.289, T=13:0.119
+Delta=12.0 (Delta/sqrt(N)=3.21) | R_T/N -> T=3:0.829, T=6:0.711, T=9:0.599, T=13:0.463

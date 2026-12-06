@@ -1,0 +1,112 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.35in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{embedfile}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---- loose layout: 1.2 line spacing, more room around displays ----
+\linespread{1.2}
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{14pt plus 3pt minus 3pt}%
+  \setlength\belowdisplayskip{14pt plus 3pt minus 3pt}%
+  \setlength\abovedisplayshortskip{9pt plus 3pt}%
+  \setlength\belowdisplayshortskip{11pt plus 3pt minus 2pt}}
+% longtable captions in the amsart style ("Table 1." as for floats)
+\def\LT@makecaption#1#2#3{\LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{\@makecaption{#2}{#3}}\hss}}}
+\makeatother
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\gcdH}{\gcd(H,x^N-P)}
+\newcommand{\cube}{\{\pm1\}^N}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Tracing the Kac ring back from its magnetization]{Tracing the Kac ring back from its magnetization:\\ exact algebra, information thresholds and stability}
+
+\author{JamesGCG}
+\address{GitHub stockroom, \url{https://github.com/JamesPAN-spst/MathematicByAI}}
+
+\date{Final version (frozen), December 6, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In the Kac ring, $N$ balls move around a circle and change colour when they cross a marked edge. Suppose the markers are known and the initial colours are not, and an observer records only the integer magnetization $S_t$, $0\le t<m$. When does the record determine the initial colouring?
+Everything is governed by the prefix polynomial $H(x)$ of the markers and the roots of $\zeta^N=P$, where $P=\pm1$ is the marker product.
+
+\emph{Exact algebra.} The rational rank of the record is $\min(m,N-\deg\gcd(H,x^N-P))$, so linear inversion needs $m=N$ readings, and the full record is injective on colourings if and only if $\gcd(H,x^N-P)=1$. A missing cyclotomic factor $\Phi_d$ produces an explicit collision at distance $(N/d)2^{\omega(d)}$, and this is the minimum when $\Phi_d$ is the only missing factor. For i.i.d.\ markers with mean $r$, the rank-deficiency probability is asymptotically $\sqrt{2/(\pi N(1-r^2))}$ for even $N$, exactly $((1+r)/2)^N+((1-r)/2)^N$ for prime $N$, and of order $N^{-(p-1)/2}$ for fair markers and odd composite $N$ with fixed least prime factor $p$.
+
+\emph{Information thresholds.} For fixed $0<\gamma<2$ and every marker configuration, $m\le(2-\gamma)N/\log_2N$ readings recover a uniform colouring with probability $o(1)$. For i.i.d.\ markers with any fixed bias and $K=\lfloor N/(\log_2N)^2\rfloor$, at $m\asymp N/\log N$ no two colourings at distance at most $K$, or with a near-periodic difference of step at most $K$, collide with high probability; at $m=\lceil(2+\gamma)N/\log_2N\rceil$, near-periodic differences of step up to $m$ add $o(1)$ to the expected number of partners of a uniform colouring counted on the full-rank event. We conjecture typical recovery at this scale for fair markers; no uniform fixed-pattern bound $N^{-cm}$ holds outside the sparse and near-periodic classes.
+
+\emph{Stability and algorithms.} The singular values of the full record are the $|H(\zeta)|$; they can be exponentially small for full-rank rings, but for random markers with any fixed bias $\sigma_{\min}^{-1}=O_{\mathbb P}(1)$ and $\sum_\zeta|H(\zeta)|^{-2}=O_{\mathbb P}(\ln N)$. For fixed $0\le\alpha<1/2$, quantization or Gaussian noise of size $N^\alpha$ forces $(2/(1-2\alpha)-o(1))N/\log_2N$ readings even for residual entropy $o(N)$ of a uniform colouring; at bin width $c\sqrt N$ with $c>c_*\approx2.42162$, quantization destroys a linear amount of information for every ring. For fair markers, a box-constrained linear program recovers a fraction $\Phi(x)+o(1)$ of colourings at $m=N/2+x\sqrt N/2$, so typical Boolean recovery holds at $m=N/2+s_N$, $\sqrt N\ll s_N\ll N$.
+
+The results were obtained in a structured collaboration of three language models; the provenance of every statement is recorded in an appendix.
+\end{abstract}
+
+\subjclass[2020]{82C05, 94A17, 11C08, 15B05, 60B20, 90C05}
+\keywords{Kac ring, observability, Littlewood polynomials, cyclotomic polynomials, coin weighing, random circulant matrices, condition number, hyperplane arrangements}
+
+\maketitle
+
+\input{sec1_intro}
+\input{sec2_model}
+\input{sec3_algebra}
+\input{sec4_information}
+\input{sec5_stability}
+\input{sec6_phase}
+
+\appendix
+\input{appA_numerics}
+\input{appB_provenance}
+
+\input{refs}
+
+% ---- embedded scripts (Appendix A) ----
+\embedfile{code/blockA_check.py}
+\embedfile{code/claude_A7_check.py}
+\embedfile{code/claude_A7_min.py}
+\embedfile{code/claude_C43_check.py}
+\embedfile{code/claude_C5_lp.py}
+\embedfile{code/claude_C5_lp_biased.py}
+\embedfile{code/claude_C_test3_fix.py}
+\embedfile{code/claude_r2_checks.py}
+\embedfile{code/claude_r2b_checks.py}
+\embedfile{code/gemini_A_round1.py}
+\embedfile{code/gemini_C_round1.py}
+\embedfile{code/gpt_A_round1.py}
+\embedfile{code/gpt_C5_boxcount.py}
+\embedfile{code/trace_probe.py}
+
+\end{document}

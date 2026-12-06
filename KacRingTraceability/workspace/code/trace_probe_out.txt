@@ -1,0 +1,6 @@
+N= 8 2N/log2N= 5.3 fullrank=6/10 injective=6/10 T_inj: [5, 5, 6, 7, 7, 7] T_typ: [5, 5, 5, 5, 5, 6, 6, 7] | rank-deficient but injective: 0
+N=10 2N/log2N= 6.0 fullrank=6/10 injective=6/10 T_inj: [7, 7, 7, 8, 9, 9] T_typ: [6, 6, 6, 7, 7, 7, 8, 8, 8, 9] | rank-deficient but injective: 0
+N=12 2N/log2N= 6.7 fullrank=6/10 injective=6/10 T_inj: [8, 8, 8, 9, 9, 10] T_typ: [7, 7, 7, 7, 7, 7, 8] | rank-deficient but injective: 0
+N=14 2N/log2N= 7.4 fullrank=7/10 injective=7/10 T_inj: [9, 10, 10, 10, 10, 11, 12] T_typ: [8, 8, 8, 8, 8, 8, 8, 9, 9, 11] | rank-deficient but injective: 0
+N=16 2N/log2N= 8.0 fullrank=8/10 injective=8/10 T_inj: [10, 10, 11, 11, 12, 12, 12, 12] T_typ: [8, 9, 9, 9, 9, 9, 9, 9, 11, 12] | rank-deficient but injective: 0
+N=18 2N/log2N= 8.6 fullrank=8/10 injective=8/10 T_inj: [11, 11, 11, 12, 12, 12, 13, 13] T_typ: [9, 9, 9, 9, 10, 10, 10, 11, 11, 11] | rank-deficient but injective: 0

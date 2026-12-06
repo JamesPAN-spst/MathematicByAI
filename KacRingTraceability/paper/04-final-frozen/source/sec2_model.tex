@@ -1,0 +1,90 @@
+%=====================================================================
+\section{Model, notation and notions of traceability}\label{sec:model}
+
+\subsection{The record as a linear map}
+Sites and edges are indexed by $\Z_N$; edge $j$ joins sites $j$ and $j+1$ and carries a marker sign $\varepsilon_j\in\{\pm1\}$, where $\varepsilon_j=-1$ means that the edge is marked. The colouring evolves by $\eta_{t+1}(j+1)=\varepsilon_j\,\eta_t(j)$, so the ball that starts at $j$ is at $j+t$ at time $t$ and carries the colour $\eta_0(j)\,w_t(j)$ with
+\[
+  w_t(j)=\prod_{i=0}^{t-1}\varepsilon_{j+i}.
+\]
+Define the prefix signs by $h_0=1$ and $h_{k+1}=h_k\,\varepsilon_{k\bmod N}$ for all $k\in\Z$, and let $P=\prod_{j}\varepsilon_j$. Then $h_{k+N}=Ph_k$ and $w_t(j)=h_{j+t}h_j$. With the \emph{gauge coordinates} $u_j=h_j\eta_0(j)$ the magnetization is
+\begin{equation}\label{eq:St}
+  S_t=\sum_{j=0}^{N-1}h_{j+t}\,u_j .
+\end{equation}
+Let $m=T+1$ be the number of readings $S_0,\dots,S_{T}$. We write
+\[
+  C_m=\bigl(h_{j+t}\bigr)_{0\le t<m,\ 0\le j<N},\qquad D_h=\operatorname{diag}(h_0,\dots,h_{N-1}),\qquad W_m=C_mD_h,
+\]
+so that $S_{0:T}=W_m\eta_0=C_mu$. Since $S_{t+N}=PS_t$, readings beyond $m=N$ carry no new information about $\eta_0$ in the exact record.
+
+Let $\mathsf T_P$ be the twisted shift on $\R^N$, $(\mathsf T_Px)_j=x_{j+1}$ for $j<N-1$ and $(\mathsf T_Px)_{N-1}=Px_0$. The rows of $C_m$ are $h,\mathsf T_Ph,\dots,\mathsf T_P^{m-1}h$. For $d\in\Z^N$, \eqref{eq:St} can be read the other way round:
+\begin{equation}\label{eq:Rm}
+  C_md=R_m(d)\,h,\qquad R_m(d)=\bigl(\mathsf T_P^{-t}d\bigr)^{\!\top}_{0\le t<m},
+\end{equation}
+which is linear in the prefix signs $h$. We use repeatedly the following Krylov property.
+
+\begin{lemma}\label{lem:krylov}
+Let $\mathsf A$ be an invertible linear map on a vector space and $x$ a vector, and let $r(x)=\dim\operatorname{span}\{\mathsf A^tx:t\ge0\}$. Then $\dim\operatorname{span}\{x,\mathsf Ax,\dots,\mathsf A^{m-1}x\}=\min(m,r(x))$ for every $m\ge1$. In particular, if the first $m$ iterates are linearly dependent, then every iterate lies in their span.
+\end{lemma}
+
+\begin{proof}
+Let $k$ be the first index with $\mathsf A^kx\in V_k=\operatorname{span}\{x,\dots,\mathsf A^{k-1}x\}$. Then $\mathsf AV_k\subseteq V_k$, so all later iterates lie in $V_k$, while the first $k$ iterates are independent. Hence $k=r(x)$.
+\end{proof}
+
+\subsection{The prefix polynomial and twisted roots of unity}
+Put
+\[
+  H(x)=\sum_{j=0}^{N-1}h_jx^j\in\Z[x],\qquad \Omega_P=\{\zeta\in\C:\zeta^N=P\},\qquad v_\zeta=N^{-1/2}(\zeta^j)_{0\le j<N}.
+\]
+$H$ is a Littlewood polynomial (all coefficients $\pm1$) with $h_0=1$, and $\{v_\zeta\}_{\zeta\in\Omega_P}$ is an orthonormal basis of $\C^N$. For $\zeta\in\Omega_P$ the sequence $k\mapsto h_k\zeta^k$ is $N$-periodic, because $h_{k+N}\zeta^{k+N}=P^2h_k\zeta^k$. Summing over a period gives the basic identity
+\begin{equation}\label{eq:Cv}
+  C_N v_\zeta=H(\zeta)\,v_{\zeta^{-1}}\qquad(\zeta\in\Omega_P),
+\end{equation}
+since $(C_Nv_\zeta)_t=N^{-1/2}\zeta^{-t}\sum_{k=t}^{t+N-1}h_k\zeta^k$. The polynomial $x^N-P$ is separable, its irreducible factors are the cyclotomic polynomials $\Phi_d$ with $d\mid N$ when $P=1$, and with $d\mid 2N$, $d\nmid N$ when $P=-1$. We write $\omega(d)$ for the number of distinct prime factors of $d$, $\tau(n)$ for the number of divisors of $n$ (so $x^N-P$ has at most $\tau(2N)=N^{o(1)}$ irreducible factors; the adversarial radius $\tau$ below never carries an argument), and $\varphi$ for Euler's function.
+
+\subsection{Notions of traceability}
+Fix the markers. For a colouring $\eta$ let $L_m(\eta)=\#\{\eta'\in\cube:W_m\eta'=W_m\eta\}$ be the size of its fibre.
+
+\begin{definition}\label{def:trace}
+\begin{enumerate}
+\item The ring is \emph{worst-case traceable} with $m$ readings if $L_m\equiv1$. The least such $T=m-1$ is $T_{\rm inj}(\varepsilon)$ (or $\infty$).
+\item For uniform $\eta_0$, put $a_m(\varepsilon)=\PP_{\eta_0}(L_m>1)$ and $R_{m-1}(\varepsilon)=H(\eta_0\mid S_{0:m-1})=\E\log_2L_m$. \emph{Typical recovery} means $a_m\to0$; for random markers we require $a_m(\varepsilon)\to0$ in probability.
+\item With noisy readings $Y_{0:m-1}$ (Section~\ref{ssec:noise}) the residual entropy is $R_{m-1}=H(\eta_0\mid Y_{0:m-1})$.
+\end{enumerate}
+\end{definition}
+
+Typical recovery is the criterion used throughout. The two entropy criteria $R_{m-1}=o(1)$ and $R_{m-1}=o(N)$ are reported separately; they are related to $a_m$ as follows.
+
+\begin{lemma}\label{lem:criteria}
+Fix the markers, let $\eta_0$ be uniform, and observe the exact record $S_{0:m-1}$. Then $a_m\le R_{m-1}\le N a_m$, and the error probability $p_{\rm MAP}$ of the maximum a posteriori decoder satisfies $\tfrac12 a_m\le p_{\rm MAP}\le a_m$.
+\end{lemma}
+
+\begin{proof}
+$\mathbf 1\{L>1\}\le\log_2L\le N\,\mathbf 1\{L>1\}$, and $p_{\rm MAP}=\E(1-1/L)$ with $\frac12\mathbf 1\{L>1\}\le1-1/L\le\mathbf 1\{L>1\}$.
+\end{proof}
+
+\subsection{Random markers}\label{ssec:random}
+When the markers are random, they are i.i.d.\ with $\E\varepsilon_j=r\in(-1,1)$; we write $a=(1+r)/2$, $b=(1-r)/2$ and call $r=0$ \emph{fair}. The initial colouring is uniform and independent of the markers, so $u=D_h\eta_0$ is uniform and independent of the markers as well. All the events we study (the rank of $W_m$, the zeros of $H$, the events $C_md=0$) are invariant under $h\mapsto-h$. We may therefore replace $h$ by $gh$ with an independent fair sign $g$; this removes the constraint $h_0=1$.
+
+\begin{lemma}\label{lem:gauge}
+Let $\tilde h=gh$. Conditionally on $P$:
+\begin{enumerate}
+\item $\PP(\tilde h=x\mid P)\propto\prod_{j=0}^{N-1}(1+r\,x_jx_{j+1})$ with $x_N=Px_0$;
+\item if $r=0$, then $\tilde h$ is uniform on $\cube$ and independent of $P$;
+\item if $J\subset\Z_N$ contains no two cyclically adjacent indices, then conditionally on $P$ and $(\tilde h_k)_{k\notin J}$ the signs $\tilde h_j$, $j\in J$, are independent, and each takes each value with probability in $[\delta_r,1-\delta_r]$, where $\delta_r=\min(a,b)^2/(a^2+b^2)>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $(g,\varepsilon)\mapsto(\tilde h,P)$ is a bijection, with inverse $g=\tilde h_0$, $\varepsilon_j=\tilde h_j\tilde h_{j+1}$ ($\tilde h_N=P\tilde h_0$); this gives (1), and (2) is the case $r=0$. In (3) the factors containing $\tilde h_j$ are $(1+r\tilde h_{j-1}\tilde h_j)(1+r\tilde h_j\tilde h_{j+1})$, and they involve no other index of $J$. The two values of $\tilde h_j$ have weights whose ratio is $1$, $(a/b)^2$ or $(b/a)^2$.
+\end{proof}
+
+We write $G=\{\gcdH=1\}$ for the event that the full record has full rank (Theorem~\ref{thm:full}).
+
+\subsection{Observation noise}\label{ssec:noise}
+All noise parameters refer to the integer scale of $S_t$; on the scale of $\delta_t=S_t/N$ they are divided by $N$.
+\begin{itemize}
+\item \emph{Model Q (quantization).} $Y_t=Q^*_\Delta(S_t)$ with the odd-symmetric quantizer $Q^*_\Delta(s)=\sgn(s)\,\Delta\lfloor|s|/\Delta+\tfrac12\rfloor$ of bin width $\Delta$. Since $Q^*_\Delta$ is odd, $Y_{t+N}=PY_t$, so $N$ readings capture all the information. The half-up quantizer $Q_\Delta(s)=\Delta\lfloor s/\Delta+\frac12\rfloor$ lacks this property: for $N=2$, $\varepsilon=(1,-1)$, $\Delta=4$, the colourings $(-1,+1)$ and $(-1,-1)$ have exact records $(0,-2,0,\dots)$ and $(-2,0,2,\dots)$, which agree after quantization for two readings and differ at the third. For $Q_\Delta$ the general cut-off is $2N$ readings. The theorems use $Q^*_\Delta$; some numerical experiments in Appendix~\ref{app:num} use $Q_\Delta$ and say so.
+\item \emph{Model G (Gaussian).} $Y_t=S_t+\xi_t$ with i.i.d.\ $\xi_t\sim\mathcal N(0,\sigma^2)$; here readings beyond one period do help.
+\item \emph{Adversarial.} $|Y_t-S_t|\le\tau$ for all $t$.
+\end{itemize}
+The error of $Q^*_\Delta$ is deterministic and depends on the position of the bin edges relative to the lattice $S_t\in N+2\Z$ (for even $N$ and $\Delta=2$ it is identically $0$), so we do not convert $\Delta$ into an equivalent standard deviation. The adversarial model has a trivial threshold: if $\tau<1$, rounding $Y_t$ to the nearest integer of the parity of $N$ returns $S_t$ exactly; if $\tau\ge1$, two colourings that differ in one site have records that differ by exactly $2$ at every time, so the record of their midpoints is compatible with both and no number of readings gives exact recovery for all colourings.
