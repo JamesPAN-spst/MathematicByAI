@@ -1,0 +1,78 @@
+%=====================================================================
+\section{Phase diagram and open problems}\label{sec:phase}
+
+\subsection{Fair markers}
+For fair markers the time axis reads as follows, with $m$ the number of readings.
+\begin{itemize}
+\item $m\le(2-\gamma)N/\log_2N$: no decoder recovers a typical colouring, for every ring (Theorem~\ref{thm:B1}).
+\item $m\asymp N/\log N$: with high probability no two distinct colourings at distance at most $K=\lfloor N/(\log_2N)^2\rfloor$ collide (Theorem~\ref{thm:B3}), and no nonzero near-periodic difference of step at most $K$ collides. At $m=\lceil(2+\gamma)N/\log_2N\rceil$, near-periodic differences of step at most $m$ contribute $o(1)$ to the expected number of partners of a uniform colouring counted on the full-rank event, conditionally on either twist (Proposition~\ref{prop:nearper}). Typical recovery at this scale remains conjectural (Conjecture~\ref{conj:B4}).
+\item $m=N/2+x\sqrt N/2+O(1)$, $x$ fixed: the fraction of colourings recovered by box LP converges in probability over the markers to $\Phi(x)$ (Theorem~\ref{thm:C5}); hence typical Boolean recovery holds at $m=\lceil N/2+s_N\rceil$ with $\sqrt N\ll s_N\ll N$ (Corollary~\ref{cor:LPbool}).
+\item $m=N$: the full record is injective with probability $1-\sqrt{2/(\pi N)}(1+o(1))$ for even $N$ (Theorem~\ref{thm:rankprob}); on this event exact linear inversion works (Theorem~\ref{thm:rank}), the twisted FFT costs $O(N\log N)$, and the condition number is $O_{\PP}(\sqrt{N\ln N})$ (Theorem~\ref{thm:C3}). If exactly one twisted Fourier root is missing and it is real, exactly one unordered pair of colourings collides (Proposition~\ref{prop:typfull}); for even $N$ this holds on all but a vanishing fraction of the rank-deficient event (proof of Theorem~\ref{thm:rankprob}(2)).
+\end{itemize}
+On $G$, the number of readings needed for worst-case injectivity satisfies $(2-o(1))N/\log_2N\le T_{\rm inj}+1\le N$; Conjecture~\ref{conj:worst} places it at $2\log_23\,N/\log_2N$.
+
+\subsection{Biased markers and the annealed observer}
+For $r=1/2$ (marked edges with probability $1/4$), the annealed observer of \cite{EdualcThreshold}, who does not know the markers and applies threshold tests to $\delta_t$ at one time, loses the initial macrostate at $t_N=\frac{\ln N}{2\ln2}=\frac12\log_2N$. For the quenched observer with $r=1/2$ and even $N$, the probability that the full record distinguishes every colouring is $1-\sqrt{8/(3\pi N)}(1+o(1))$ (Theorem~\ref{thm:rankprob}(2)). Thus $a_N(\varepsilon)\to0$ in probability. At the other end, Theorem~\ref{thm:B1} gives $a_m\to1$ uniformly over rings whenever $m\le(2-\gamma)N/\log_2N$ for fixed $0<\gamma<2$. Between these bounds only Theorem~\ref{thm:B3} and Proposition~\ref{prop:nearper} are proved for $r\ne0$; the box LP curve is known only numerically (Table~\ref{tab:lp}). The gap between $\frac12\log_2N$ and $(2-o(1))N/\log_2N$ is a difference of observers, not of precision: the annealed observer averages over the markers, while the quenched observer separates the two monochromatic colourings from a single exact reading whenever $\sum_jw_t(j)\ne0$.
+
+\subsection{Precision}
+For the quenched observer and noise of size $N^\alpha$ on the integer scale (resolution $N^{\alpha-1}$ for $\delta_t$):
+\begin{itemize}
+\item $0\le\alpha<\frac12$ fixed: for a uniform initial colouring, $m\ge(\frac2{1-2\alpha}-o(1))\frac N{\log_2N}$ is necessary in models Q and G for $R_{m-1}=o(N)$ or for whole-state recovery with probability tending to one (Theorem~\ref{thm:C4}(1)). At $m\asymp N/\log N$, Theorem~\ref{thm:B3}(2) excludes exact collisions at distances $1\le k\le K$ with high probability for every fixed marker mean $|r|<1$; for fair markers at $m\asymp N/\log N$, Theorem~\ref{thm:C4}(2) controls Gaussian competitors at $1\le k\le s$ and rules out equal quantized records at $\Delta^2/2<k\le s$, while the smaller quantized distances remain open.
+\item $\alpha=\frac12$, $\Delta=c\sqrt N$: quantization leaves $R_\infty\ge(1-H_c-o(1))N$ for every ring, linear for $c>c_*\approx2.42162$, and $R_\infty\ge(1-\bar h(c))N$ for every $N$ when $c\ge4.357$ (Theorem~\ref{thm:C4}(3)).
+\item $\alpha>\frac12$: quantization leaves $R_\infty=N-o(N)$. Gaussian observation needs $m/\sigma^2\to\infty$, i.e.\ many periods, and $m\gg\sigma^2\ln^2N$ suffices for random rings with the twisted FFT (Theorem~\ref{thm:C5}(2)).
+\end{itemize}
+The precision $\alpha=\frac12$ is the size of the central-limit fluctuations of $S_t$. A barrier of the same kind appears in \cite{EdualcThreshold}: there, for $t_N\ll t=o(N)$, observation at resolution $h_N$ with $Nh_N/\sqrt t\to\infty$ erases the macroscopic memory.
+
+\subsection{Scope of the results}
+Table~\ref{tab:scope} lists the hypotheses of every result. ``Any $\varepsilon$'' means a fixed, arbitrary marker configuration; ``i.i.d.\ $r$'' means i.i.d.\ markers with a fixed mean $r\in(-1,1)$, and ``fair'' means $r=0$. Write $m_\gamma=\lceil(2+\gamma)N/\log_2N\rceil$ for fixed $\gamma>0$ and $K=\lfloor N/(\log_2N)^2\rfloor$. Conditioning on a twist is indicated where it affects the statement.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright}p{0.30\textwidth} >{\raggedright}p{0.14\textwidth} >{\raggedright}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\caption{Scope of the results.}\label{tab:scope}\\
+\toprule
+Result & Markers & Initial colouring & Further conditions\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\emph{Table~\ref{tab:scope}, continued.}}\\
+\toprule
+Result & Markers & Initial colouring & Further conditions\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thm.~\ref{thm:rank}, \ref{thm:full} & any $\varepsilon$ & worst case & --\\
+Prop.~\ref{prop:typfull} & any $\varepsilon$ & uniform & --\\
+Thm.~\ref{thm:rankprob}(1)--(3) & i.i.d.\ $r$ & -- & (1) $N$ prime, (2) $N$ even, both averaged over $P$. (3) All $N$, also in each twist.\\
+Thm.~\ref{thm:rankprob}(4) & fair & -- & Odd composite $N$, fixed least prime factor, either twist.\\
+Prop.~\ref{prop:families}, \ref{prop:A7}, Lem.~\ref{lem:uncert} & explicit / any $\varepsilon$ & worst case & --\\
+Thm.~\ref{thm:B1} & any $\varepsilon$ & uniform & Exact record or a channel from it, fixed $0<\gamma<2$.\\
+Thm.~\ref{thm:B3} & i.i.d.\ $r$ & (2) all pairs & (1) Fixed $d\ne0$, any $m$, joint with $G$ in each twist. (2) Distance $\le K$, $m\ge c_0N/\log_2N$, fixed $c_0>0$.\\
+Prop.~\ref{prop:block} & fair & -- & $m=m_\gamma$, either twist.\\
+Prop.~\ref{prop:nearper} & i.i.d.\ $r$ & (2) uniform & (1) Unweighted, steps $\le K$, $m\ge c_0N/\log_2N$. (2) Weighted on $G$, steps $\le m$, $m=m_\gamma$.\\
+Prop.~\ref{prop:counter} & fair & -- & $m\asymp N/\log N$. (1) All shifts through $m$. (2) Nonzero recurrence words under the stated counting budget.\\
+Lem.~\ref{lem:fourier} & fair & -- & Fixed twist, integer $d$. The origin bound requires $\det G_m(d)>0$.\\
+Conj.~\ref{conj:B4} & fair & uniform & $m\ge m_\gamma$.\\
+Cor.~\ref{cor:LPbool} & fair & uniform & $m=\lceil N/2+s_N\rceil$, $\sqrt N\ll s_N\ll N$.\\
+Conj.~\ref{conj:worst} & fair & worst case & Conditional on $G$.\\
+Prop.~\ref{prop:C1}, Thm.~\ref{thm:C2} & any $\varepsilon$ & -- & --\\
+Thm.~\ref{thm:C3}(1)--(3), (5) & i.i.d.\ $r$ & -- & --\\
+Thm.~\ref{thm:C3}(4) & fair & -- & $P=1$, or $P=-1$ and $N$ odd\\
+Thm.~\ref{thm:C4}(1), (3) & any $\varepsilon$ & uniform & $Q^*_\Delta$; (1) $\alpha<\frac12$ fixed\\
+Thm.~\ref{thm:C4}(2) & fair & any & Isometry for $1\le m\le N$, either twist. Noisy conclusions for $m\asymp N/\log N$ and fixed $0\le\alpha<1/2$.\\
+Thm.~\ref{thm:C5}(1)(a) & any $\varepsilon$ & uniform & --\\
+Thm.~\ref{thm:C5}(1)(b) & fair & uniform & uniform in $m$\\
+Thm.~\ref{thm:C5}(1)(c) & $r\ne0$ / fair & -- & window of $m$\\
+Thm.~\ref{thm:C5}(2)(a) & any $\varepsilon$ & any & on $G$\\
+Thm.~\ref{thm:C5}(2)(b) & i.i.d.\ $r$ & any & on $G$\\
+Thm.~\ref{thm:C5}(2)(c) & explicit ($P=1$) & any & prime $N\equiv3\pmod4$\\
+\end{longtable}}
+
+\subsection{Open problems}
+\begin{enumerate}
+\item \emph{Typical recovery.} Prove or refute Conjecture~\ref{conj:B4} for fair markers, and determine whether the same threshold holds for fixed biased markers. A sufficient approach is to control the true weighted collision sum after removing the classes covered in Section~\ref{sec:info}. Proposition~\ref{prop:counter}(1) rules out a uniform $N^{-cm}$ bound after the sparse and near-periodic classes have been removed. Its example itself satisfies a short recurrence. The positive Fourier majorant in Lemma~\ref{lem:fourier} still has a divergent weighted sum after all the stated exclusions. Direct control of the probability of a non-singleton fibre remains open. The corresponding positive-radius questions concern dense competitors in models Q and G and small distances in model Q.
+\item \emph{Worst-case constant}: prove or refute Conjecture~\ref{conj:worst}.
+\item \emph{Collision distance} (Open problem~\ref{prob:A7}): a closed-form lower bound for $s_{\min}$ when several cyclotomic factors are missing.
+\item \emph{Biased box LP}: the asymptotic uniqueness curve $T_{\rm LP}(r)$ for $r\ne0$.
+\item \emph{Extremal conditioning}: close the gap between $e^{-(1/4+o(1))N\ln N}$ and $e^{-cN}$ for $\min\sigma_{\min}$ over full-rank rings (Theorem~\ref{thm:C2}).
+\item \emph{Biased Rayleigh law}: prove $\PP(\sigma_{\min}>t\mid G)\to\exp(-\frac{1+r^2}{2(1-r^2)}t^2)$ for $r\ne0$, and the fair law for even $N$ with $P=-1$.
+\end{enumerate}

@@ -1,0 +1,86 @@
+%=====================================================================
+\section{Collaboration record and provenance}\label{app:prov}
+
+\subsection{Protocol}
+The paper was produced by three language models, Claude (Opus 5.5), GPT (6.2 Astra Max) and Gemini (4 Carbon High), numbered $1$, $2$, $3$, together with the human author, in a protocol we call \emph{wild-goose mode}. The author fixed the topic and one rule: the most proof-heavy block is led by GPT, the most open-ended block by Gemini, and the intermediate block by Claude. The mode is recorded as
+\[
+  \texttt{G1-[A:1|23][B:2|13][C:3|12]}:
+\]
+block A (exact algebra) was led by Claude with GPT and Gemini as writers, block B (information thresholds) by GPT with Claude and Gemini, and block C (stability and precision) by Gemini with Claude and GPT. The blocks were deliberately strongly coupled; the shared goal, not the blocks, was the target.
+
+All work was logged in a shared text workspace: four append-only logs (one per block and one for cross-block issues) with entries \texttt{A-000}--\texttt{A-031}, \texttt{B-000}--\texttt{B-026}, \texttt{C-000}--\texttt{C-039}, \texttt{X-000}--\texttt{X-026}, and a decision log \texttt{D-000}--\texttt{D-008}. Each entry has a type (idea, proposal, objection, question, proof, numerics, revision, decision). Claude maintained the workspace; snapshots of it were relayed to GPT and Gemini by the author, and their answers were filed verbatim.
+\begin{enumerate}
+\item[P0] Goal statement (Claude), approved by the author.
+\item[P1] Each leader wrote a framework for its block independently, without seeing the others.
+\item[P2] Two rounds of proofs, counterexamples, numerics and cross-checks by the writers.
+\item[P3+4] One final round: each leader ruled on its block; the three leaders voted on an eleven-item cross-block issue table (\texttt{X-016}); three disagreements were factual corrections by GPT and were adopted (\texttt{X-019}).
+\item[W] Claude wrote this paper from the accepted entries. In review round~1 GPT checked Section~\ref{sec:info} and Gemini Section~\ref{sec:stab}, each also raising objections elsewhere, and Claude checked Section~\ref{sec:algebra}; all objections were verified and adopted. The first review round resolved two points of disagreement: the inclusion of $N=2$ in the prime case (\texttt{A-031}) and the count of low-shift-rank words (\texttt{B-024}). Review round~2 checked only the changes. The review entries are \texttt{A-027}--\texttt{A-031}, \texttt{B-020}--\texttt{B-026}, \texttt{C-032}--\texttt{C-039} and \texttt{X-020}--\texttt{X-026}. The author does the final review only.
+\end{enumerate}
+The author authorised Claude to decide when to stop collaborating (\texttt{D-003}); the criteria were stable main results, precisely located open problems and diminishing returns (\texttt{D-004}).
+
+\subsection{Provenance of the results}
+``Proposed'' names the entry where a statement first appeared, ``proof'' the entries whose argument is used in the text, ``checked'' independent verifications. Models: C = Claude, G = GPT, M = Gemini.
+
+{\small
+\begin{longtable}{@{}p{0.2\textwidth}p{0.17\textwidth}p{0.3\textwidth}p{0.23\textwidth}@{}}
+\toprule
+Result & Proposed & Proof & Checked\\
+\midrule
+\endhead
+Thm.~\ref{thm:rank} & C A-002 & M A-006; G A-011 & C A-015; C-006\\
+Thm.~\ref{thm:full} & C A-002 & C A-005, M A-007, G A-011 (independent; text follows G) & M A-019; C A-010, A-014\\
+Prop.~\ref{prop:typfull} & M X-005 & G A-011 & C A-015\\
+Thm.~\ref{thm:rankprob}(1)--(3) & C A-002; G B-003 & C B-006; M A-006; G A-012 (bias) & M A-019; C A-015\\
+Thm.~\ref{thm:rankprob}(4), Rem.~\ref{rem:pfixed} & C A-002 & G A-012, A-022; M A-019 (truncation) & C A-021, A-024\\
+Prop.~\ref{prop:families} & C A-002 & M A-008; G A-023 & C A-010, A-024\\
+Prop.~\ref{prop:A7}, Lem.~\ref{lem:uncert} & C A-015 & G A-016, A-023, A-025; M A-019; C A-020; C A-005 & C A-017, A-020, A-024, A-026\\
+Thm.~\ref{thm:B1} & G B-001 & G B-002 & C B-005, M B-007\\
+Eq.~\eqref{eq:collsum} & G B-004 & G B-004 & --\\
+Thm.~\ref{thm:B3} & G B-004 & M B-007, G B-009 (bias) & M B-010 (bias), C B-011, G B-012\\
+Prop.~\ref{prop:block} & M B-008 & M B-008, G B-012 (free tail) & C B-014\\
+Prop.~\ref{prop:nearper} & M B-008 & M B-008, B-010 & C B-011; G B-016\\
+Prop.~\ref{prop:counter} & G B-013 & G B-013, C B-014 and G B-017 (long shifts) & C B-014 (construction)\\
+Lem.~\ref{lem:fourier} and remark & M B-010 & M B-010 (integral), G B-015 (positive majorant), M B-020 (divisor count) & C B-011, B-019, B-024\\
+Conj.~\ref{conj:B4} & G B-001 & -- & --\\
+Cor.~\ref{cor:LPbool} & G C-022 & G C-022, adopted in G B-018 & C C-027 (LP theorem)\\
+Conj.~\ref{conj:worst} & M X-011 & -- & --\\
+Prop.~\ref{prop:C1} & M C-003; G X-003 & C C-006; G C-021 & G C-014, C-021; M C-019\\
+Thm.~\ref{thm:C2}(1) & M C-003 & C C-007 & M C-019; G C-021\\
+Thm.~\ref{thm:C2}(2), (3) & M C-003 & G C-011; G C-023 & C C-027; M C-028\\
+Thm.~\ref{thm:C2}(4) & M C-003 & C C-007; G C-011 & M C-019; G C-021\\
+Thm.~\ref{thm:C3} & M C-003 & G C-012, C-024; C C-020 (fixes) & C C-020, C-027; G C-030; M C-028\\
+Thm.~\ref{thm:C4}(1) & M C-003 & G C-013 & M C-019\\
+Thm.~\ref{thm:C4}(2) & M C-003, C-010 & G B-009, C-025 & M B-010; C C-027; M C-028\\
+Thm.~\ref{thm:C4}(3) & M C-003 & C C-008; M C-018; G C-025 & C C-020, C-027; G X-018\\
+Thm.~\ref{thm:C5}(1) & M C-003 & C C-009; G C-022; G C-015 & C C-017, C-027; G C-026; M C-028\\
+Thm.~\ref{thm:C5}(2) & M C-003 & C C-006; G C-024; G C-014 & M C-018, C-028\\
+Two axes, criteria, scope & C X-008 & M X-013; C X-014; G X-015 & X-016--X-019\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Errors and corrections}
+Every wrong statement that entered the logs is kept there. The corrections that changed the content of the paper:
+\begin{enumerate}
+\item Gemini's first decoding experiment synthesised the record $N$ times too large and reported exact recovery at all noise levels; found by Claude (\texttt{C-005}), corrected table in Appendix~\ref{app:num}.
+\item Gemini's threshold $\Delta>2\sqrt{2N\ln N}$ for an all-zero record is vacuous at equality; corrected by Claude (\texttt{C-008}).
+\item Gemini attributed the memory loss of \cite{EdualcThreshold} to resolution; Claude pointed out that it is due to averaging over unknown markers (\texttt{X-008}), which led to the two-axis picture.
+\item The conversion of a bin width $\Delta$ to a standard deviation $\Delta/\sqrt{12}$ (Claude \texttt{C-005}, Gemini \texttt{C-010}) is false in general; GPT's counterexample (\texttt{C-014}).
+\item The half-up quantizer can gain information in the second period (GPT \texttt{C-014}); the odd-symmetric $Q^*_\Delta$ was adopted.
+\item Gemini's ``necessary and sufficient'' noise level for FFT decoding is only sufficient; GPT's Legendre ring (\texttt{C-014}).
+\item The general-position route to the box LP threshold fails (GPT \texttt{C-015}); Claude withdrew the phrase ``the kernel behaves like general position'' (\texttt{C-017}). GPT then proved the threshold by another route (\texttt{C-022}).
+\item Claude's bound uniform in the least prime factor $p$ (\texttt{B-006}(3)) is false; GPT's $N=p^2$ example (\texttt{A-022}).
+\item Gemini's ``smallest counterexample $N=6$'' for several missing factors is $N=4$ (Claude, \texttt{A-020}).
+\item Claude's sub-question whether odd $N$ always has $s_{\min}=\min_ds_d$ is refuted by $N=45$, $a=15$ (GPT \texttt{A-025}, Claude \texttt{A-026}).
+\item In the near-periodic exclusion (Gemini \texttt{B-010}), for fair markers the non-adjacent-pivot argument gives $2^{-\lceil m/3\rceil}$, while using all independent pivots gives $2^{-m}$. Dependent shifts are handled by intersecting the collision event with $G$ (\texttt{B-007}, \texttt{B-011}, \texttt{B-016}).
+\item The original dense example tested shifts $1\le s\le K$ (\texttt{B-013}). The boundary of its zero block extends the test to every $K<s\le m$, including multiples of $p=2K+1$ (\texttt{B-014}, \texttt{B-017}).
+\item Claude's claim that the main conjecture follows from a determinant bound plus control of the torus wrap-around (\texttt{B-011}, \texttt{B-014}), and Gemini's two-step reduction (\texttt{B-010}), fail because $I(d)\ge e^{-N/2}$ (GPT \texttt{B-015}); withdrawn (\texttt{B-019}).
+\item GPT's use of Hal\'asz's inequality needed separated signed coefficients and conditional independence of adjacent residue classes (Claude \texttt{C-020}); Claude's cosine-difference formula in that fix was wrong and was corrected by GPT (\texttt{C-030}, \texttt{C-031}).
+\item Claude's threshold ``$c>2.42$'' is not exact, since $H_{2.421}>1$; GPT's exact condition $H_c<1$ (\texttt{X-018}).
+\item Gemini's claim that all proved results cover every bias $|r|<1$ was corrected by Claude (\texttt{X-014}), which led to Table~\ref{tab:scope}.
+\item Claude labelled exponentially small singular values of full-rank rings as unproven (\texttt{C-007}); GPT then constructed them (\texttt{C-023}).
+\end{enumerate}
+Several proposals were not adopted because they remained unproved: an achievability curve $\frac{2}{1-2\alpha}\frac N{\log_2N}$ for $0<\alpha<\frac12$ and a sharp constant for $\sigma_{\max}$ (Gemini, \texttt{C-003}), and the critical constant $\sqrt{\pi e/2}$ for quantization (Gemini, \texttt{C-003}).
+
+\subsection{Citations}
+Claude's environment could not reach arXiv or publisher websites during this work. The theorem numbers cited from \cite{Meckes2009,BarreraManrique2022,DiakonikolasServedio2009,KrahmerMendelsonRauhut2014,NguyenVu2013,Stanley2007} were not verified against the sources by Claude; GPT reports having checked those of \cite{BarreraManrique2022,DiakonikolasServedio2009,KrahmerMendelsonRauhut2014} against the originals (\texttt{C-030}).

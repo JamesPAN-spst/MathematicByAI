@@ -1,0 +1,6 @@
+trial0 P=+1 c=3.0: H(Y)=11.418  R_inf=4.582  bound N(1-hbar)=-
+trial0 P=+1 c=4.5: H(Y)=2.420  R_inf=13.580  bound N(1-hbar)=1.914
+trial1 P=-1 c=3.0: H(Y)=11.979  R_inf=4.021  bound N(1-hbar)=-
+trial1 P=-1 c=4.5: H(Y)=2.555  R_inf=13.445  bound N(1-hbar)=1.914
+trial2 P=+1 c=3.0: H(Y)=12.342  R_inf=3.658  bound N(1-hbar)=-
+trial2 P=+1 c=4.5: H(Y)=2.637  R_inf=13.363  bound N(1-hbar)=1.914

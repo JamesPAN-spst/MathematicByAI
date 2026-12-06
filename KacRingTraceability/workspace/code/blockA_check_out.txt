@@ -1,0 +1,27 @@
+(1) rank formula violations: 0 of 18424
+(2) N=15 P(rank-deficient)~0.062  sqrt(2/(pi N))*2=0.412
+(2) N=16 P(rank-deficient)~0.188  sqrt(2/(pi N))*2=0.399
+(2) N=17 P(rank-deficient)~0.000  sqrt(2/(pi N))*2=0.387
+(2) N=18 P(rank-deficient)~0.210  sqrt(2/(pi N))*2=0.376
+(2) N=19 P(rank-deficient)~0.000  sqrt(2/(pi N))*2=0.366
+(2) N=20 P(rank-deficient)~0.155  sqrt(2/(pi N))*2=0.357
+(2) N=21 P(rank-deficient)~0.065  sqrt(2/(pi N))*2=0.348
+(2) N=22 P(rank-deficient)~0.168  sqrt(2/(pi N))*2=0.340
+(2) N=23 P(rank-deficient)~0.000  sqrt(2/(pi N))*2=0.333
+(2) N=24 P(rank-deficient)~0.188  sqrt(2/(pi N))*2=0.326
+(2) N=25 P(rank-deficient)~0.007  sqrt(2/(pi N))*2=0.319
+(2) N=26 P(rank-deficient)~0.140  sqrt(2/(pi N))*2=0.313
+(2) N=27 P(rank-deficient)~0.050  sqrt(2/(pi N))*2=0.307
+(2) N=28 P(rank-deficient)~0.138  sqrt(2/(pi N))*2=0.302
+(2) N=29 P(rank-deficient)~0.000  sqrt(2/(pi N))*2=0.296
+(2) N=30 P(rank-deficient)~0.155  sqrt(2/(pi N))*2=0.291
+(2) N=31 P(rank-deficient)~0.000  sqrt(2/(pi N))*2=0.287
+(2) N=32 P(rank-deficient)~0.180  sqrt(2/(pi N))*2=0.282
+(2) N=33 P(rank-deficient)~0.035  sqrt(2/(pi N))*2=0.278
+(2) N=34 P(rank-deficient)~0.130  sqrt(2/(pi N))*2=0.274
+(2) N=35 P(rank-deficient)~0.003  sqrt(2/(pi N))*2=0.270
+(2) N=36 P(rank-deficient)~0.152  sqrt(2/(pi N))*2=0.266
+(2) N=37 P(rank-deficient)~0.000  sqrt(2/(pi N))*2=0.262
+(2) N=38 P(rank-deficient)~0.125  sqrt(2/(pi N))*2=0.259
+(2) N=39 P(rank-deficient)~0.037  sqrt(2/(pi N))*2=0.256
+(2) N=40 P(rank-deficient)~0.135  sqrt(2/(pi N))*2=0.252

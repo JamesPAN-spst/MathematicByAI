@@ -1,0 +1,16 @@
+N=80, r=0.5
+  m=T+1= 32 (0.40N): unique 0.017  generic-position prediction 0.036  median rank 32
+  m=T+1= 36 (0.45N): unique 0.150  generic-position prediction 0.184  median rank 36
+  m=T+1= 40 (0.50N): unique 0.450  generic-position prediction 0.500  median rank 40
+  m=T+1= 44 (0.55N): unique 0.733  generic-position prediction 0.816  median rank 44
+  m=T+1= 48 (0.60N): unique 0.983  generic-position prediction 0.964  median rank 48
+  m=T+1= 56 (0.70N): unique 1.000  generic-position prediction 1.000  median rank 56
+  m=T+1= 64 (0.80N): unique 1.000  generic-position prediction 1.000  median rank 64
+N=80, r=0.8
+  m=T+1= 32 (0.40N): unique 0.017  generic-position prediction 0.036  median rank 32
+  m=T+1= 36 (0.45N): unique 0.100  generic-position prediction 0.184  median rank 36
+  m=T+1= 40 (0.50N): unique 0.233  generic-position prediction 0.500  median rank 40
+  m=T+1= 44 (0.55N): unique 0.750  generic-position prediction 0.816  median rank 44
+  m=T+1= 48 (0.60N): unique 0.767  generic-position prediction 0.964  median rank 48
+  m=T+1= 56 (0.70N): unique 0.967  generic-position prediction 1.000  median rank 56
+  m=T+1= 64 (0.80N): unique 0.967  generic-position prediction 1.000  median rank 64

@@ -1,0 +1,16 @@
+N=40
+  m=T+1= 12 (0.30N): unique 0.000   generic-position prediction 0.005
+  m=T+1= 16 (0.40N): unique 0.083   generic-position prediction 0.100
+  m=T+1= 18 (0.45N): unique 0.233   generic-position prediction 0.261
+  m=T+1= 20 (0.50N): unique 0.550   generic-position prediction 0.500
+  m=T+1= 22 (0.55N): unique 0.800   generic-position prediction 0.739
+  m=T+1= 24 (0.60N): unique 0.817   generic-position prediction 0.900
+  m=T+1= 28 (0.70N): unique 0.983   generic-position prediction 0.995
+N=80
+  m=T+1= 24 (0.30N): unique 0.000   generic-position prediction 0.000
+  m=T+1= 32 (0.40N): unique 0.033   generic-position prediction 0.036
+  m=T+1= 36 (0.45N): unique 0.183   generic-position prediction 0.184
+  m=T+1= 40 (0.50N): unique 0.483   generic-position prediction 0.500
+  m=T+1= 44 (0.55N): unique 0.817   generic-position prediction 0.816
+  m=T+1= 48 (0.60N): unique 0.983   generic-position prediction 0.964
+  m=T+1= 56 (0.70N): unique 1.000   generic-position prediction 1.000

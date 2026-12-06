@@ -1,0 +1,10 @@
+(a) Gemini S_true / explicit S: ratio = 256.0  max|S_true|= 12288.0  max|S|= 48.0
+(b) corrected Test 3, N=256, reference sqrt(N)/lnN = 2.89
+alpha=0.10 (Delta= 1.74) | G: Exact=0.863 BER=0.0104 | Q: Exact=0.993 BER=0.0019
+alpha=0.20 (Delta= 3.03) | G: Exact=0.217 BER=0.0402 | Q: Exact=0.990 BER=0.0003
+alpha=0.25 (Delta= 4.00) | G: Exact=0.010 BER=0.0699 | Q: Exact=0.963 BER=0.0091
+alpha=0.30 (Delta= 5.28) | G: Exact=0.000 BER=0.1293 | Q: Exact=0.923 BER=0.0067
+alpha=0.35 (Delta= 6.96) | G: Exact=0.000 BER=0.1925 | Q: Exact=0.750 BER=0.0125
+alpha=0.40 (Delta= 9.19) | G: Exact=0.000 BER=0.2561 | Q: Exact=0.407 BER=0.0260
+alpha=0.45 (Delta=12.13) | G: Exact=0.000 BER=0.3050 | Q: Exact=0.053 BER=0.0612
+alpha=0.50 (Delta=16.00) | G: Exact=0.000 BER=0.3486 | Q: Exact=0.000 BER=0.1030

@@ -1,0 +1,4 @@
+h = [1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]  P = 1  rank_Q = 13
+zeros of H at 18th roots, orders: [np.int64(2), np.int64(3), np.int64(6)]
+W @ (h*(1,-1,0,0,0,0)^3) == 0 : True  support 6
+fibres: 218491  min collision Hamming distance: 6
