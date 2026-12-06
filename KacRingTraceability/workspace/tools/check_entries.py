@@ -25,10 +25,14 @@ if errs or not entries:
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 def nxt(blk, text):
     ids = [int(x) for x in re.findall(rf"#{blk}-(\d{{3}})", text)]; return max(ids, default=-1) + 1
+# 2026-12-06 冻结后修正：本批次的追加先在内存中累积，--dry 预览与实际入库的编号一致
+texts = {}
 for e in entries:
     f = W/("log/cross.md" if e["blk"] == "X" else f"log/block-{e['blk']}.md")
-    text = f.read_text(); n = nxt(e["blk"], text)
+    text = texts.get(f) or f.read_text(); n = nxt(e["blk"], text)
     hdr = f"### [{now}][{model}][{e['blk']}][{e['typ']}] #{e['blk']}-{n:03d} {e['rep']}".rstrip()
     block = f"\n{hdr}\n<!-- 报: {e['t']} · 源: {src.name} -->\n" + "\n".join(e["body"]).rstrip() + "\n"
     print(("[dry] " if dry else "") + hdr)
-    if not dry: f.write_text(text.rstrip("\n") + "\n" + block)
+    texts[f] = text.rstrip("\n") + "\n" + block
+if not dry:
+    for f, text in texts.items(): f.write_text(text)

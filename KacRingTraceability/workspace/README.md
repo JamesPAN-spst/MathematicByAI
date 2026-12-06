@@ -52,7 +52,8 @@ P1 三块并行；P2 三块也并行，因此跨块碰撞会在日志里实时�
 
 ## 5. 转贴流程（GPT / Gemini 不能直接写文件）
 
-1. Claude 跑 `python3 -I tools/snapshot.py <模型> <阶段>`，生成 `outbox/<模型>_<时间>.md`：提示词 + goal + 相关日志全文。
+1. Claude 跑 `python3 -I tools/snapshot.py <模型> <阶段> <块> "<角色说明>"`（例：`python3 -I tools/snapshot.py GPT P1_leader B "B 主管；A、C 组员"`），生成 `outbox/<模型>_<阶段>_<块>_<时间>.md`：提示词 + goal + 相关日志全文。时间精确到秒，不会覆盖已有快照。
+   - 注（2026-12-06，论文冻结后补）：这一步的命令原来少写了两个参数，`snapshot.py` 的文件名原来只精确到分钟，`check_entries.py --dry` 原来不递增同批条目的编号。三处都在冻结后修正，工作区的日志与快照没有改动；修正前的版本见提交 733b1da。审稿两轮的快照（`*_W1_*`、`*_W2_*`）不是用 `snapshot.py` 生成的，是 Claude 用一次性脚本做的。
 2. 潘把整份文件粘给该模型。
 3. 潘把模型回复**原样**贴回 Claude 线程（或存成文件放 `inbox/`）。
 4. Claude 跑 `tools/check_entries.py` 校验并追加，回报新条目编号。
