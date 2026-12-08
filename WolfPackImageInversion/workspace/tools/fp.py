@@ -40,12 +40,15 @@ def spectrum(x):
     h, w = x.shape
     fy = np.fft.fftfreq(h) * h; fx = np.fft.fftfreq(w) * w
     r = np.sqrt(fy[:, None] ** 2 + fx[None, :] ** 2)
-    tot = P.sum() or 1.0
     bands = [(0, 8), (8, 16), (16, 32), (32, 64), (64, 128), (128, 999)]
+    tot = P.sum()
+    if tot <= 0:   # 常量图：去掉直流分量后没有能量，能量占比和累计半径都无定义
+        return [0.0] * len(bands), float('nan'), float('nan')
     frac = [P[(r > lo) & (r <= hi)].sum() / tot for lo, hi in bands]
     order = np.argsort(r.ravel()); cum = np.cumsum(P.ravel()[order]) / tot
-    r99 = r.ravel()[order][np.searchsorted(cum, 0.99)]
-    r999 = r.ravel()[order][min(np.searchsorted(cum, 0.999), cum.size - 1)]
+    rs = r.ravel()[order]
+    r99 = rs[min(np.searchsorted(cum, 0.99), cum.size - 1)]
+    r999 = rs[min(np.searchsorted(cum, 0.999), cum.size - 1)]
     return frac, r99, r999
 
 
