@@ -72,9 +72,9 @@
 - 报告 v2（12-08，按外部审稿意见大修，结论为 Major Revision）：*One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment*（11 页）
 - 报告 v3（12-08，第 2 轮审稿结论为 Minor Revision，按意见小修，13 页，git tag `wolfpack-exp1-v3`）
 - **所用模型**：
-  - Claude Opus 5.5（执行者，同时负责 Claude 家子代理）
-  - Gemini Neon Extra High
-  - GPT（本次版本未记录）
+  - Claude Opus 5.5，推理等级 xhigh（执行者，同时负责 Claude 家子代理）
+  - GPT 6.2，推理等级 max
+  - Gemini：记录不一致，待潘确认（第 2 轮前潘说从第 1 轮起是 Neon Extra High；实验后潘说是 Gemini 4 Carbon，推理等级 high）
 - **合作模式：狼群模式**
   - 题目由潘出，盲测。三家各 5 个子代理，共 15 个，每轮提议、投票，选出“狼王”，由 Claude 执行它的反解步骤。
   - Claude 只执行、计票、记录，不出题、不提议、不投票。

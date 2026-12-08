@@ -3,7 +3,7 @@
 **报告**：当前为 v3（按第 2 轮审稿意见小修，13 页，冻结在 git tag `wolfpack-exp1-v3`）*One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment*（署名 JamesGCG，未发表工作报告），见 [`paper/03-v3/`](paper/03-v3/)。旧版保留在 [`paper/01-v1/`](paper/01-v1/)、[`paper/02-v2/`](paper/02-v2/)；审稿意见见 [`paper/review_round1.md`](paper/review_round1.md)（v1，大修）和 [`paper/review_round2.md`](paper/review_round2.md)（v2，小修，含 v3 逐条处理）
 **时间**：2026-12-07 14:03 至 2026-12-08 18:20（UTC），中间多次停顿
 **判定**：**不成功**（潘 2026-12-08 定）
-**所用模型**：Claude Opus 5.5（执行者，同时负责 Claude 家子代理），Gemini Neon Extra High，GPT（本次版本未记录）
+**所用模型**：Claude Opus 5.5，推理等级 xhigh（执行者，同时负责 Claude 家子代理）；GPT 6.2，推理等级 max；Gemini 记录不一致，待确认（第 2 轮前记为 Neon Extra High，实验后潘给出 Gemini 4 Carbon、推理等级 high）
 
 ## 实验是什么
 
