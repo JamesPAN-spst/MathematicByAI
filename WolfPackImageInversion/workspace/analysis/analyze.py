@@ -248,7 +248,7 @@ def panel():
     R = list(csv.DictReader(open(os.path.join(OUT, 'phase_family.csv'), encoding='utf-8')))
     order = [t for t, *_ in phases()]
     col = {'GPT': '#1b7837', 'Claude': '#b35806', 'Gemini': '#2166ac', 'cross': '#888888'}
-    lab = {'GPT': 'GPT (5 context-isolated instances)', 'Claude': 'Claude (1 instance per phase)',
+    lab = {'GPT': 'GPT (5 instances, per researcher; no logs)', 'Claude': 'Claude (1 instance per phase)',
            'Gemini': 'Gemini (1 session throughout)', 'cross': 'between-family baseline'}
     specs = [('distinct', 'P', '(a) Distinct proposals among the 5', False),
              ('vote_top_share', 'V', '(b) Share of first votes on the top target', False),
@@ -276,3 +276,35 @@ def panel():
 
 if __name__ == '__main__':
     panel()
+
+
+def sensitivity():
+    """数字重合度的缺失样本敏感性（只看主线 10 轮提议阶段）。
+
+    三种汇总：先求每轮均值再平均（论文表 4 的做法）；把所有可用配对合并平均；把因空集被跳过的配对记为 0。
+    """
+    P = list(csv.DictReader(open(os.path.join(OUT, 'pairs.csv'), encoding='utf-8')))
+    main_ph = [f'R{r}P' for r in range(1, 11)]
+    out = []
+    for fam in FAMS + ['cross']:
+        pp = [x for x in P if x['phase'] in main_ph and ((x['same'] == 'True' and x['fam'] == fam) or (fam == 'cross' and x['same'] == 'False'))]
+        use = [x for x in pp if x['numov'] not in ('', None)]
+        per = []
+        for t in main_ph:
+            v = [float(x['numov']) for x in use if x['phase'] == t]
+            if v:
+                per.append(st.mean(v))
+        vals = [float(x['numov']) for x in use]
+        out.append({'fam': fam, 'pairs': len(pp), 'usable': len(use),
+                    'usable_by_round': ' '.join(str(sum(1 for x in use if x['phase'] == t)) for t in main_ph),
+                    'mean_of_round_means': round(st.mean(per), 4),
+                    'pooled_usable': round(st.mean(vals), 4),
+                    'skipped_as_zero': round(sum(vals) / len(pp), 4)})
+    with open(os.path.join(OUT, 'numov_sensitivity.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    return out
+
+
+if __name__ == '__main__':
+    for r_ in sensitivity():
+        print(r_)

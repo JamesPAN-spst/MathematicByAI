@@ -1,6 +1,6 @@
 # 狼群模式 · 图像反解实验（实验 1）：一次失败的实验与它的记录
 
-**报告**：当前为 v2（按外部审稿意见大修，11 页）*One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment*（署名 JamesGCG，未发表工作报告），见 [`paper/02-v2/`](paper/02-v2/)。v1（10 页）保留在 [`paper/01-v1/`](paper/01-v1/)，第 1 轮审稿意见见 [`paper/review_round1.md`](paper/review_round1.md)
+**报告**：当前为 v3（按第 2 轮审稿意见小修，13 页，冻结在 git tag `wolfpack-exp1-v3`）*One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment*（署名 JamesGCG，未发表工作报告），见 [`paper/03-v3/`](paper/03-v3/)。旧版保留在 [`paper/01-v1/`](paper/01-v1/)、[`paper/02-v2/`](paper/02-v2/)；审稿意见见 [`paper/review_round1.md`](paper/review_round1.md)（v1，大修）和 [`paper/review_round2.md`](paper/review_round2.md)（v2，小修，含 v3 逐条处理）
 **时间**：2026-12-07 14:03 至 2026-12-08 18:20（UTC），中间多次停顿
 **判定**：**不成功**（潘 2026-12-08 定）
 **所用模型**：Claude Opus 5.5（执行者，同时负责 Claude 家子代理），Gemini Neon Extra High，GPT（本次版本未记录）
@@ -49,7 +49,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `paper/` | 报告各版本（`01-v1/`、`02-v2/`，各含 LaTeX 源文件、PDF 和图）与审稿意见 |
+| `paper/` | 报告各版本（`01-v1/`、`02-v2/`、`03-v3/`，各含 LaTeX 源文件、PDF 和图）与审稿意见 |
 | `workspace/README.md` | 实验规则和转贴流程 |
 | `workspace/boards/实验1.md` | 消息板，含全部提议、投票、计票、执行记录、附加轮、互评和方法学缺陷记录 |
 | `workspace/inbox/` | 三家每一阶段的原始回复，原样保存 |
