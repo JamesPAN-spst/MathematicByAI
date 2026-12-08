@@ -1,0 +1,82 @@
+{
+ "GPT_P": {
+  "distinct": 1.4545,
+  "jacc3": 0.0522,
+  "numov": 0.0921,
+  "lcs_max": 22.3636,
+  "lcs_mean": 10.7545,
+  "conf_sd": 2.1123,
+  "vote_top_share": null,
+  "vote_own_family": null
+ },
+ "GPT_V": {
+  "distinct": 1.9091,
+  "jacc3": 0.1015,
+  "numov": null,
+  "lcs_max": 15,
+  "lcs_mean": 9.0909,
+  "conf_sd": null,
+  "vote_top_share": 0.7636,
+  "vote_own_family": 0.6182
+ },
+ "Claude_P": {
+  "distinct": 3,
+  "jacc3": 0.0504,
+  "numov": 0.3101,
+  "lcs_max": 18.6364,
+  "lcs_mean": 10.9455,
+  "conf_sd": 8.4185,
+  "vote_top_share": null,
+  "vote_own_family": null
+ },
+ "Claude_V": {
+  "distinct": 3.3636,
+  "jacc3": 0.0398,
+  "numov": null,
+  "lcs_max": 10,
+  "lcs_mean": 6.0,
+  "conf_sd": null,
+  "vote_top_share": 0.5273,
+  "vote_own_family": 0.4364
+ },
+ "Gemini_P": {
+  "distinct": 2.8182,
+  "jacc3": 0.0689,
+  "numov": 0.1522,
+  "lcs_max": 37.2727,
+  "lcs_mean": 21.6909,
+  "conf_sd": 4.2465,
+  "vote_top_share": null,
+  "vote_own_family": null
+ },
+ "Gemini_V": {
+  "distinct": 4.0909,
+  "jacc3": 0.0687,
+  "numov": null,
+  "lcs_max": 19.8182,
+  "lcs_mean": 10.1545,
+  "conf_sd": null,
+  "vote_top_share": 0.3455,
+  "vote_own_family": 0.3091
+ },
+ "cross_P": {
+  "distinct": null,
+  "jacc3": 0.0192,
+  "numov": 0.1097,
+  "lcs_max": 18.8182,
+  "lcs_mean": 6.6885,
+  "conf_sd": null,
+  "vote_top_share": null,
+  "vote_own_family": null
+ },
+ "cross_V": {
+  "distinct": null,
+  "jacc3": 0.0225,
+  "numov": null,
+  "lcs_max": 12.2727,
+  "lcs_mean": 5.0958,
+  "conf_sd": null,
+  "vote_top_share": null,
+  "vote_own_family": null
+ }
+}
