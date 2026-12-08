@@ -72,6 +72,8 @@ try {
     else if (m !== 'inv' && m !== 'keep') throw new Error('执行方式只能是 inv、keep 或 apply');
     if (m === 'inv' && !op.inv) throw new Error(`${s.op} 没有精确逆，请用 keep 或 apply`);
     if (m === 'inv' && s.op === 'phase' && p.mode === 1) throw new Error('phase 替换模式不可逆');
+    // 与 step 用同一个判据：在一张 256×256 的空白图上实际调用 inv，返回 null 就是该参数下不可逆（例如偶数乘数的 mulmod）
+    if (m === 'inv' && !op.inv(ImgOps.mk(ImgOps.N, ImgOps.N), p)) throw new Error(`${s.op} 在该参数下不可逆，请改用 keep 或 apply`);
     console.log(JSON.stringify({ ok: true, p, kind: op.kind(p) }));
   }
   else throw new Error('命令: step | forward | optable');
