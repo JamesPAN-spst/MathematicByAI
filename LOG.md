@@ -68,7 +68,8 @@
 ## 2026-12-07（至 12-08）· 实验④ 狼群模式图像反解（实验 1，判定不成功）
 
 - 目录：[`WolfPackImageInversion/`](WolfPackImageInversion/)
-- 报告：*One word, fifteen agents: a failed multi-model image-inversion experiment and what its records reveal about collapsed sub-agent independence*（署名 JamesGCG，10 页）
+- 报告 v1：*One word, fifteen agents: a failed multi-model image-inversion experiment and what its records reveal about collapsed sub-agent independence*（署名 JamesGCG，10 页）
+- 报告 v2（12-08，按外部审稿意见大修，结论为 Major Revision）：*One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment*（11 页）
 - **所用模型**：
   - Claude Opus 5.5（执行者，同时负责 Claude 家子代理）
   - Gemini Neon Extra High

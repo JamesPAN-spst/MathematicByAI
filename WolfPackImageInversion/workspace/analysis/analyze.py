@@ -237,3 +237,42 @@ def plots():
 if __name__ == '__main__':
     print(xref())
     plots()
+
+
+def panel():
+    """论文用的 2×2 合图（字号按 1:1 排版设定）。"""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({'font.size': 8.5, 'axes.titlesize': 9, 'legend.fontsize': 7.5})
+    R = list(csv.DictReader(open(os.path.join(OUT, 'phase_family.csv'), encoding='utf-8')))
+    order = [t for t, *_ in phases()]
+    col = {'GPT': '#1b7837', 'Claude': '#b35806', 'Gemini': '#2166ac', 'cross': '#888888'}
+    lab = {'GPT': 'GPT (5 context-isolated instances)', 'Claude': 'Claude (1 instance per phase)',
+           'Gemini': 'Gemini (1 session throughout)', 'cross': 'between-family baseline'}
+    specs = [('distinct', 'P', '(a) Distinct proposals among the 5', False),
+             ('vote_top_share', 'V', '(b) Share of first votes on the top target', False),
+             ('numov', 'P', '(c) Shared non-prompt numbers (proposals)', True),
+             ('conf_sd', 'P', '(d) S.d. of stated confidence', False)]
+    fig, axs = plt.subplots(2, 2, figsize=(6.3, 5.0))
+    for ax, (key, kind, title, withcross) in zip(axs.flat, specs):
+        ph = [t for t in order if t.endswith(kind)]
+        for fam in ['GPT', 'Claude', 'Gemini'] + (['cross'] if withcross else []):
+            xs, ys = [], []
+            for i, t in enumerate(ph):
+                for r_ in R:
+                    if r_['phase'] == t and r_['fam'] == fam and r_[key] not in ('', None):
+                        xs.append(i); ys.append(float(r_[key]))
+            ax.plot(xs, ys, marker='o', ms=3, lw=1.3, color=col[fam], label=lab[fam], ls='--' if fam == 'cross' else '-')
+        ax.set_xticks(range(len(ph))); ax.set_xticklabels([str(i) for i in range(1, 11)] + ['B'])
+        ax.set_title(title); ax.grid(alpha=.3)
+    for ax in axs[1]:
+        ax.set_xlabel('round (B = bonus round)')
+    h, l = axs[1][0].get_legend_handles_labels()
+    fig.legend(h, l, loc='lower center', ncol=2, frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.savefig(os.path.join(OUT, 'fig_panel.pdf')); plt.close(fig)
+
+
+if __name__ == '__main__':
+    panel()
