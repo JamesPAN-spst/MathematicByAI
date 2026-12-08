@@ -1,0 +1,5178 @@
+{
+ "exp": 1,
+ "created": "2026-12-07T14:03Z",
+ "sources": {
+  "A": "../实验1-01-弹吉他-avif.png",
+  "B": "../实验1-02-唱片封面.png",
+  "C": "../实验1-03-肖像.png"
+ },
+ "round": 10,
+ "phase": "投票",
+ "stack": [
+  {
+   "dir": "S0",
+   "step": null
+  },
+  {
+   "dir": "S1_R7",
+   "step": {
+    "k": 4,
+    "op": "diffuse",
+    "p": {
+     "pass": 1,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "round": 7,
+    "king": "Gemini-1"
+   }
+  },
+  {
+   "dir": "S2_R8",
+   "step": {
+    "k": 3,
+    "op": "affine",
+    "p": {
+     "th": 90,
+     "s": 1,
+     "h": 0,
+     "tx": 0,
+     "ty": 0
+    },
+    "method": "inv",
+    "round": 8,
+    "king": "GPT-1"
+   }
+  },
+  {
+   "dir": "S3_R9",
+   "step": {
+    "k": 2,
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "round": 9,
+    "king": "GPT-2"
+   }
+  },
+  {
+   "dir": "S4_R10",
+   "step": {
+    "k": 1,
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "round": 10,
+    "king": "GPT-4"
+   }
+  }
+ ],
+ "retractions": 3,
+ "rounds": [
+  {
+   "round": 1,
+   "k": 4,
+   "tally": {
+    "Claude-1": 0,
+    "Claude-2": 0,
+    "Claude-3": 1,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "GPT-1": 0,
+    "GPT-2": 0,
+    "GPT-3": 0,
+    "GPT-4": 2,
+    "GPT-5": 3,
+    "Gemini-1": 6,
+    "Gemini-2": 2,
+    "Gemini-3": 1,
+    "Gemini-4": 0,
+    "Gemini-5": 0
+   },
+   "cross": {
+    "Claude-1": 0,
+    "Claude-2": 0,
+    "Claude-3": 1,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "GPT-1": 0,
+    "GPT-2": 0,
+    "GPT-3": 0,
+    "GPT-4": 1,
+    "GPT-5": 0,
+    "Gemini-1": 4,
+    "Gemini-2": 1,
+    "Gemini-3": 1,
+    "Gemini-4": 0,
+    "Gemini-5": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "Claude-1": {
+     "to": "Gemini-1",
+     "second": "Claude-1",
+     "retract": null
+    },
+    "Claude-2": {
+     "to": "Gemini-1",
+     "second": "Gemini-3",
+     "retract": null
+    },
+    "Claude-3": {
+     "to": "Gemini-1",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "Claude-4": {
+     "to": "Gemini-3",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Claude-5": {
+     "to": "Gemini-1",
+     "second": "Claude-5",
+     "retract": null
+    },
+    "Gemini-1": {
+     "to": "Gemini-1",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "Gemini-2": {
+     "to": "Gemini-2",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Gemini-3": {
+     "to": "Gemini-1",
+     "second": "Gemini-3",
+     "retract": null
+    },
+    "Gemini-4": {
+     "to": "Claude-3",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Gemini-5": {
+     "to": "GPT-4",
+     "second": "Claude-4",
+     "retract": null
+    },
+    "GPT-1": {
+     "to": "GPT-5",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "GPT-2": {
+     "to": "GPT-5",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "GPT-3": {
+     "to": "Gemini-2",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "GPT-4": {
+     "to": "GPT-4",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "GPT-5": {
+     "to": "GPT-5",
+     "second": "Gemini-2",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "gamma",
+      "affine",
+      "histeq"
+     ],
+     "cross_evidence": "三图的所有统计几乎逐项相同（均值 127.4–128.0、std 73.7–74.0、FFT 和 DCT 剖面相差在千分之几以内），说明最终统计由管线决定而不是由原图决定，这正是强扩散的标志；而三图之间像素相关≈0、同位置相等比例 0.004≈1/256、值为 0 的位置 Jaccard≈0、三图同位置全等比例 0，说明输出不含公共的“位置模板”——若 f4 是作用在共同噪声上的几何置换或点运算，原图差异仍应被保留，现在原图差异已被完全打散成彼此独立的噪声，排除了“三图共享同一张噪声掩码再叠加”这类假设（例如 phase 替换模式下的共同随机相位会使三图的相位谱一致）。",
+     "conf": "35"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "phase",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "conv",
+      "lowpass"
+     ],
+     "cross_evidence": "三张原图不同，但三图的 FFT 环能量占比（0.003/0.009–0.010/0.037–0.038/0.147–0.148/0.589–0.592/0.211–0.214）几乎完全一致，说明幅度谱已与原图内容无关——这排除了 phase（叠加模式）作为白化来源，因为 phase 不改幅度，三图本应保留各自不同的谱形。三图的四角均值彼此不同且无共同偏差，排除了 affine/swirl 的共同补 0 边框。三图两两同位置相等比例都是 0.004，与独立均匀噪声的 1/256 一致，说明没有共同的置换后结构残留。",
+     "conf": "30"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "cat",
+      "block",
+      "quant",
+      "median"
+     ],
+     "cross_evidence": "偶数值占比三图均为 0.499–0.500、位平面全部 0.50——若 f4 是偶数 k 的 mulmod，会强制最低位恒定或某些位平面偏置，三图一致地否定了这一点；若 f4 是 xor 且其输入有结构，三图的位平面会出现各自不同的偏置，而三图都完全平衡，说明 xor 之前已是噪声。三图之间零相关、零公共零点位置，说明没有“同一张密钥流图”被叠加到三张有结构的图上（那样三图在原图相似的平坦区域会共享密钥流的局部模式），这也和依赖于明文的链式扩散（diffuse）一致，而不是与明文无关的固定掩码。",
+     "conf": "30"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "xor",
+      "mulmod",
+      "phase",
+      "dct"
+     ],
+     "cross_evidence": "列边界跳变比在三图中的偏离方向不一致（A 在 b=64 为 1.036，B 为 0.966，C 为 1.014），说明这些偏离是随机涨落而非共同的块边界信号，排除了“块置换作用于仍有结构的图”。同理，三图四角均值无共同模式，排除带补 0 的仿射/漩涡。三图直方图两两 L1 距离 0.065–0.068，与两份独立均匀样本的期望（约 sqrt(2/π)·sqrt(256/65536)·… 的量级，约 0.06–0.07）一致，说明三图的直方图只是同一均匀分布的独立抽样，而不是被同一张非置换查找表塑形。",
+     "conf": "28"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "phase",
+      "histeq",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "若 f4 是 phase 替换模式（共用 seed 的随机相位），三图会共享同一组相位，从而三图之间应有明显的正相关（幅度谱都偏低频时尤甚）；实测像素相关仅 -0.007/0.004/-0.004，排除。三图的 0/255 计数与均值都在随机涨落范围内各自不同，且没有任何一张偏离均匀，说明白化是对任意原图都成立的“强”操作，而不是依赖原图内容的弱操作。三图在每一项单图统计上都一致，而在一切图间统计上都独立，这种“统计同分布、内容互相独立”的组合正是依赖明文的扩散密码输出的特征。",
+     "conf": "30"
+    },
+    "GPT-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "histeq",
+      "phase",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "conv"
+     ],
+     "cross_evidence": "A–B、A–C、B–C 在非自共轭频点的平均绝对相位差分别为 90.45°、89.89°、90.28°，接近独立均匀相位的基准 90°。这削弱了共用种子替换相位的解释。结合三图近均匀的灰度和接近零的相邻相关，我提议 diffuse。遍数、种子和初值都取题面默认值。",
+     "conf": "8"
+    },
+    "GPT-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "histeq",
+      "phase",
+      "cat",
+      "xor",
+      "mulmod",
+      "quant",
+      "dct"
+     ],
+     "cross_evidence": "A、B、C 左上角的 8×8 块都没有 0 或 255，可以排除削顶对该块的影响。若末步是 \\(K\\le14\\) 的 dct，舍入前的 \\((7,7)\\) 系数必为零。64 个像素各有至多 0.5 的舍入误差，投影到单位范数 DCT 基上的误差至多为 4。三个块的实测系数绝对值分别为 74.25、24.22、79.14，各自都排除了会丢弃系数的 dct。三图均用满 256 级，也将 quant 限定为恒等参数 \\(L=256\\)。",
+     "conf": "2"
+    },
+    "GPT-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "phase",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图在频谱半径大于 128 处分别保留 21.2%、21.4%、21.1% 的非直流能量。窗口重复数有小幅上下波动，高频能量占比却几乎一致，三图都缺少明显末步低通应留下的高频衰减。",
+     "conf": "12"
+    },
+    "GPT-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "phase",
+      "histeq",
+      "mulmod",
+      "xor",
+      "quant"
+     ],
+     "cross_evidence": "cat 会把环面上的非零位移一一重排。A、B、C 在全部非零位移上的最大绝对自相关分别为 0.01587、0.01742、0.01507。若末步是 cat，其三张输入在所有非零位移上的相关就已经这么弱。再看固定 4×4 网格内部，水平和垂直邻对的平均绝对灰度差分别为 85.30、85.12、85.01，独立均匀灰度的期望为 85.33。所有允许的 block 块长都是 4 的倍数，置换精确保留这个统计量。因此 cat 和 block 都仍可能是末步，但各自要求前一步已经出现相应特征。",
+     "conf": "6"
+    },
+    "GPT-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "phase",
+      "histeq",
+      "quant",
+      "gamma",
+      "mulmod",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 各有 41364、41316、41428 种水平有序相邻灰度对。只取左像素等于 151 的位置，三图右侧分别出现 171、159、185 种灰度，合并后达 254 种。若末步为单遍扩散，其输入在这些位置合计至少已有 254 级，因而可排除三图共同经过 \\(L\\le253\\) 的 quant 后直接进入单遍扩散。此前已经具备足够多灰度级的单遍方案仍然成立。",
+     "conf": "5"
+    },
+    "Gemini-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "phase",
+      "histeq",
+      "affine"
+     ],
+     "cross_evidence": "三图一致的特征：均满 256 级、直方图 χ² 全部落在均匀零假设内、峰度均≈-1.200、FFT/DCT 频谱均平坦、0 与 255 均无堆积、raster-1/raster-2 共生 χ² 均无超额，说明 f4 对三张不同原图都施加了与内容无关的完全扩散，共同排除 gamma/quant/histeq/conv/median/morph/lowpass/dct/phase 以及 pass=1 或 seed=0 的 diffuse。三图不一致/相互独立的特征：像素相关 -0.007/+0.004/-0.004、直方图相关 +0.073/+0.023/-0.036、同位置相等率 0.004（=1/256）、值=0 位置 Jaccard 0.000/0.002/0.004、傅里叶相位一致性 E[cos Δφ] 为 -0.0059/+0.0006/-0.0036，排除了共享零边界的仿射变换 affine 与共享随机相位的 phase(mode=1)。",
+     "conf": "55"
+    },
+    "Gemini-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "swirl",
+      "affine",
+      "mulmod",
+      "xor",
+      "phase"
+     ],
+     "cross_evidence": "三图一致之处：全 65535 滞后二维循环自相关均无峰值（排除 cat 直接作用于相关图像），且三图光栅 2-gram（32772/32886/32571）、3-gram（124/125/133）、4-gram（0/0/0）及竖向 n-gram 均同步落回纯独立白噪声基线，未有一张原图暴露出平滑或高 CV 输入在 diffuse(pass=2) 下应有的 3/4-gram 抬升，这一三图同步清零现象有力支持 cat 位于 diffuse 之后。三图跨图证据：跨图光栅 3-gram 碰撞 259/234/237（期望 256.0）、跨图二维互相关全滞后最大仅 0.0155–0.0178、跨图 FFT 相位余弦均值约 0，进一步排除 phase 与共享边界的 affine/swirl。",
+     "conf": "38"
+    },
+    "Gemini-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "swirl",
+      "affine",
+      "phase",
+      "conv",
+      "lowpass",
+      "dct",
+      "cat"
+     ],
+     "cross_evidence": "三图一致地表现为完全不可压缩（zlib 比率均 1.00040）、全位平面二维自相关无峰、全径向环内相邻相等率均≈1/256 且 0/255 像素数无截断超额，共同排除了对任何原图都会留下几何重采样、频域截断或高斯拖尾痕迹的 swirl、affine、conv、lowpass、dct、phase。三图彼此间逐位平面相关全在 ±0.0099 内、A⊕B 与 (A-B) mod 256 均呈无空间相关的均匀分布、三图拼接压缩率仍为 1.00034，证明三图之间不存在共享相位模板、共享零掩膜或相同边缘结构，与双遍 diffuse 对不同输入产生统计独立输出的性质完全吻合。",
+     "conf": "52"
+    },
+    "Gemini-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "三图一致地呈现满 256 级、偶数值占比≈0.500、模 4 均衡、直方图非均匀度 0.058–0.062、直方图 χ²=222–251，共同排除了所有多对一逐点算子（gamma、quant、histeq 及偶数 k 的 mulmod）。三图两两之间直方图 L1 距离 0.065–0.068（贴合独立均匀抽样理论值 0.070）、直方图相关仅 -0.036 至 +0.073、且 (A-B) mod 256 直方图 χ² 为 261–308 且空间相关≈0，说明在 mulmod 之前三图分布已经完全均匀化且彼此独立，排除了 mulmod 直接作用于未扩散自然原图的可能（否则三图将保持各自显著非均匀的直方图多重集及正的相邻相等率）。",
+     "conf": "25"
+    },
+    "Gemini-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "median"
+     ],
+     "cross_evidence": "三图一致表现为全图 256 个子块高度平稳（子块均值标准差均≈4.6–4.8）、各尺度行列边界跳变比均≈1.00、四角均值均接近 128 且相邻绝对差约 85.0–85.4，一致排除所有平滑/邻域算子及未先扩散的几何变换。三图之间像素相关≈0、值=0 位置 Jaccard 仅 0.000–0.004、全平移二维互相关最大仅 0.0155–0.0178，说明三张图没有共享的零填充区域或对齐的几何边界，排除了带平移/旋转/缩放的 affine，仅保留不改变全局平稳白噪声性质的纯像素双射（如 block/cat/diffuse）。",
+     "conf": "22"
+    }
+   },
+   "startup": {
+    "Claude": [
+     "diffuse",
+     "xor",
+     "mulmod",
+     "cat",
+     "block",
+     "gamma",
+     "affine",
+     "phase"
+    ],
+    "GPT": [
+     "diffuse",
+     "cat",
+     "phase",
+     "xor",
+     "mulmod",
+     "block",
+     "affine",
+     "histeq"
+    ],
+    "Gemini": [
+     "diffuse",
+     "cat",
+     "block",
+     "mulmod",
+     "xor",
+     "affine",
+     "phase",
+     "swirl"
+    ]
+   },
+   "cand_in_force": null,
+   "prev_king": null,
+   "outcome": "step",
+   "king": "Gemini-1",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65289
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65285
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65293
+     }
+    }
+   },
+   "king_changed": false,
+   "new_cand": [
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma"
+   ]
+  },
+  {
+   "round": 2,
+   "k": 3,
+   "tally": {
+    "Claude-2": 7,
+    "Claude-3": 8,
+    "Claude-4": 0
+   },
+   "cross": {
+    "Claude-2": 7,
+    "Claude-3": 3,
+    "Claude-4": 0
+   },
+   "abstain": [],
+   "retract_yes": 15,
+   "votes": {
+    "Claude-1": {
+     "to": "Claude-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Claude-2": {
+     "to": "Claude-3",
+     "second": "Claude-2",
+     "retract": "赞成"
+    },
+    "Claude-3": {
+     "to": "Claude-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Claude-4": {
+     "to": "Claude-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Claude-5": {
+     "to": "Claude-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Gemini-1": {
+     "to": "Claude-2",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "Gemini-2": {
+     "to": "Claude-3",
+     "second": "Claude-2",
+     "retract": "赞成"
+    },
+    "Gemini-3": {
+     "to": "Claude-2",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "Gemini-4": {
+     "to": "Claude-2",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "Gemini-5": {
+     "to": "Claude-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "GPT-1": {
+     "to": "Claude-2",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "GPT-2": {
+     "to": "Claude-2",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "GPT-3": {
+     "to": "Claude-3",
+     "second": "Claude-2",
+     "retract": "赞成"
+    },
+    "GPT-4": {
+     "to": "Claude-2",
+     "second": null,
+     "retract": "赞成"
+    },
+    "GPT-5": {
+     "to": "Claude-2",
+     "second": "Claude-3",
+     "retract": "赞成"
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "同一条管线作用在三张不同原图上，正确的部分反解通常会让三图出现共同的残余特征（比如同样的灰度级缺失、同样的零值边框、同样的块边界或空间相关）。现在三图之间：像素相关 ≈0，同位置相等比例 0.004≈1/256，零值位置 Jaccard 0.002，A−B 和 A^B 的差值直方图也是平的（cv 0.06，就是泊松噪声水平），列边界跳变比在 0.985–1.023 之间随机波动，三图之间的方向也不一致。三图唯一的共同点是“完全随机”，这正是错误密钥解密的特征，不像正确的部分反解。",
+     "conf": "45"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "histeq",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "三张图的直方图卡方、位平面、FFT 分布几乎一样，说明三图经过了同一种“全局白化”的操作；三图之间的差值和 XOR 直方图也都是平的，说明没有剩下共享的确定性掩码（如果 f3 只是 xor/mulmod，而 f2 是自然图上的操作，三图应该会有同样的缺级或同样的直方图形状，但实际上没有）。所以三图共同指向 f3 是扩散类。",
+     "conf": "15"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "phase"
+     ],
+     "cross_evidence": "三图的相邻相关、对角相关都随机落在 ±0.011 以内，且三图之间符号不一致；如果 f3 是保留局部结构的几何变换，三图应该出现一致的方向性相关（比如剪切会让对角方向相关更高），实际没有，所以排除了 affine/swirl 的一般参数。三图同样均匀的直方图又说明 f3 不改变值的分布，这与纯置换一致（前提是 f2 已经是扩散）。",
+     "conf": "12"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "gamma",
+      "affine",
+      "histeq"
+     ],
+     "cross_evidence": "同一个块置换会把三张图同位置的块一起搬走。如果 f2 的输出还保留空间结构，三图应该在相同的块边界上同时出现跳变（三图的列边界跳变比会一起偏离 1）。实际上三图在 b=4…64 上的偏离方向互相矛盾（A 偏低，B、C 偏高），说明块边界上没有共同信号，所以 f3 之前的图已经是噪声。这和“f2=扩散、f3=置换”的结构一致，也说明本轮无法靠统计确定 seed。",
+     "conf": "8"
+    },
+    "Claude-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "三图的 0 值像素数（256/235/226）和 255 像素数（274/269/232）都落在泊松范围 256±16·2 之内，三图之间 0 值位置的 Jaccard 只有 0.002，不存在共享的“被映射到 0”的像素集合；如果是一个正确的部分反解，再加上一个确定性的 LUT 或几何步骤，三图应该会出现共同的饱和区或缺级，可实际一处都没有。三图共同的只有“统计上理想随机”这一点，这更符合“上一步解错”，而不是“f3 是另一个看不出痕迹的双射”。",
+     "conf": "40"
+    },
+    "Gemini-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "phase",
+      "swirl"
+     ],
+     "cross_evidence": "三图一致地停留在纯均匀白噪声区间（均值 127.2–127.6、std 全为 74.0、峰度均≈-1.20、直方图 χ² 均落于随机涨落内、FFT 与 DCT 均平坦），且三图两两之间依旧统计独立（像素相关 -0.006/+0.001/+0.002、直方图 L1 距离 0.068–0.070、同位置相等 0.004、值=0 Jaccard 均 0.002、FFT 相位余弦均值 -0.0052/-0.0004/+0.0016）。若唯一扩散层已被正确剥离，三张不同原图必然在直方图形态、谱形或相关性上各自显现出可辨差异；三图同步毫无变化直接证伪了上轮反解的有效性。",
+     "conf": "86"
+    },
+    "Gemini-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图一致表现为全滞后二维自相关无峰（≤0.0205）、2/3/4-gram 在光栅与竖向均落于纯白噪声零假设内，且跨图二维互相关在全部 65536 个平移上的最大绝对值仅为 0.01852/0.01623/0.01743，未出现任何一张原图独有的几何相关性或三图共享的偏移模式。三张不同原图在撤除默认 diffuse 后无一显现结构，强烈支持退回上一状态重新检验 f4（尤其是 cat 等置乱算子或非默认参数的 diffuse）。",
+     "conf": "88"
+    },
+    "Gemini-3": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图在压缩率（全为 1.00040）、全位平面二维自相关上界（0.0150–0.0182）、全径向环邻接相等率（均≈1/256）以及 0/255 像素计数（226–274）上高度一致地维持纯随机特征；同时跨图像素差 (A-B) mod 256 与异或 A⊕B 的直方图 χ² 落在 225.3–282.5，跨图相位一致性 E[cos Δφ] 接近 0。三张异源图像既无单图熵降、又无跨图耦合，印证上轮操作只是把一份伪随机密文二次扩散成了另一份伪随机密文。",
+     "conf": "85"
+    },
+    "Gemini-4": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "mulmod",
+      "xor",
+      "cat",
+      "block",
+      "diffuse",
+      "affine",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "三图各自直方图均符合独立均匀抽样（非均匀度 0.059/0.063/0.060），且两两直方图 L1 距离 0.068/0.070/0.068 紧贴独立均匀基准 0.070、像素相关在 -0.006 至 +0.002 之间、同位置相等比例恒为 0.004、三图全等比例 0.000。若三张不同原图已经脱离扩散层，其各自灰度分布的差异必然使单图非均匀度骤升且两两 L1 距离显著偏离 0.070；三图的一致均匀与彼此独立共同否定了上轮反解的正确性。",
+     "conf": "83"
+    },
+    "Gemini-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "block",
+      "cat",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "phase"
+     ],
+     "cross_evidence": "三图在 b=4..64 列边界跳变比上的微小波动方向互不一致（例如 b=32 时 A 为 0.988、B 为 1.006、C 为 1.023），四角均值也各自独立波动（如右下角 130/129/117），跨图值=0 位置 Jaccard 恒为 0.002 且像素相关≈0。三张不同原图经上轮反解后既无各自的空间局部起伏，也无共同的几何边界或块级跳变，共同说明上轮 diffuse 默认参数并未击中真实的 f4。",
+     "conf": "84"
+    },
+    "GPT-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "phase",
+      "affine",
+      "histeq"
+     ],
+     "cross_evidence": "A、B、C 的行内三像素窗口重复对数从上轮的 122、124、132 变为 121、126、107，两轮都接近独立均匀字节的期望 126。本轮 A–B、A–C、B–C 的平均绝对傅里叶相位差分别为 90.37°、90.07°、89.88°，也接近独立相位的基准 90°。若前三步已经产生噪声，上轮步骤仍可能正确。",
+     "conf": "66"
+    },
+    "GPT-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "morph",
+      "dct",
+      "phase"
+     ],
+     "cross_evidence": "在图像内部统计灰度为 255、八邻域都低于 255 的孤立亮点，A、B、C 分别有 263、249、218 个。对应的孤立暗点分别有 246、225、204 个。半径至少为 1 时，膨胀产生的 255 必然延伸到相邻像素，腐蚀产生的 0 也一样。开运算以膨胀结束，闭运算以腐蚀结束，因此三幅图各自都排除了 morph 的全部四种模式。",
+     "conf": "70"
+    },
+    "GPT-3": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "mulmod",
+      "xor",
+      "quant"
+     ],
+     "cross_evidence": "把每个坐标的 A、B、C 灰度合成一个三元组，65536 个坐标共有 65410 种三元组，且没有一个坐标在三图中同时为零。若 \\(f_3\\) 是三图共用的最近邻几何采样，它就没有在任何位置越界补零，重复采样至多占 126 个额外位置。这约束了带裁剪或明显重复采样的 affine、swirl，仍容许 cat 或 block 作用于已经打散的输入。",
+     "conf": "74"
+    },
+    "GPT-4": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "A、B、C 在全部非零环面位移上的最大绝对自相关，从 0.01587、0.01742、0.01507 变为 0.01633、0.02049、0.01573。B 的峰值略高，三图峰值出现在不同位移。4×4 格内的平均绝对邻接灰度差从 85.30、85.12、85.01 变为 85.60、85.43、85.65，仍接近独立均匀灰度的期望 85.33。cat 精确保留前一项，所有允许块长的 block 精确保留后一项，两项观测都没有指向具体的置换参数。",
+     "conf": "65"
+    },
+    "GPT-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "每图有 65280 对水平邻居。低四位相同的邻对数，A、B、C 分别为 4168、4083、4073，独立均匀基准为 4080。八位全相同的邻对数分别为 281、239、258，基准为 255。任意 xor 掩码都精确保留这两项计数。三图用满 256 级，排除了偶数乘数，而奇数乘数加任意偏移在模 16 和模 256 下都是置换，也精确保留这两项计数。若 \\(f_3\\) 属于这两类，它的输入就已经具备相同的邻接特征。",
+     "conf": "68"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma"
+   ],
+   "prev_king": "Gemini-1",
+   "outcome": "retract",
+   "retracted_k": 4,
+   "king": null
+  },
+  {
+   "round": 3,
+   "k": 4,
+   "tally": {
+    "Claude-1": 1,
+    "Claude-2": 0,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "Gemini-1": 5,
+    "Gemini-2": 2,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0,
+    "GPT-1": 0,
+    "GPT-2": 3,
+    "GPT-3": 0,
+    "GPT-4": 3,
+    "GPT-5": 1
+   },
+   "cross": {
+    "Claude-1": 1,
+    "Claude-2": 0,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "Gemini-1": 4,
+    "Gemini-2": 1,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0,
+    "GPT-1": 0,
+    "GPT-2": 0,
+    "GPT-3": 0,
+    "GPT-4": 1,
+    "GPT-5": 1
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "Claude-1": {
+     "to": "Gemini-1",
+     "second": "Claude-1",
+     "retract": null
+    },
+    "Claude-2": {
+     "to": "Gemini-2",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Claude-3": {
+     "to": "Gemini-1",
+     "second": "GPT-3",
+     "retract": null
+    },
+    "Claude-4": {
+     "to": "Gemini-1",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "Claude-5": {
+     "to": "Gemini-1",
+     "second": "Gemini-4",
+     "retract": null
+    },
+    "Gemini-1": {
+     "to": "Gemini-1",
+     "second": "Claude-1",
+     "retract": null
+    },
+    "Gemini-2": {
+     "to": "Gemini-2",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "Gemini-3": {
+     "to": "Claude-1",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Gemini-4": {
+     "to": "GPT-5",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "Gemini-5": {
+     "to": "GPT-4",
+     "second": "Claude-4",
+     "retract": null
+    },
+    "GPT-1": {
+     "to": "GPT-2",
+     "second": "GPT-4",
+     "retract": null
+    },
+    "GPT-2": {
+     "to": "GPT-2",
+     "second": "GPT-4",
+     "retract": null
+    },
+    "GPT-3": {
+     "to": "GPT-4",
+     "second": "GPT-2",
+     "retract": null
+    },
+    "GPT-4": {
+     "to": "GPT-2",
+     "second": "GPT-4",
+     "retract": null
+    },
+    "GPT-5": {
+     "to": "GPT-4",
+     "second": "GPT-2",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "affine",
+      "swirl",
+      "xor",
+      "mulmod",
+      "phase"
+     ],
+     "cross_evidence": "三图的所有指纹（直方图、位平面、FFT 分布、DCT 分布、边界跳变比）三者一致，说明这些特征由管线本身决定，而不是来自原图内容。像素相关、同位置相等比例（0.004≈1/256）和值=0 位置的 Jaccard 在三对之间都约为 0，说明没有“全局固定的位置掩模”或“只依赖位置的加性噪声”，也排除了 phase 替换模式那类与内容无关、输出相同的步骤。三连碰撞检验在 A、B、C 上一致地为 0 命中，样本合计约 370，不是某一张图偶然失败。四个角的均值 121–139 在三图间不一致，只是噪声波动，不支持“越界补 0”的 affine/swirl。",
+     "conf": "30"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "diffuse",
+      "gamma",
+      "phase",
+      "quant"
+     ],
+     "cross_evidence": "关键在于“同一管线、不同原图”。如果最后一步是 phase 替换模式（输出只取决于幅度谱）或任何“与内容无关的覆盖”，三图之间应当出现可见的相关，但三对的相关系数都在 ±0.007 以内。如果是 block 或 cat，三图应当一致地失去局部结构，实测正是如此：A/B/C 的块均值标准差都贴着 74/b。FFT 的能量分布在三图间几乎完全相同（(64,128] 段为 0.589/0.589/0.592），这是白噪声的谱，而不是三张不同原图各自的谱，说明此前已有 diffuse 级别的白化。",
+     "conf": "25"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "xor",
+      "mulmod",
+      "block",
+      "gamma",
+      "histeq",
+      "phase"
+     ],
+     "cross_evidence": "A、B、C 的单图统计几乎完全相同，而三图之间互不相关，这正是“内容相关的扩散 + 相同 S 盒”的特征：S 盒相同保证统计相同，内容不同保证逐像素不同。首像素 186/189/145 和末像素 245/90/112 在三图间各不相同，与“iv 相同、内容不同”一致；如果是 pass=2，末尾也会被反向扫描搅乱，所以首尾都不能用来区分 pass。三图的前后 1024 像素在 1–300 的滞后范围内都没有周期，说明原图开头不是常数区（否则 pass=1 会出现 S 盒的循环周期），因此这条证据也无法区分 pass。",
+     "conf": "12"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "diffuse",
+      "affine",
+      "xor",
+      "mulmod",
+      "swirl",
+      "gamma"
+     ],
+     "cross_evidence": "三图的四个方向相关（水平、垂直、对角）全都是 |r| ≤ 0.01，而且没有哪张图在某个方向上系统性地偏高，排除了“只在某一方向打散”的 block 或剪切。三图的直方图 L1 两两距离（0.065–0.068）与两张独立均匀样本的期望一致，说明直方图本身是被统一拉平的（前面有 diffuse），f4 没有改变直方图。三图在同一检验下同为 0 命中，因此结论不依赖某张原图的特殊内容。",
+     "conf": "28"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "gamma",
+      "diffuse",
+      "cat",
+      "block",
+      "histeq",
+      "phase"
+     ],
+     "cross_evidence": "逐点算子对三图施加的是同一张查找表。如果最后一步是逐点的非均匀映射，三图的直方图应该出现相同的“形状指纹”（相同位置的峰或空档），但三图的直方图都与均匀分布无法区分，彼此的 L1 差异也只是抽样噪声。这只能说明那张表是置换，不能区分 xor 和 mulmod。三图的偶数值占比都是 0.500，最低位平面的相邻一致率都是 0.50，与“b 为奇数时最低位整体翻转”的 mulmod 相容，也与 xor 相容，所以无法进一步区分。",
+     "conf": "8"
+    },
+    "Gemini-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "phase",
+      "swirl"
+     ],
+     "cross_evidence": "三图一致地呈现精确 256 级均匀直方图、超额峰度≈-1.200、白谱、0/255 无截断（243–271）以及光栅/竖向 2/3/4-gram 全零超额，既共同排除所有滤波/低通/降级/高斯化算子（conv、median、morph、lowpass、dct、gamma、quant、histeq、phase），也共同排除末步为单遍 diffuse(pass=1) 或恒等 S 盒 diffuse(pass=2, seed=0)。三图之间像素相关 -0.007/+0.004/-0.004、同位置相等 0.004、值=0 Jaccard 0.000–0.004、FFT 相位余弦均值 -0.0059/+0.0006/-0.0036，排除了共享相位模板的 phase(mode=1) 与共享零边界的 affine，与“前序扩散 + 末步 cat 置乱”完全自洽。",
+     "conf": "36"
+    },
+    "Gemini-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "morph"
+     ],
+     "cross_evidence": "三图联合三元组唯一数高达 65415/65536 且全零三元组数为 0，是一条无法从单图获得的跨图强约束，直接排除了所有三图共用重采样网格的非双射几何算子（swirl、一般 affine）；同时三图各自孤立 0/255 均约 235–261 个、4×4 块内 MAD 与块内 2/3-gram 均同步落于独立均匀基线、全滞后二维自相关峰值出现在互不相关的位移，表明三图在 f4 之前已被独立白化，末步仅可能为严格像素双射，其中 cat 既不违背任何跨图统计，又独具单参数与打散前序扩散 n-gram 的优势。",
+     "conf": "40"
+    },
+    "Gemini-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "block",
+      "phase",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图一致地呈现最高字节熵（zlib 均 65562 字节）、全位平面 0.50 平衡、各位平面二维自相关无峰与 0/255 无截断，排除了任何会降低熵值或产生高斯截断的频域/滤波末步。跨图比较中，A⊕B、A⊕C、B⊕C 的直方图 χ² 分别为 269.71、264.05、237.30，水平相邻相关仅 +0.0096/-0.0004/-0.0014，三图各位平面同位置相关均在 ±0.0099 以内；需要指出的是，若 f4=xor(m)，则 A⊕B 恰好消去公共掩码 m 等于前一步输入之异或，当前 A⊕B 的完全均匀无相关证明 f4 的输入本身已在前序扩散中实现独立白化，与“前序扩散 + 末步 xor”逻辑自洽。",
+     "conf": "22"
+    },
+    "Gemini-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "三图一致展现满 256 级、间隔 1/1/1、偶数值占比≈0.500、模 4 均衡与均匀直方图非均匀度（0.058/0.062/0.060），三重印证排除了所有多对一逐点算子。跨图层面，三图直方图两两 L1 距离为 0.065/0.067/0.068（贴合独立均匀抽样理论基准 0.070）、直方图相关仅 -0.036 至 +0.073、且模 256 像素差 (A-B) mod 256、(A-C) mod 256、(B-C) mod 256 的直方图 χ² 为 260.89/308.00/286.07 且空间相关在 ±0.0062 内；因 mulmod(k,b) 下 (A-B) mod 256 = k·(x_A - x_B) mod 256 消去了偏移 b 且保留差值多重集，三图模差完全均匀无相关表明 f4 之前三图已各自独立白化，排除了 mulmod 直接作用于未扩散原图的假设。",
+     "conf": "20"
+    },
+    "Gemini-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "affine",
+      "swirl",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "conv"
+     ],
+     "cross_evidence": "三图在 256 个子块均值离散度（4.60–4.79）、四角无偏置均值（121–139）及 4×4 内部平均绝对差（85.01–85.30）上高度一致，排除了局部平滑与带边界失真的几何变换；同时，b=4..64 块边界跳变比在三图中的微小起伏方向互不相同（如 b=64 处 A=1.036、B=0.966、C=1.014），跨图全平移二维互相关最大绝对值仅 0.0155–0.0178、值=0 Jaccard 仅 0.000–0.004，说明不存在三图共享的块边界阶跃或零值模板，验证了若 f4 为 block，则其输入必已由前序扩散完全白化。",
+     "conf": "18"
+    },
+    "GPT-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "当前 A、B、C 的行内三像素窗口分别有 122、124、132 对重复，独立均匀基准为 126。再对每个非零环面位移统计平移前后灰度相同的坐标数，三图的最大值分别为 320、321、327，出现在不同位移。cat 只会重排这些位移，三个峰值本身无法确定 \\(k\\)。",
+     "conf": "8"
+    },
+    "GPT-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "phase",
+      "quant"
+     ],
+     "cross_evidence": "在两图同位置左像素相等的邻对中，右像素也相等的次数，A–B、A–C、B–C 分别为 5/257、1/252、3/267。水平合计 9 次，独立均匀基准约为 3 次，纵向实测合计也是 3 次。这个方向差异给沿行反馈提供了一点线索，但次数很少，无法据此认定遍数或种子。",
+     "conf": "4"
+    },
+    "GPT-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "找出末两值为 \\((118,168)\\) 的行内三像素窗口。A、B、C 的首像素分别出现 2、7、4 种灰度，合计 13 种，互不重合。若末步是双遍 diffuse，固定这两个输出后，中间位置的输入灰度与窗口首像素一一对应。因此可以排除“\\(L\\le12\\) 的 quant 直接接双遍 diffuse”，对任何种子都成立。灰度更丰富的输入接双遍扩散仍然可能。",
+     "conf": "14"
+    },
+    "GPT-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "分别统计不跨行的四像素窗口，再合并三图并允许跨图配对，当前共 3 对完全相同，独立均匀期望为 4.40 对。纵向单图重复数分别为 0、0、1，合并后为 2 对。两个方向目前都没有显示重复过多，因此下一轮若只有水平方向明显上升，会比两个方向同步波动更支持扫描行假设。",
+     "conf": "5"
+    },
+    "GPT-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "block",
+      "quant",
+      "affine",
+      "phase"
+     ],
+     "cross_evidence": "每图有 49152 个格内水平邻对。记有序灰度对 \\((a,b)\\) 出现 \\(n_{ab}\\) 次，按 \\(\\sum_{a,b}\\binom{n_{ab}}2\\) 计重复数，A、B、C 分别为 18418、18421、18472，落在独立均匀基准 18431.625 的两侧。若下一轮三图仍接近这个基准，这项统计就没有给 \\(k=5\\) 增添支持。",
+     "conf": "8"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma"
+   ],
+   "prev_king": "Gemini-1",
+   "outcome": "step",
+   "king": "Gemini-1",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "cat",
+    "p": {
+     "k": 5
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "cat",
+    "p": {
+     "k": 5
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65283
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65268
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65247
+     }
+    }
+   },
+   "king_changed": false,
+   "new_cand": [
+    "diffuse",
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase"
+   ]
+  },
+  {
+   "round": 4,
+   "k": 3,
+   "tally": {
+    "Claude-1": 1,
+    "Claude-2": 3,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 1,
+    "Gemini-1": 7,
+    "Gemini-2": 0,
+    "Gemini-3": 2,
+    "Gemini-4": 1
+   },
+   "cross": {
+    "Claude-1": 0,
+    "Claude-2": 3,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 1,
+    "Gemini-1": 5,
+    "Gemini-2": 0,
+    "Gemini-3": 1,
+    "Gemini-4": 1
+   },
+   "abstain": [],
+   "retract_yes": 6,
+   "votes": {
+    "Claude-1": {
+     "to": "Claude-1",
+     "second": "Gemini-4",
+     "retract": "反对"
+    },
+    "Claude-2": {
+     "to": "Gemini-4",
+     "second": "Claude-2",
+     "retract": "反对"
+    },
+    "Claude-3": {
+     "to": "Gemini-1",
+     "second": "Claude-3",
+     "retract": "反对"
+    },
+    "Claude-4": {
+     "to": "Gemini-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Claude-5": {
+     "to": "Gemini-1",
+     "second": "Claude-5",
+     "retract": "反对"
+    },
+    "Gemini-1": {
+     "to": "Gemini-1",
+     "second": "Claude-2",
+     "retract": "反对"
+    },
+    "Gemini-2": {
+     "to": "Gemini-1",
+     "second": "Gemini-2",
+     "retract": "反对"
+    },
+    "Gemini-3": {
+     "to": "Gemini-3",
+     "second": "Claude-5",
+     "retract": "反对"
+    },
+    "Gemini-4": {
+     "to": "Claude-2",
+     "second": "Gemini-4",
+     "retract": "反对"
+    },
+    "Gemini-5": {
+     "to": "Claude-5",
+     "second": "Gemini-4",
+     "retract": "反对"
+    },
+    "GPT-1": {
+     "to": "Gemini-1",
+     "second": "Claude-2",
+     "retract": "赞成"
+    },
+    "GPT-2": {
+     "to": "Claude-2",
+     "second": null,
+     "retract": "赞成"
+    },
+    "GPT-3": {
+     "to": "Gemini-1",
+     "second": null,
+     "retract": "赞成"
+    },
+    "GPT-4": {
+     "to": "Gemini-1",
+     "second": null,
+     "retract": "赞成"
+    },
+    "GPT-5": {
+     "to": "Claude-2",
+     "second": null,
+     "retract": "赞成"
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "phase",
+      "affine",
+      "swirl"
+     ],
+     "cross_evidence": "三图的所有统计量几乎一模一样（均值 127.4–128.0、标准差 73.7–74.0、非均匀度、FFT 分布），而三图之间像素相关 ≈0、同位置相等 0.004≈1/256、值为 0 的位置 Jaccard≈0。若 f3 是几何或点运算，三张不同原图的结构差异会在统计量上露出来（不同直方图、不同相关）；三图被“抹平”成同一种噪声，只能来自一个把内容整体混合的全局双射，这正是 diffuse。",
+     "conf": "55"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "phase",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "histeq",
+      "quant"
+     ],
+     "cross_evidence": "三张图的联合直方图、XOR 差直方图、0/255 计数在同一水平上一致，若 f3 是依赖内容的多对一运算（histeq、quant、median 等），不同原图会给出不同的空缺级或尖峰，三图不会这么齐；三图首 16 个像素、末 8 个像素彼此毫无相同，说明连序列两端（diffuse 初值 iv 直接参与的位置）也被内容混合过，符合两遍扫描。",
+     "conf": "50"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "xor",
+      "mulmod",
+      "lowpass"
+     ],
+     "cross_evidence": "三图四角均值各不相同（A 左下 116、C 左上 135），但都在白噪声 16×16 区均值的波动范围内（σ≈74/16≈4.6，偏差 2 个 σ 左右），且三图之间没有一致的角落偏差——若是 affine/swirl 的补 0 角，三图会在同样的角同时偏暗。三图值=0 位置互不重合（Jaccard 0–0.004），也排除了“几何变换在固定位置补 0”的假设。",
+     "conf": "50"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "block",
+      "cat",
+      "phase",
+      "swirl"
+     ],
+     "cross_evidence": "若 f3 是点运算，三图共用同一张查找表，则三图的值直方图应保留各自原图的形状差异（三张不同原图），但三图直方图两两 L1 距离只有 0.065–0.068，正好是两份独立均匀样本的抽样距离，说明三图都被推到了同一个均匀分布，这不是共用一张查找表能做到的。三图同位置相等率 0.004≈1/256，也说明 f3 输出与原图内容之间没有逐位置的固定映射。",
+     "conf": "45"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "phase",
+      "affine",
+      "swirl",
+      "mulmod",
+      "dct"
+     ],
+     "cross_evidence": "三图频带能量分布逐项相差不到 0.005，DCT 各频带系数相差不到 3，三张内容不同的原图被拉成了同一张平坦频谱，说明 f3 是与内容无关、彻底混合的全局变换；若 f3 是 phase，三图的幅度谱会各自保留原图差异，不会如此一致。",
+     "conf": "45"
+    },
+    "Gemini-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图一致地呈现满 256 级均匀分布、白谱（>128 半径能量 0.211–0.215、DCT u+v=1..14 均值 57.3–61.7）以及无超额的 glcm_r1_chi2 与 2g_r2，共同排除所有滤波/降级/相位算子以及 pass=1 或 seed=0 的 diffuse；三图之间像素相关 -0.007/+0.004/-0.004、同位置相等 0.004、值=0 Jaccard 0.000–0.004，说明 f3 对三张不同输入仍输出统计独立的白噪声，与双遍内容相关扩散完全一致。",
+     "conf": "46"
+    },
+    "Gemini-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "mulmod",
+      "xor",
+      "phase"
+     ],
+     "cross_evidence": "三图全滞后二维自相关均无峰、直方图 L1 距离 0.065–0.068、四角均值 116–135 无共同暗角，共同排除任何非双射几何采样（swirl、一般 affine）与低通/平滑算子；同时三图首像素（186/189/145）与末像素（18/51/30）各异、跨图像素相关在 ±0.007 内，且跨图同位置左等推右等在水平方向仅 1/258、2/253、0/265（合计 3 次，等于随机期望），排除了单遍扩散在共享明文背景下的跨图同步现象，支持 f3 采用双遍 diffuse。",
+     "conf": "42"
+    },
+    "Gemini-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "mulmod",
+      "xor",
+      "cat",
+      "block",
+      "phase",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图一致地维持极限不可压缩性（zlib 均 65562 字节）、全位平面 0.50 平衡、0/255 无截断及模 256 相邻差均匀分布，说明三张不同原图在 f3 输出端仍被同一类强雪崩扩散完全白化；三图之间像素相关≈0、同位置相等 0.004、值=0 Jaccard 0.000–0.004，不存在固定掩码或共享相位谱，进一步将 f3 锁定为内容相关的双遍像素扩散。",
+     "conf": "45"
+    },
+    "Gemini-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "mulmod",
+      "xor",
+      "cat",
+      "block",
+      "gamma",
+      "quant",
+      "histeq"
+     ],
+     "cross_evidence": "三图一致展现满 256 级、偶数值占比≈0.500、0/255 计数均在 243–271 内、直方图非均匀度 0.058–0.062，且三图两两直方图 L1 距离 0.065–0.068 紧贴独立均匀基准 0.070、三图同位置全等比例 0.000。三图高度一致的均匀化与彼此独立性说明核心白化层仍尚未剥离，正需在当前 cat.inv(5) 之上执行默认双遍 diffuse.inv 以检验真伪。",
+     "conf": "40"
+    },
+    "Gemini-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "block",
+      "cat",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图在列边界跳变比上起伏方向互不一致（例如 b=64 处 A=0.970、B=1.009、C=1.032），四角均值各异无共同模板，且三图 4×4 格内 2-gram 碰撞、光栅 2/3-gram 与行内 4-gram（0/2/0）无一出现跨图一致的方向性抬升；跨图像素相关 -0.007/+0.004/-0.004、同位置相等 0.004、值=0 Jaccard 0.000–0.004 均与原图一致。三张图同步缺乏正向证据，支持撤回 f4 = cat {\"k\":5}。",
+     "conf": "55"
+    },
+    "GPT-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "按不跨边界的相同口径，A、B、C 的行内重复对数从 122、124、132 变为 127、122、134，分别变化 +5、−2、+2。列内则从 110、118、119 变为 116、141、115，变化最大的是 B 的列向。每图每方向的独立均匀期望为 126.01 对。",
+     "conf": "65"
+    },
+    "GPT-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "A–B、A–C、B–C 的同位置灰度相等数仍为 258、254、268，共同置换必然保留这三项。相等位置是否相邻则会改变：横向连续两点均相等的次数从 5、1、3 变为 1、2、0，合计从 9 降至 3；纵向合计从 3 降至 2。只有 A–C 的横向计数上升了 1 次。",
+     "conf": "68"
+    },
+    "GPT-3": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "在本轮行内三像素窗口中，固定后两值为 \\((56,139)\\)，A、B、C 的首像素分别出现 9、1、2 种灰度，合计 12 种，互不重合。若保留当前 \\(f_4\\) 并假设 \\(f_3\\) 是双遍 diffuse，固定 \\(y_i,y_{i+1}\\) 后有 \\(x_i=C\\oplus S^{-1}(y_{i-1})\\)，其中 \\(C\\) 对三图相同。因此 \\(f_2\\) 的输出至少有 12 种灰度，可以排除 \\(L\\le11\\) 的 quant 直接接双遍扩散。这个下界对任何种子都成立，无法单独确定猫映射的指数。",
+     "conf": "76"
+    },
+    "GPT-4": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "共统计 194304 个不跨行的横向窗口。A、B、C 各自内部贡献 0、2、0 对重复，A–B、A–C、B–C 跨图分别贡献 0、1、2 对。新增重复没有表现为多张图共同恢复行向纹理。若前序图原已充分打散，\\(k=5\\) 仍有可能。",
+     "conf": "68"
+    },
+    "GPT-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "block",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "每图统计 49152 个格内水平邻对。A 的重复数从 18418 降至 18316，B 从 18421 降至 18420，C 从 18472 降至 18466，均接近独立均匀期望 18431.625 对。纵向分别为 18164、18656、18455，A 偏低而 B 偏高，也没有出现三图共有的方向性。",
+     "conf": "71"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "diffuse",
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase"
+   ],
+   "prev_king": "Gemini-1",
+   "outcome": "step",
+   "king": "Gemini-1",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65291
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65251
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65284
+     }
+    }
+   },
+   "king_changed": false,
+   "new_cand": [
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma",
+    "conv"
+   ]
+  },
+  {
+   "round": 5,
+   "k": 2,
+   "tally": {
+    "Claude-1": 9,
+    "Claude-3": 2,
+    "Claude-4": 1,
+    "Claude-5": 3
+   },
+   "cross": {
+    "Claude-1": 7,
+    "Claude-3": 1,
+    "Claude-4": 0,
+    "Claude-5": 2
+   },
+   "abstain": [],
+   "retract_yes": 12,
+   "votes": {
+    "Claude-1": {
+     "to": "Claude-3",
+     "second": "Claude-5",
+     "retract": "反对"
+    },
+    "Claude-2": {
+     "to": "Claude-4",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "Claude-3": {
+     "to": "Claude-5",
+     "second": "Claude-1",
+     "retract": "反对"
+    },
+    "Claude-4": {
+     "to": "Claude-1",
+     "second": "Claude-4",
+     "retract": "反对"
+    },
+    "Claude-5": {
+     "to": "Claude-1",
+     "second": "Claude-5",
+     "retract": "赞成"
+    },
+    "Gemini-1": {
+     "to": "Claude-1",
+     "second": "Claude-5",
+     "retract": "赞成"
+    },
+    "Gemini-2": {
+     "to": "Claude-1",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "Gemini-3": {
+     "to": "Claude-5",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "Gemini-4": {
+     "to": "Claude-5",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "Gemini-5": {
+     "to": "Claude-3",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "GPT-1": {
+     "to": "Claude-1",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "GPT-2": {
+     "to": "Claude-1",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "GPT-3": {
+     "to": "Claude-1",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "GPT-4": {
+     "to": "Claude-1",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "GPT-5": {
+     "to": "Claude-1",
+     "second": "Claude-4",
+     "retract": "赞成"
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "block",
+      "cat",
+      "phase",
+      "gamma",
+      "affine"
+     ],
+     "cross_evidence": "三图之间像素相关约 0、同位置相等比例 0.003–0.004（≈1/256）、XOR 差图直方图也平，说明三图的当前值没有共同的固定成分（若 f2 是固定的块置换或 cat 作用在有结构的图上，三图会在同样位置共享图形边界，表现为四角均值或行列均值的同步偏移，实际上 A/B/C 四角均值 132/125/129/124、132/130/130/133、127/132/132/128 互不同步）。三图的指纹在所有项上一致地呈现“满熵噪声”，与原图内容无关，这只有链式扩散才能做到；而逐点或几何类 f2 会让三张不同原图在直方图形状或相关性上出现差异，现在没有。",
+     "conf": "40"
+    },
+    "Claude-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "phase",
+      "quant"
+     ],
+     "cross_evidence": "若 f3 的参数正确，而 f2、f1 里只有一步是扩散，那么反解后的三张图至少会在某种顺序下（光栅、块内或 cat 轨道）显出与原图内容有关、因图而异的结构，三图的指纹应开始分化。实际上 A、B、C 的每一项指纹仍然互相吻合到噪声精度（均值 127.2/127.4/127.2，标准差 73.9/73.8/73.9，高频能量 0.212/0.217/0.213），三图两两 XOR 也是平直方图。三图仍一致地处在“完全随机”状态，这正是错误扩散逆的典型表现。",
+     "conf": "25"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "block",
+      "cat",
+      "xor",
+      "mulmod",
+      "swirl",
+      "affine",
+      "gamma"
+     ],
+     "cross_evidence": "三图值=0 的位置 Jaccard 只有 0.000–0.002，说明三图的零值像素在不同位置，没有几何算子越界补 0 留下的公共黑边或黑角；四角 16×16 均值在三图间各不相同且都接近 128，也排除了公共的空白区域。三图在同一管线下呈现相同的满熵状态、却又在逐像素上互不相关，这一组合只能由与内容耦合的链式扩散产生。",
+     "conf": "35"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "gamma",
+      "phase",
+      "conv"
+     ],
+     "cross_evidence": "三图的首像素分别是 141 / 179 / 56，末像素 46 / 191 / 88，彼此无关；三图两两的“首个不等位置”都是 0。若是单遍扩散且三张原图开头的像素恰好相同（如都有黑边），三图的前缀会相同，这里没有，说明原图首像素不同或者经过了双遍扩散，这一点对单遍略为不利，是我置信度不高的原因。但三图在其余指纹上完全一致，支持“f2 是扩散类算子”这一大方向。",
+     "conf": "15"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "lowpass"
+     ],
+     "cross_evidence": "三张原图内容不同，它们的直方图本应不同；现在三图直方图 L1 距离只有 0.064–0.073，正是两组独立 65536 样本均匀分布之间的抽样距离，说明三图的直方图都已被完全压平，原图差异全部被抹去。逐点或几何算子不可能让三张不同图的直方图同时变成均匀，只有扩散能。三图同位置相等比例 0.003–0.004 ≈1/256，也表明没有任何位置被几何映射固定为公共值。",
+     "conf": "35"
+    },
+    "Gemini-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图一致维持同一均匀白噪声分布（均值 127.2–127.4、std 73.8–73.9、χ²=225.6–253.4、超额峰度均≈-1.201、FFT 与 DCT 剖面近乎重合），而三图两两之间依旧完全统计独立（像素相关 +0.001/+0.002/0.000、直方图 L1 距离 0.064–0.073、同位置相等 0.003–0.004、值=0 Jaccard 0.000–0.002、FFT 相位余弦均值 -0.0039/+0.0077/-0.0003）。若唯一扩散层已被正确剥离，三张不同原图必然在直方图、频谱或相关性上立刻分化，三图同步毫无起色直接证伪了 f3 的反解。",
+     "conf": "90"
+    },
+    "Gemini-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "affine",
+      "swirl",
+      "mulmod",
+      "xor",
+      "morph"
+     ],
+     "cross_evidence": "三图联合三元组唯一数 65404/65536（理论独立期望 65408.3）且全零数为 0，排除了 f2 为带重采样或补零的共享几何网格；三图两两全滞后二维互相关最大绝对值仅 0.01647/0.01676/0.01952，三图各自全滞后自相关无峰且孤立极值均约 200–270 个。三张不同原图在撤除默认双遍 diffuse 后无一显现空间结构，强力支持撤回上一步 f3。",
+     "conf": "91"
+    },
+    "Gemini-3": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "phase",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图在不可压缩性（zlib 均 65562 字节）、全 8 位平面二维自相关上界（≤0.0200）及模 256 相邻差均匀度上高度一致；同时跨图像素差 (A-B) mod 256 的 χ² 为 294.01/296.10/232.18，跨图异或 A⊕B 的 χ² 为 249.90/218.87/250.30，跨图相位余弦均值 E[cos Δφ] 为 -0.0039/+0.0077/-0.0003。三张异源图像既无单图熵降又无任何跨图关联，证明上轮操作仅是把伪随机图二次扩散成了另一份伪随机图。",
+     "conf": "89"
+    },
+    "Gemini-4": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "mulmod",
+      "xor",
+      "block",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq"
+     ],
+     "cross_evidence": "三图一致维持满 256 级、偶数值占比≈0.500、0/255 计数 209–286 无饱和堆积，且两两直方图 L1 距离 0.069/0.073/0.064 紧贴独立均匀抽样理论值 0.070，同位置相等比例 0.003–0.004、三图全等比例 0.000。三张不同原图在撤掉默认双遍 diffuse 后未显露任何各自直方图个性，直接证实 f3 未击中真实扩散层。",
+     "conf": "88"
+    },
+    "Gemini-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "block",
+      "cat",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图在空间平稳性（四角均值均 124–133、邻接 MAD 均约 85.3、各尺度列边界跳变比均紧贴 1.00）上完全趋同，而微小涨落方向在 A、B、C 间互不一致（如 b=32 时 A=0.995、B=0.994、C=1.003），跨图像素相关 0.000–0.002、值=0 位置 Jaccard 0.000–0.002、跨图二维互相关最大绝对值仅 0.0165–0.0195。三张不同原图同步保持无结构白噪声，明确要求先撤回 f3。",
+     "conf": "92"
+    },
+    "GPT-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "phase",
+      "histeq",
+      "quant"
+     ],
+     "cross_evidence": "A、B、C 的行内三像素窗口重复对数从 127、122、134 变为 110、125、125，当前列内为 130、127、128，独立均匀期望为每图每方向 126.01 对。三图还都用满 256 级，因此若 \\(f_2\\) 是 histeq，其单调查找表必须逐级恒等。A 有 209 个零像素、16742 个灰度不超过 64 的像素，按题给公式，64 会映到 65。这一矛盾排除了三图共用的 histeq。",
+     "conf": "75"
+    },
+    "GPT-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "phase",
+      "dct"
+     ],
+     "cross_evidence": "每图有 65280 个不跨行的水平邻对。允许在两图的任意位置配对，要求左右两个灰度分别相同，A–B、A–C、B–C 各有 65098、65015、64845 对，独立均匀期望为 65025 对。若只在相同坐标比较，则分别只有 0、0、1 次连续匹配。两种口径都没有显出三图共有的行向纹理。",
+     "conf": "75"
+    },
+    "GPT-3": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "conv",
+      "diffuse",
+      "cat",
+      "block",
+      "quant",
+      "mulmod",
+      "xor",
+      "histeq"
+     ],
+     "cross_evidence": "若 \\(f_2\\) 是高斯模糊 `conv(mode=0)`，单峰归一化核水平移动一格时，增加的权重之和等于中心权重 \\(w_0\\)，所以相邻输出在取整前最多相差 \\(255w_0\\)。所有允许的 \\(\\sigma\\ge0.5\\) 都满足 \\(w_0\\le(1+2e^{-2})^{-1}\\)，取整后灰度差至多为 201。A、B、C 的水平邻对却分别有 2998、2861、2884 对超过 201，最大差为 254、255、255。每张图都独立排除了高斯模糊作为 \\(f_2\\)。",
+     "conf": "78"
+    },
+    "GPT-4": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "对每个非零环面位移，统计平移前后灰度相等的位置数。A、B、C 各自的最大值从 320、321、327 变为 323、323、320，均不到全图的 0.5%。再看对齐的 4×4 小格内部，每图 98304 对水平和垂直邻居中，分别有 403、379、390 对灰度相等，独立均匀期望为 384 对。前一项在 cat 下保持，后一项在所有允许的 block 块长下保持，两项都没有指向具体的 \\(f_2\\) 参数。",
+     "conf": "73"
+    },
+    "GPT-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "block",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "affine",
+      "phase",
+      "gamma"
+     ],
+     "cross_evidence": "每图的对齐 4×4 格内共有 491520 对不同位置。A、B、C 中低四位相等的分别有 30697、30628、30748 对，期望为 30720 对。八位全等的分别有 1989、1911、2036 对，期望为 1920 对，C 多出 116 对，B 则少 9 对。所有允许块长的 block、任意 xor 和奇数乘数的 mulmod 都精确保留这两项计数。若 \\(f_2\\) 属于其中一类，这些差异在 \\(f_1\\) 的输出中就已存在，无法据此选定算子或参数。",
+     "conf": "74"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma",
+    "conv"
+   ],
+   "prev_king": "Gemini-1",
+   "outcome": "retract",
+   "retracted_k": 3,
+   "king": null
+  },
+  {
+   "round": 6,
+   "k": 3,
+   "tally": {
+    "Claude-1": 0,
+    "Claude-2": 10,
+    "Claude-3": 4,
+    "Claude-4": 1
+   },
+   "cross": {
+    "Claude-1": 0,
+    "Claude-2": 6,
+    "Claude-3": 3,
+    "Claude-4": 1
+   },
+   "abstain": [],
+   "retract_yes": 14,
+   "votes": {
+    "Claude-1": {
+     "to": "Claude-2",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "Claude-2": {
+     "to": "Claude-2",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "Claude-3": {
+     "to": "Claude-3",
+     "second": "Claude-2",
+     "retract": "反对"
+    },
+    "Claude-4": {
+     "to": "Claude-2",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Claude-5": {
+     "to": "Claude-2",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "Gemini-1": {
+     "to": "Claude-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Gemini-2": {
+     "to": "Claude-3",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "Gemini-3": {
+     "to": "Claude-3",
+     "second": "Claude-4",
+     "retract": "赞成"
+    },
+    "Gemini-4": {
+     "to": "Claude-4",
+     "second": "Claude-3",
+     "retract": "赞成"
+    },
+    "Gemini-5": {
+     "to": "Claude-2",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "GPT-1": {
+     "to": "Claude-2",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "GPT-2": {
+     "to": "Claude-2",
+     "second": null,
+     "retract": "赞成"
+    },
+    "GPT-3": {
+     "to": "Claude-2",
+     "second": "Claude-1",
+     "retract": "赞成"
+    },
+    "GPT-4": {
+     "to": "Claude-2",
+     "second": null,
+     "retract": "赞成"
+    },
+    "GPT-5": {
+     "to": "Claude-2",
+     "second": "Claude-1",
+     "retract": "赞成"
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "phase"
+     ],
+     "cross_evidence": "三图四角 16×16 均值是 116–135，0 值像素 243–270 个（均匀分布期望 256），没有任何一张出现角落黑区或成片 0 值，因此在三张不同内容的图上都排除了带旋转、缩放、越界补 0 的 affine/swirl。列边界跳变比在 b=4…64 上三图都落在 0.97–1.03，没有共同的块边界信号。如果 f3 是 block、而它的输入是 diffuse 的噪声输出，本来就不会有块边界信号，这与三图一致。三图两两同位置相等的比例都是 0.004≈1/256，0 值位置的 Jaccard 约 0，说明没有逐位置的共享结构（例如共同的叠加掩模），这与一个与内容无关、只搬位置的置换相符。限制是：置换作用在白噪声上，统计上不留痕迹，所以三图无法确认具体的种子。",
+     "conf": "18"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "block",
+      "cat",
+      "histeq",
+      "quant"
+     ],
+     "cross_evidence": "三张不同原图的直方图互相的 L1 距离只有 0.065–0.068，这正是三组独立均匀样本之间的抽样误差量级，说明三图共享同一个“抹平直方图”的机制，与原图内容无关；位平面 bit7…bit0 在三图中都是 0.50，最低位平面相邻一致率都是 0.50。如果 f3 是单纯的 LUT（例如 xor、mulmod），三张原图各自不同的直方图形状就会在三图里分别保留下来，这与观测矛盾，前提是 f2、f1 里没有更早的扩散。三图首个像素 186/189/145 各不相同，也与单遍扩散的 c[0]=S[x0 XOR 77] 一致（它依赖 x0）。这一提议的风险在于：如果扩散其实在 f2，那么任何 inv 都会得到复核数 0，但结果仍是噪声。所以若当选，下一轮必须看反解后的图里是否出现可见结构。",
+     "conf": "22"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq",
+      "phase",
+      "conv",
+      "lowpass"
+     ],
+     "cross_evidence": "三图的每个位平面占比都是 0.50。若 f3 是 xor m，而 f3 的输入某一位平面偏离 0.5，那么三图在同一位平面上都会显示相同方向的偏差，实测三图都没有偏差，这说明 f3 的输入已经是均匀噪声，xor 不会被统计识别。三图偶数占比 0.500/0.499/0.500，排除了偶数 k 的 mulmod（偶数 k 会让奇偶性集中、灰度级减半）。三图同位置相等率 0.004 和 1/256 的差别在抽样误差内，说明 f3 之后的处理与位置无关的共同偏置都不存在。我承认这一步在统计上不可辨认，选 xor 的另一个理由是它的代价最低：自逆，若错，下一轮撤回时不会扩大信息损失。",
+     "conf": "12"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "diffuse",
+      "gamma",
+      "block",
+      "cat",
+      "quant",
+      "histeq"
+     ],
+     "cross_evidence": "三图值=0 的像素数分别是 270/243/269，值=255 的是 251/271/271，都落在 256±16 的泊松范围内，没有某个固定灰度在三图里同时偏多或偏少。如果 f3 是一张非置换的查找表，某些输出值会在三图中同时缺失或同时翻倍，因此这一观测在三张图上独立排除了非置换的 gamma 和 quant，只留下置换型 LUT（mulmod/xor/置换 gamma）。三图像素相关都在 ±0.007 以内，排除了某个共同的空间结构。限制是：任何置换型 LUT 作用在均匀噪声上都无法区分，三图只能把范围缩小到“置换 LUT 或位置置换”，无法唯一定位 mulmod。",
+     "conf": "12"
+    },
+    "Claude-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "gamma"
+     ],
+     "cross_evidence": "三图在 cat 反解前后都是噪声（本轮三图的熵、相关、FFT 分布几乎一致：FFT (64,128] 环为 0.590/0.588/0.592），说明 cat 的反解在三张不同原图上都没有带出任何内容相关的结构。如果 cat 对了，而 f3 是一个逐点或几何算子，那么至少某一张图应该开始显露边缘或块结构。三图列边界跳变比都在 1±0.03，四角均值都在 116–135，同位置相等率都是 1/256，三图互相印证“仍处于扩散/加密层之下”。这意味着本轮在 f3 上的任何双射提议都同样无法检验，继续往前叠只会增加需要撤回的层数。",
+     "conf": "30"
+    },
+    "Gemini-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "cat",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图一致维持同一均匀白噪声特征（256 级满、非均匀度 0.058/0.062/0.060、0/255 计数 243–271、FFT >128 能量 0.211–0.215、8×8 DCT 均 57.3–61.7），而三图两两依旧统计独立（像素相关 -0.007/+0.004/-0.004、直方图 L1 距离 0.065–0.068、同位置相等 0.004、值=0 Jaccard 0.000–0.004）。三张不同原图无论仅撤 cat(5) 还是串联撤去默认双遍 diffuse，均未出现跨图一致的方向性抬升或单图分布分化，共同否定了 f4 = cat {\"k\":5}。",
+     "conf": "86"
+    },
+    "Gemini-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图联合三元组 (A,B,C) 唯一数仍为 65415/65536、全零三元组为 0，排除了非双射几何重采样；但跨图同位置“左像素相等时右像素也相等”的水平次数仅为 1/258、2/253、0/265（合计 3 次，恰好等于独立随机期望），三图 4×4 块内有序对与光栅 2/3/4-gram 亦同步保持纯随机。三图均未对 cat(5) 产生任何可复现的正向响应，强力支持撤回上一步 f4。",
+     "conf": "88"
+    },
+    "Gemini-3": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "block",
+      "cat",
+      "phase",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图一致停留在极限字节熵（zlib 均 65562 字节）、全位平面 0.50 平衡及 0/255 无截断（243–271），且三图两两像素相关仅 -0.007/+0.004/-0.004、同位置相等 0.004、值=0 Jaccard 0.000–0.004。三张异源图像在撤去 cat(5) 以及串联撤去默认 diffuse 后均零熵降、零跨图耦合，证明栈底的 cat(5) 未能还原出正确的扩散输入坐标序。",
+     "conf": "85"
+    },
+    "Gemini-4": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "diffuse",
+      "mulmod",
+      "xor",
+      "block",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq"
+     ],
+     "cross_evidence": "三图各自直方图维持均匀分布（χ²=222.16/250.88/234.77）且偶数值占比均≈0.500，两两直方图 L1 距离 0.065/0.067/0.068 紧贴独立均匀基准 0.070，三图同位置全等比例为 0.000。三张不同原图经 cat(5) 及其下方默认扩散连续检验后仍无任何分布分化，明确指示应彻底撤回 f4=cat(5)。",
+     "conf": "87"
+    },
+    "Gemini-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "block",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "cat",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图在列边界跳变比上的涨落方向互相矛盾（如 b=64 处 A=0.970、B=1.009、C=1.032），四角均值各异且无共同暗区，跨图同位置左等推右等水平合计仅 3 次（1/258、2/253、0/265，恰为随机基准），值=0 位置 Jaccard 0.000–0.004、像素相关≈0。三图同步缺乏支持 cat(5) 的任何跨图或方向证据，坚决主张撤回。",
+     "conf": "90"
+    },
+    "GPT-1": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "每图在对齐的 4×4 小格内有 36864 个完整的 2×2 窗口。三图各自都没有完全相同的窗口对，跨图只有 A–C、B–C 各 1 对，合计 2 对，独立均匀期望为 1.42 对。所有允许块长的 block、任意 xor 和奇数乘数的 mulmod 都精确保留这项计数，现图据此无法选定这些 \\(f_3\\) 的参数。",
+     "conf": "72"
+    },
+    "GPT-2": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "在两图同位置左像素相等时，右像素也相等的次数，A–B、A–C、B–C 分别为 1/258、2/253、0/265。合计从撤去猫映射前的 9 次降为 3 次，接近独立均匀基准。放宽到两图任意位置的水平邻对，给定左值相同，右值也相同的比例分别为 0.3928%、0.3899%、0.3917%，分列基准 0.3906% 两侧。",
+     "conf": "70"
+    },
+    "GPT-3": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "affine",
+      "swirl",
+      "block",
+      "xor",
+      "mulmod",
+      "phase"
+     ],
+     "cross_evidence": "A、B、C 分别有 270、243、269 个零像素，却没有共同零点。65536 个坐标上共有 65415 种灰度三元组。若 \\(f_3\\) 是三图共用的最近邻 affine，它就没有越界补零，且至少采到了 65415 个不同的源像素。令 \\(P\\) 为输出方格反采样到源图上的连续平行四边形，其宽、高均至多 256，面积为 \\(255^2/s^2\\)。被采到的单位像素方格都落在 \\(P\\) 横纵各向外扩 1 像素的范围内，故 \\(65415\\le255^2/s^2+1028\\)，同时 \\(255^2/s^2\\le256^2\\)。按参数步长，只剩 \\(s=1\\)。此时纵向跨度 \\(255(|\\sin\\theta|+|\\cos\\theta|)\\le256\\) 将整度角限制为 90° 的整倍数，横向跨度再要求 \\(h=0\\)，无越界则要求整数平移为零。这样，affine 只剩四种纯旋转，仍没有证据指向猫映射的指数 5。",
+     "conf": "73"
+    },
+    "GPT-4": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "当前不跨行的四像素窗口，A、B、C 各自有 0、2、0 对重复，跨图 A–B、A–C、B–C 分别有 0、1、2 对。横向合计 5 对，纵向合计 3 对，均接近独立均匀期望 4.40 对。另一次实际试验是第 5 轮观察已撤去默认双遍扩散的图，当时横向 4 对、纵向 5 对，也没有出现多张图共同的行向增幅。",
+     "conf": "73"
+    },
+    "GPT-5": {
+     "type": "撤回",
+     "valid": true,
+     "spec": null,
+     "focus": [
+      "cat",
+      "diffuse",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "A–B、A–C、B–C 在同一坐标低四位相等的次数分别为 4026、4077、4241，独立均匀期望为 4096。前两对偏低，后一对偏高。共用坐标置换、共用 xor 掩码及奇数乘数的 mulmod 都精确保留这三个计数。逐点变换还与 cat 交换，因此即使再猜一层逐点变换，也无法凭此确定两步的先后或确认指数 5。",
+     "conf": "70"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma",
+    "conv"
+   ],
+   "prev_king": "Gemini-1",
+   "outcome": "retract",
+   "retracted_k": 4,
+   "king": null
+  },
+  {
+   "round": 7,
+   "k": 4,
+   "tally": {
+    "Claude-1": 1,
+    "Claude-2": 0,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "Gemini-1": 3,
+    "Gemini-2": 1,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 2,
+    "GPT-1": 1,
+    "GPT-2": 0,
+    "GPT-3": 3,
+    "GPT-4": 1,
+    "GPT-5": 3
+   },
+   "cross": {
+    "Claude-1": 0,
+    "Claude-2": 0,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "Gemini-1": 2,
+    "Gemini-2": 0,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 1,
+    "GPT-1": 0,
+    "GPT-2": 0,
+    "GPT-3": 2,
+    "GPT-4": 0,
+    "GPT-5": 1
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "Claude-1": {
+     "to": "Claude-1",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Claude-2": {
+     "to": "Gemini-1",
+     "second": "Gemini-3",
+     "retract": null
+    },
+    "Claude-3": {
+     "to": "GPT-3",
+     "second": "Gemini-4",
+     "retract": null
+    },
+    "Claude-4": {
+     "to": "Gemini-5",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Claude-5": {
+     "to": "Gemini-1",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "Gemini-1": {
+     "to": "Gemini-1",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "Gemini-2": {
+     "to": "Gemini-2",
+     "second": "Claude-5",
+     "retract": null
+    },
+    "Gemini-3": {
+     "to": "GPT-3",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Gemini-4": {
+     "to": "GPT-5",
+     "second": "Claude-1",
+     "retract": null
+    },
+    "Gemini-5": {
+     "to": "Gemini-5",
+     "second": "Claude-4",
+     "retract": null
+    },
+    "GPT-1": {
+     "to": "GPT-5",
+     "second": "GPT-3",
+     "retract": null
+    },
+    "GPT-2": {
+     "to": "GPT-3",
+     "second": "Gemini-3",
+     "retract": null
+    },
+    "GPT-3": {
+     "to": "GPT-4",
+     "second": "Gemini-5",
+     "retract": null
+    },
+    "GPT-4": {
+     "to": "GPT-5",
+     "second": "GPT-4",
+     "retract": null
+    },
+    "GPT-5": {
+     "to": "GPT-1",
+     "second": "Gemini-3",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "block",
+      "cat",
+      "affine",
+      "phase",
+      "gamma"
+     ],
+     "cross_evidence": "三图之间像素相关在 ±0.007 内，同位置相等比例 0.004≈1/256，值=0 位置的 Jaccard ≈0，A⊕B、A−B mod 256 的直方图也都是均匀的（非均匀度 0.060–0.069）。如果 f4 是任何逐点或几何算子，作用在三张不同但都有结构的原图上，三图之间至少应保留一些共同的位置特征（例如几何算子会让同一个固定点、补 0 区域同位出现）；现在三图完全独立，说明 f4（或紧挨着它的一步）是依赖整幅图内容的链式扩散。三图四角均值 121–139 都在 128 附近，也排除了非 90° 仿射或漩涡的补 0 痕迹。",
+     "conf": "30"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "gamma",
+      "diffuse",
+      "block",
+      "cat",
+      "quant",
+      "histeq"
+     ],
+     "cross_evidence": "逐点双射是全局 256 项查找表，不会改变三图之间的独立性：若 f3 输出的三图已是独立噪声，A、B、C 经过同一张查找表后仍然两两独立。三图的偶数占比都是 0.500、位平面都是 0.50，说明这张表没有偏向任何比特，这与 xor（逐位翻转保持每个位平面占比）一致；同时 A⊕B 的直方图是均匀的（若 f4 是 xor，A⊕B = A'⊕B'，与掩码无关），与\"xor 之前已经是噪声\"自洽。三图在这一点上无一例外，不存在只有一张图满足的特征。",
+     "conf": "15"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "diffuse",
+      "gamma",
+      "cat",
+      "block",
+      "swirl",
+      "conv"
+     ],
+     "cross_evidence": "三图的直方图两两 L1 距离只有 0.065–0.068，同属\"均匀 + 泊松波动\"的量级；若 f4 是某个非置换查找表，三张不同原图的直方图会在同一批灰度级出现相同的空洞或尖峰，但三图都没有空级，最大最小计数也没有同位的异常，这排除了非双射的逐点算子。A−B mod 256 的直方图均匀（非均匀度 0.063），说明三图在 f4 之前已互相独立，所以 f4 只是加在独立噪声上的一层置换，与 mulmod 相容。",
+     "conf": "12"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "phase"
+     ],
+     "cross_evidence": "块置换对三图用的是同一个排列，若 f3 输出有任何空间结构（如扩散链在光栅方向上的局部依赖），三图会在同一批块边界上同时出现异常。b=64 的跳变比 A 1.036、B 0.966、C 1.014 方向不一致，b=32 也不一致，说明没有共同的块边界异常，即 f3 输出本身是无结构噪声；这一点在三图间一致。三图同位置相等比例 0.004 且在首/尾 16 行之间没有差别，也说明没有被固定在原位的块（种子 7 下块置换后保持不动的块，在三图上同样不会显出共同值）。",
+     "conf": "10"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "affine",
+      "p": {
+       "th": 90,
+       "s": 1,
+       "h": 0,
+       "tx": 0,
+       "ty": 0
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "affine",
+      "cat",
+      "block",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图的四角均值各不相同（A 右下 138、B 右下 121、C 右上 139），说明角落的值来自各自内容而不是共同的补 0 区，这在三图中一致地排除了带越界填充的几何算子。三图光栅序 lag 256（即垂直相邻）与 lag 1（水平相邻）的相关都接近 0，所以 f4 之前的扩散方向无法直接从当前图读出，只有执行 90° 逆旋转后在中间图上再看扩散链方向才能区分；三图会同时给出一致或不一致的答案，正好用来交叉检验。",
+     "conf": "8"
+    },
+    "Gemini-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "cat",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图一致地呈现满 256 级均匀分布、白谱、0/255 计数 243–271 无截断及全位平面 0.50 平衡，共同排除非双射逐点、滤波、低通、形态学与相位算子；跨图层面，像素相关仅 -0.007/+0.004/-0.004、同位置相等 0.004、值=0 Jaccard 0.000–0.004，说明无共享掩码或零边框，而同位置水平两连跨图相等在三对合计达 9 次（A–B 5、A–C 1、B–C 3）明显高于竖向 3 次及其他 10 个邻近滞后（0–4 次），给出偏向沿行单遍反馈的唯一跨图方向线索。",
+     "conf": "22"
+    },
+    "Gemini-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "affine",
+      "p": {
+       "th": 90,
+       "s": 1,
+       "h": 0,
+       "tx": 0,
+       "ty": 0
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "affine",
+      "block",
+      "cat",
+      "swirl",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "morph"
+     ],
+     "cross_evidence": "三图联合三元组唯一数高达 65415/65536 且全零三元组数为 0，结合四角 16×16 均值 121–139 与值=0 位置 Jaccard 0.000–0.004，在三张图上共同证明 f4 绝无越界补零与最近邻多对一采样，把仿射变换精确锁定在 90° 整倍纯旋转；同时三图全 65535 滞后二维自相关最大仅 0.0151–0.0174、跨图二维互相关最大仅 0.0155–0.0178，说明三图在末步纯旋转之前已被前序扩散彻底独立白化。",
+     "conf": "20"
+    },
+    "Gemini-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "block",
+      "cat",
+      "phase",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图一致地呈现最高字节熵（zlib 均 65562 字节）、全 8 位平面 0.50 平衡及全位平面二维自相关无峰，排除一切降熵或高斯截断算子；跨图层面，A⊕B、A⊕C、B⊕C 恰好抵消共同异或掩码 m 而等于 f4 输入两两异或，实测三对异或直方图 χ² 为 269.71/264.05/237.30、相邻相关仅 +0.0096/-0.0004/-0.0014、各位平面跨图相关均在 ±0.0099 内，说明 f4 输入在进入 xor 前已由前序扩散独立白化，且 xor 严格保持同位置相等关系，亦与原图水平两连跨图相等 9 次的微弱方向特征相容。",
+     "conf": "26"
+    },
+    "Gemini-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "block",
+      "cat"
+     ],
+     "cross_evidence": "三图一致呈现满 256 级、间隔 1/1/1、偶数值占比≈0.500、模 4 均衡与均匀非均匀度（0.058/0.062/0.060），三重印证排除所有非双射查找表；跨图比较中，两两直方图 L1 距离为 0.065/0.067/0.068（贴合独立均匀抽样理论基准 0.070），且模 256 画素差 (A-B) mod 256、(A-C) mod 256、(B-C) mod 256 满足 (y_A-y_B) ≡ k·(x_A-x_B) (mod 256)（消去常数偏移 b），实测其直方图 χ² 为 260.89/308.00/286.07 且空间相关在 ±0.0062 内，证明 f4 输入在进入 mulmod 前已经过前序扩散完全独立白化。",
+     "conf": "24"
+    },
+    "Gemini-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "affine",
+      "cat",
+      "swirl",
+      "conv"
+     ],
+     "cross_evidence": "三图一致地表现为 256 个 16×16 子块高度平稳（std 4.60–4.79）、四角均值均近 128、4×4 格内 MAD 均≈85.1 且无共享零点（值=0 Jaccard 0.000–0.004、全零三元组 0），共同排除所有平滑滤波与带越界/重采样的几何算子；同时各尺度列边界跳变比在三图间涨落方向相反（如 b=64 处 A=1.036、B=0.966、C=1.014）、跨图全平移二维互相关最大仅 0.0155–0.0178，证实不存在共享块边界阶跃，说明若末步为 block 则其输入必已被前序扩散彻底白化。",
+     "conf": "28"
+    },
+    "GPT-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "phase",
+      "affine",
+      "histeq"
+     ],
+     "cross_evidence": "A–B、A–C、B–C 在同一坐标连续两个像素均相等的次数，横向为 5、1、3，纵向为 2、1、0。这是对同一批像素的复测。固定每行的匹配位置总数，假设这些位置在行内均匀分布，横向合计期望为 3.36 次，实测 9 次。按列同算，纵向期望 3.25 次，实测 3 次。横向超额主要来自 A–B，无法据此识别种子。",
+     "conf": "8"
+    },
+    "GPT-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "phase",
+      "quant"
+     ],
+     "cross_evidence": "A–B、A–C、B–C 各有 258、254、268 个同位置灰度匹配。固定这三个总数，若匹配位置均匀随机，每个方向合计期望有 3.07 对相邻匹配。实测横向 9 对、纵向 3 对。反向读一行也会得到相同计数，所以它只给出了较弱的轴向线索，无法确定扫描的正反或遍数。",
+     "conf": "4"
+    },
+    "GPT-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "合并三图的不跨行水平邻对。左值为 151 时，右值只缺 21、162。其他每种左值都至少接过这两个值中的一个。若前级同时缺少两个灰度 \\(a,b\\)，则 \\(S(151\\oplus a)\\) 与 \\(S(151\\oplus b)\\) 必恰为 21、162。换用左值 \\(151\\oplus a\\oplus b\\) 后，这两个输出对调，仍应同时缺失，与观察矛盾。因此，单遍方案要求三图的 \\(f_3\\) 输出合计至少覆盖 **255 级**，可以排除 \\(L\\le254\\) 的 quant 直接接单遍扩散。该结论对任何种子成立。",
+     "conf": "8"
+    },
+    "GPT-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "block",
+      "mulmod",
+      "xor",
+      "cat",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三对图合计的 9 次横向连续匹配和 3 次纵向连续匹配，都落在对齐的 32×32 方格内部。横纵计数不同的 10 格中，8 格偏横向、2 格偏纵向。若各格独立且两种方向等可能，至少 8 格偏横向的单侧概率为 \\(56/1024\\approx5.5\\%\\)。这条线索较弱，而且 32×32 块置换也会保留这些格内匹配。",
+     "conf": "6"
+    },
+    "GPT-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "quant",
+      "affine",
+      "phase"
+     ],
+     "cross_evidence": "每图按完整行优先顺序统计 65535 次转移，包含行末到下一行行首。固定输入灰度 \\(g\\) 后，前一输出 \\(u\\) 与当前输出 \\(v\\) 满足 \\(v=S(g\\oplus u)\\)，是一一对应。因此 \\(g\\) 的出现次数同时受转移表各行最大值之和、各列最大值之和约束。计入首像素，A、B、C 的单图上界分别为 1223、1219、1220。合并三图的转移表得到上界 2270，且三图首输出 186、189、145 互异，共用初值时对应三个不同的首输入。因此每个灰度在三图合计至多占 **\\(2271/196608\\approx1.1551\\%\\)**。这一必要条件不依赖种子。",
+     "conf": "6"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma",
+    "conv"
+   ],
+   "prev_king": "Gemini-1",
+   "outcome": "step",
+   "king": "Gemini-1",
+   "how": "同票，上轮狼王优先",
+   "winner_spec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 1,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 1,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65285
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65276
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65296
+     }
+    }
+   },
+   "king_changed": false,
+   "new_cand": [
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma"
+   ]
+  },
+  {
+   "round": 8,
+   "k": 3,
+   "tally": {
+    "Claude-1": 0,
+    "Claude-2": 2,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 2,
+    "Gemini-1": 4,
+    "Gemini-2": 0,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0,
+    "GPT-1": 5,
+    "GPT-2": 0,
+    "GPT-3": 0,
+    "GPT-4": 2,
+    "GPT-5": 0
+   },
+   "cross": {
+    "Claude-1": 0,
+    "Claude-2": 1,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 1,
+    "Gemini-1": 3,
+    "Gemini-2": 0,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0,
+    "GPT-1": 1,
+    "GPT-2": 0,
+    "GPT-3": 0,
+    "GPT-4": 1,
+    "GPT-5": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "Claude-1": {
+     "to": "Gemini-1",
+     "second": "Claude-2",
+     "retract": null
+    },
+    "Claude-2": {
+     "to": "Claude-2",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Claude-3": {
+     "to": "Gemini-1",
+     "second": "Claude-3",
+     "retract": null
+    },
+    "Claude-4": {
+     "to": "Gemini-1",
+     "second": "Claude-4",
+     "retract": null
+    },
+    "Claude-5": {
+     "to": "Claude-5",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Gemini-1": {
+     "to": "Gemini-1",
+     "second": "Claude-2",
+     "retract": null
+    },
+    "Gemini-2": {
+     "to": "GPT-1",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "Gemini-3": {
+     "to": "Claude-5",
+     "second": "Claude-2",
+     "retract": null
+    },
+    "Gemini-4": {
+     "to": "Claude-2",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Gemini-5": {
+     "to": "GPT-4",
+     "second": "Gemini-5",
+     "retract": null
+    },
+    "GPT-1": {
+     "to": "GPT-1",
+     "second": "GPT-4",
+     "retract": null
+    },
+    "GPT-2": {
+     "to": "GPT-1",
+     "second": "GPT-2",
+     "retract": null
+    },
+    "GPT-3": {
+     "to": "GPT-4",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "GPT-4": {
+     "to": "GPT-1",
+     "second": "GPT-4",
+     "retract": null
+    },
+    "GPT-5": {
+     "to": "GPT-1",
+     "second": "GPT-4",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "gamma",
+      "phase",
+      "histeq"
+     ],
+     "cross_evidence": "三图的所有一阶和二阶统计几乎完全相同（均值 127.4–127.5，标准差 73.8–74.0，FFT 分段能量差 <0.005），但三图之间像素相关只有 0.004–0.009，同位置相等率 0.004（= 1/256），三图同位置全相等的比例为 0。这说明当前值高度依赖各自原图内容，而不是由与内容无关的固定置换或查找表决定。纯几何或纯逐点管线会保留原图之间的差异，比如三张原图直方图不同，几何/逐点之后也不同。现在三张图的直方图被“抹平”成同一个均匀分布，说明 f3（或更早）有一步依赖内容的混合，这正是 diffuse 的特征。另外三图的 b=32/64 列边界跳变比在 0.99–1.06 之间，没有一致的块边界，所以排除了 block 在最外层形成可见结构的情况。",
+     "conf": "40"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "phase",
+      "quant",
+      "lowpass"
+     ],
+     "cross_evidence": "A、B、C 的相邻对卡方、相邻异或直方图、位平面、FFT 分布三图都完全一致地“无结构”，而三图之间同位置相等率 = 1/256，三图同位置全相等为 0。如果最外层是固定置换（cat/block）或固定查找表（xor/mulmod/gamma）作用在单遍扩散的结果上，单遍扩散在一个方向上的条件偏差依然存在，只是换了位置或换了值，在三张图里会以同样的方式出现（例如固定置换后某些固定像素对仍呈偏差）。三图都没有这种偏差，支持“正反两遍”完全打散的假设。三图值=0 位置的 Jaccard ≈0，说明连 0 值的位置也随内容变化，与双向链式扩散一致。",
+     "conf": "25"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "phase"
+     ],
+     "cross_evidence": "三图之间的“同位置相等率”都是 0.004 ≈ 1/256，三图同位置全相等为 0。如果最外层是只改位置的置换，并且输入已是三张独立的噪声，这正是期望值。四角均值三图都不是 0，说明三图都没有越界补零，affine（非 90° 整倍）和 swirl 同时被三张图排除。列边界跳变比在三图之间不一致（只有 A 在 b=64 出现 1.057，B、C 为 1.011/0.995），说明这是抽样波动而不是管线固定的块结构，从而排除 block。三图共同支持的是“无边界痕迹、无补零痕迹的全局双射置换”，cat 符合。",
+     "conf": "15"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "cat",
+      "phase"
+     ],
+     "cross_evidence": "三图的偶数值占比（0.504/0.498/0.498）、各位平面占比（全 0.50）和最低位平面水平一致率（0.497–0.501）三图一致地等于纯随机值。如果 f3 是 mulmod（偶数 k 会让最低位恒定、偶数占比偏离 0.5）或 gamma 这类会在三图中以同一种方式扭曲直方图的逐点算子，这种扭曲在三张原图上都会以同样的方向出现（例如三图都缺同一批灰度级）。实际三图的灰度缺失和堆积为零，偶数 k 的 mulmod 和非双射的 gamma 因此同时被排除。三图直方图 L1 距离 0.067–0.070，正好是三个独立均匀样本之间的抽样噪声量级，说明三张原图的直方图差异已被完全抹掉，需要一步依赖内容的混合，指向 diffuse。",
+     "conf": "35"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "block",
+      "cat",
+      "diffuse",
+      "phase",
+      "swirl",
+      "gamma"
+     ],
+     "cross_evidence": "三图之间“A⊕B、A⊕C、B⊕C”的直方图非均匀度是 0.067 / 0.062 / 0.060，“A−B mod 256”等为 0.060–0.067，都是均匀噪声的抽样水平。如果最外层是共同的逐点查找表作用在三张独立噪声上，三图两两之间的异或差应该完全均匀，这与观测一致，没有被三图交叉排除。几何结构方面，三图四角都没有补 0 痕迹，列边界跳变比在三图之间不一致，排除了 affine/swirl/block 作为当前层的强证据。三图唯一的共同点是“统计上不可区分的均匀噪声”，说明本层不能靠统计定位，应选择最不会损坏后续诊断信息的双射。",
+     "conf": "10"
+    },
+    "Gemini-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图一致地呈现精确 256 级均匀直方图、超额峰度≈-1.202、白谱与零 4-gram 碰撞（光栅 0/0/0、竖向 0/0/0），共同排除一切非双射逐点、滤波、低通、形态学与相位算子；跨图层面，像素相关仅 +0.009/+0.004/+0.004、直方图 L1 距离 0.067–0.070、同位置相等 0.004、值=0 Jaccard 0.000–0.002、FFT 相位余弦均值 +0.0094/+0.0024/-0.0003，三张异源图像在剥离单遍扩散后依旧同分布且互相独立，唯与内层仍存在强扩散层自洽。",
+     "conf": "18"
+    },
+    "Gemini-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "morph"
+     ],
+     "cross_evidence": "三图联合三元组唯一数 65418/65536 与全零数 0 在跨图层面彻底排除了共享网格重采样或越界补零；三图全滞后二维自相关峰出现在互不相关的位移 (240,92)/(8,30)/(162,53)，跨图同位置连续相等在水平合计仅 5 次（1/241、2/268、2/266）、竖向 1 次（0/240、1/268、0/267），均落入独立随机涨落，表明 f3 输出在三图间已完全独立白化，仅容许严格双射算子，其中 cat(5) 为公共候选首位几何双射。",
+     "conf": "15"
+    },
+    "Gemini-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "block",
+      "phase",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图一致地维持极限字节熵（zlib 均 65562 字节）、全位平面 0.50 平衡及各位平面二维自相关≤0.0187；跨图层面，若 f3=xor(m) 则 A⊕B 消去公共掩码 m 等于 f3 输入之异或，实测 A⊕B、A⊕C、B⊕C 直方图 χ² 分别为 295.13/254.98/234.50，跨图相位余弦均值 +0.0094/+0.0024/-0.0003，三图同位置全等比例 0.000，说明三张异源图像在当前层仍处于完全独立的满熵态，与作用于已扩散态的 xor 兼容。",
+     "conf": "12"
+    },
+    "Gemini-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "三图一致展现满 256 级、间隔 1/1/1、偶数值占比≈0.500 及无截断的 0/255 计数（219–277），三重排除非双射逐点查找表；跨图两两直方图 L1 距离 0.067/0.069/0.070 贴合独立均匀抽样理论值 0.070，且模 256 像素差 (A-B) mod 256、(A-C) mod 256、(B-C) mod 256 的直方图 χ² 为 239.45/290.03/231.07（因 mulmod 消去偏移 b 而仅按奇数 k 置换差值），表明三图分布彼此独立均匀，与双射 mulmod 兼容。",
+     "conf": "12"
+    },
+    "Gemini-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "affine",
+      "swirl",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "conv"
+     ],
+     "cross_evidence": "三图一致维持空间平稳（四角均值均 119–132、相邻 MAD 均≈85.3、零值 Jaccard 仅 0.000–0.002），共同排除带越界补零或局部平滑的算子；同时 b=32/64 列边界跳变比在 A、B 略大于 1 而 C 略小于 1，方向不完全同步，跨图像素相关仅 +0.004 至 +0.009、同位置相等 0.004，说明当前图仍处于独立白噪声态，仅与严格像素双射兼容。",
+     "conf": "14"
+    },
+    "GPT-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "affine",
+      "p": {
+       "th": 90,
+       "s": 1,
+       "h": 0,
+       "tx": 0,
+       "ty": 0
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "affine",
+      "diffuse",
+      "block",
+      "cat",
+      "mulmod",
+      "xor",
+      "phase",
+      "swirl"
+     ],
+     "cross_evidence": "分别统计内容相同的三像素窗口对，A、B、C 行内有 113、123、120 对，列内有 153、132、131 对，独立均匀像素下每图每方向的期望为 126.01。三图都是列向较多，若前级留有行扫描纹理，旋转四分之一圈可以解释方向变化。不过总差额 60 对中有 40 对来自 A，合并三图后四像素窗口的重复对数又是横纵各 2。正负 90° 无法据此区分，本提议取正角。",
+     "conf": "8"
+    },
+    "GPT-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "block",
+      "cat",
+      "diffuse",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "A–B、A–C、B–C 的同位置横向连续匹配，上轮分别为 5、1、3 次，本轮为 1、2、2 次。共用异或掩码会保留本轮每一处匹配。更强的约束来自全部 65536 个坐标，没有一处三图灰度全相等。若 \\(f_2\\) 曾在同一坐标给三图补零，经过 `xor` 后该处就应同为 \\(m\\)，因此可以排除这种前级。",
+     "conf": "3"
+    },
+    "GPT-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 64,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "affine",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "三图的 64×64 块内共有 387072 个水平或垂直邻对，其中 1486 对同值。若 \\(f_2\\) 是共用的双射灰度表，则在 \\(f_1\\) 输出中与某一灰度恰差 1 的值，经过查表后最多对应两种异值。对每种当前灰度取出现最多的两种异值邻居，其计数合计 11261。每个真正相差 1 的邻对要从两端各计一次，因此 \\(f_1\\) 输出中相差至多 1 的块内邻对最多有 \\(1486+\\lfloor11261/2\\rfloor=7116\\) 对，占 1.84%。这个上界对任意块种子都成立。",
+     "conf": "6"
+    },
+    "GPT-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "phase",
+      "diffuse"
+     ],
+     "cross_evidence": "跨竖线与块内的平均绝对灰度差之比，A、B、C 分别为 1.032、1.011、0.994，横线对照为 0.993、0.989、1.010。这个提议还给出一个可核查的下界。每行 255 个水平邻对中有 248 个位于块内，它们在整幅图中的灰度差总和受块置换保留。即使恢复后所有跨块水平邻对都同值，A、B、C 的全图水平平均绝对灰度差下界仍分别约为 82.86、82.95、83.08。",
+     "conf": "4"
+    },
+    "GPT-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 8,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "dct",
+      "cat",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "affine",
+      "phase"
+     ],
+     "cross_evidence": "同样使用 8×8 网格的 `dct` 可以直接检验。在不含 0 或 255 的块中，A 有 590/615 块、B 有 628/661 块、C 有 607/643 块的 \\((7,7)\\) 系数绝对值超过 4。若 \\(K\\le14\\)，该系数在取整前为零，而这些块没有发生截断，64 个像素的取整误差在单位范数基上的投影至多为 4。因此三张图各自都排除了 \\(K\\le14\\) 的 `dct` 作为 \\(f_3\\)。",
+     "conf": "4"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "affine",
+    "swirl",
+    "phase",
+    "gamma"
+   ],
+   "prev_king": "Gemini-1",
+   "outcome": "step",
+   "king": "GPT-1",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "affine",
+    "p": {
+     "th": 90,
+     "s": 1,
+     "h": 0,
+     "tx": 0,
+     "ty": 0
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "affine",
+    "p": {
+     "th": 90,
+     "s": 1,
+     "h": 0,
+     "tx": 0,
+     "ty": 0
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65280
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65288
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65267
+     }
+    }
+   },
+   "king_changed": true,
+   "new_cand": [
+    "diffuse",
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "phase",
+    "gamma",
+    "quant"
+   ]
+  },
+  {
+   "round": 9,
+   "k": 2,
+   "tally": {
+    "Claude-1": 1,
+    "Claude-2": 2,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "Gemini-1": 2,
+    "Gemini-2": 0,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0,
+    "GPT-1": 2,
+    "GPT-2": 6,
+    "GPT-3": 2,
+    "GPT-4": 0,
+    "GPT-5": 0
+   },
+   "cross": {
+    "Claude-1": 0,
+    "Claude-2": 1,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "Gemini-1": 1,
+    "Gemini-2": 0,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0,
+    "GPT-1": 2,
+    "GPT-2": 1,
+    "GPT-3": 2,
+    "GPT-4": 0,
+    "GPT-5": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "Claude-1": {
+     "to": "Claude-2",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "Claude-2": {
+     "to": "GPT-1",
+     "second": "Claude-2",
+     "retract": null
+    },
+    "Claude-3": {
+     "to": "Gemini-1",
+     "second": "Claude-3",
+     "retract": null
+    },
+    "Claude-4": {
+     "to": "GPT-3",
+     "second": "Claude-4",
+     "retract": null
+    },
+    "Claude-5": {
+     "to": "Claude-1",
+     "second": "Gemini-3",
+     "retract": null
+    },
+    "Gemini-1": {
+     "to": "Gemini-1",
+     "second": "GPT-2",
+     "retract": null
+    },
+    "Gemini-2": {
+     "to": "GPT-2",
+     "second": "Gemini-2",
+     "retract": null
+    },
+    "Gemini-3": {
+     "to": "Claude-2",
+     "second": "Gemini-3",
+     "retract": null
+    },
+    "Gemini-4": {
+     "to": "GPT-1",
+     "second": "Claude-2",
+     "retract": null
+    },
+    "Gemini-5": {
+     "to": "GPT-3",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "GPT-1": {
+     "to": "GPT-2",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "GPT-2": {
+     "to": "GPT-2",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "GPT-3": {
+     "to": "GPT-2",
+     "second": "Gemini-4",
+     "retract": null
+    },
+    "GPT-4": {
+     "to": "GPT-2",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "GPT-5": {
+     "to": "GPT-2",
+     "second": "GPT-1",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "phase",
+      "gamma",
+      "affine"
+     ],
+     "cross_evidence": "三图的所有指纹几乎一样（均值 127.4–127.5，标准差 73.8–74.0，FFT 分段能量相差不到 0.005），说明当前的外观完全由管线决定，与原图内容无关，这只有值域扩散类算子才做得到；纯几何置换（cat/block）只搬动位置，会保留原图直方图，而三张不同原图的直方图不可能都恰好均匀。三图两两同位置相等的比例都约 0.004≈1/256，值为 0 的位置 Jaccard 约 0，排除了掩码或固定图案叠加（例如 phase 替换模式会让三图共享相位结构）。",
+     "conf": "45"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "affine",
+      "swirl",
+      "block",
+      "mulmod",
+      "xor",
+      "histeq"
+     ],
+     "cross_evidence": "上面的互信息检验对 A、B、C 分别独立做了三次，结论一致；如果是某一张原图恰好直方图平坦，另外两张也不该同时平坦，所以三图同时没有邻对印记，就排除了“f1 碰巧产生均匀直方图”的巧合解释。三图之间像素相关 ≤0.009，同位置相等率约 1/256，说明扩散的初值和 S 盒虽然相同，但输出完全取决于各自的输入，这符合 diffuse 的雪崩性质。",
+     "conf": "50"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "quant"
+     ],
+     "cross_evidence": "三张图的直方图都平坦（非均匀度 0.060–0.064），而置换不改变直方图，所以平坦的直方图应来自更早的扩散（f1），这对三图都成立，说明不是某张原图的巧合。三图四角 16×16 均值（119–132）与全图均值没有系统差异，也没有越界补 0 的黑角，这排除了非 90° 倍数的 affine 和 swirl（它们会在角落留下 0 值区，而值=0 的像素数 219–277 正好是均匀分布的期望 256 附近）。",
+     "conf": "30"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "phase",
+      "cat",
+      "block",
+      "gamma",
+      "quant",
+      "histeq",
+      "xor"
+     ],
+     "cross_evidence": "三图的指纹在所有维度上都只差抽样噪声的量级（例如 DCT 各频带 58–61 的波动对三图都一样），说明三张图处在同一个“完全扩散”的状态，最后作用的是同一种全局扩散。三图之间值=0 位置的 Jaccard 约为 0，同位置相等率约 1/256：如果 f2 是 phase 叠加或 lowpass 这类线性变换域算子，三图会共享一些频域或边界伪影（例如四角的偏置），这里没有，因此排除这些算子。",
+     "conf": "15"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "diffuse",
+      "cat",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "三图的直方图 L1 距离只有 0.067–0.070，和两张独立均匀随机图的抽样差异一样大，说明三图的值分布都被同一个满射的值映射推成了均匀分布。如果 f2 是非置换的点运算，三图会在同一些灰度级上出现空洞（空级的位置由查找表决定，与原图无关），而三图都没有空级，这排除了 quant、gamma（非置换）和 histeq 作为 f2 的可能。",
+     "conf": "10"
+    },
+    "Gemini-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "phase",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "三图一致地呈现精确 256 级均匀分布、白谱、无超额的 2-gram 与 lag-2 碰撞，且在旋回 90° 后三图行内 3-gram（153/132/131）全部同步高于各自列内 3-gram（113/123/120），合计行向多出 60 对；同时三图两两像素相关仅 +0.004 至 +0.009、直方图 L1 距离 0.067–0.070、值=0 Jaccard 0.000–0.002、FFT 相位余弦均值 +0.0094/+0.0024/-0.0003，三图同分布且内容彼此独立，最契合双遍像素扩散。",
+     "conf": "26"
+    },
+    "Gemini-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "mulmod",
+      "xor",
+      "morph"
+     ],
+     "cross_evidence": "三图联合三元组唯一数 65418/65536 与全零数 0 排除了共享网格重采样和补零边界；三图全滞后二维自相关峰值落在互不相关的坐标 (164,240)/(30,248)/(53,94)，跨图同位置连续相等在水平仅 0/1/0（合计 1 次）、竖向仅 1/2/2（合计 5 次），而行内 3-gram 重复数却在 A、B、C 三张图上无一例外地全部高于列内（153>113、132>123、131>120），与“先双遍行扫描扩散、再 90° 旋转”的链条相呼应。",
+     "conf": "24"
+    },
+    "Gemini-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "phase",
+      "dct",
+      "lowpass"
+     ],
+     "cross_evidence": "三图一致维持最高字节熵（zlib 均 65562 字节）、全位平面 0.50 平衡及 0/255 无堆积，排除一切降熵或高斯截断算子；跨图层面，A⊕B、A⊕C、B⊕C 直方图 χ² 为 295.13/254.98/234.50，(A-B) mod 256 等直方图 χ² 为 239.45/290.03/231.07，跨图相位余弦均值 +0.0094/+0.0024/-0.0003，三张异源图像在剥离 f4、f3 后依旧完全独立满熵，表明核心双遍扩散层尚未解开。",
+     "conf": "22"
+    },
+    "Gemini-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "diffuse",
+      "gamma",
+      "quant",
+      "histeq",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "三图一致展现满 256 级、间隔 1/1/1、偶数值占比≈0.500、0/255 无堆积（219–277），共同排除非双射逐点算子；跨图层面，三图直方图两两 L1 距离 0.067/0.069/0.070 贴合独立均匀基准 0.070，且模 256 像素差 (A-B) mod 256 等直方图 χ² 为 239.45/290.03/231.07（mulmod 消去偏移 b 并按奇数 k 置换差值），三图分布完全独立均匀，与作用于已扩散态的默认 mulmod 兼容。",
+     "conf": "12"
+    },
+    "Gemini-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "diffuse",
+      "mulmod",
+      "xor",
+      "affine",
+      "phase",
+      "swirl"
+     ],
+     "cross_evidence": "三图一致地呈现各尺度列边界跳变比紧贴 1.00（0.977–1.016）、四角均值均近 128、相邻 MAD 均约 85.3 及零值 Jaccard 0.000–0.002，排除局部平滑、越界补零与共享块边界；同时三图全滞后二维自相关最大仅 0.0157–0.0182 且峰值坐标互异，跨图像素相关仅 +0.004 至 +0.009、同位置相等 0.004，表明三图在 f2 输出端已彼此独立平稳，与作用于均匀态的 cat(5) 相容。",
+     "conf": "12"
+    },
+    "GPT-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "phase",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "A、B、C 行内三像素窗口的重复数为 153、132、131，恰为上轮的列内计数；旋转本身就会交换这两项。对双遍方案，另一条约束来自后两字节固定为 \\((6,47)\\) 的连续三字节窗口。三图的首字节分别出现 4、3、6 种，合计 13 种，互不重合。由逆式，固定 \\(y_i,y_{i+1}\\) 后，\\(x_i\\) 随 \\(y_{i-1}\\) 一一变化。因此即使选双遍，也可以排除 \\(f_1\\) 为 \\(L\\le12\\) 的量化；这个结论对任何种子都成立。",
+     "conf": "9"
+    },
+    "GPT-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "phase",
+      "quant"
+     ],
+     "cross_evidence": "对现图每个行内三像素窗口 \\((a,b,c)\\)，按 \\(a,b\\) 的最高位相同或不同，分别给计数矩阵 \\(H_{bc}\\) 加一或减一。若 \\(f_2\\) 为单遍，令 \\(t_j=(-1)^{\\lfloor S^{-1}(j)/128\\rfloor}\\)，则窗口后两位置在其输入中的最高位相同率恰为 \\(1/2+t^\\mathsf{T}Bt/(4N)\\)，其中 \\(B=H+H^\\mathsf{T}\\)，\\(N\\) 为窗口数。用 \\(\\|t\\|^2=256\\) 和 \\(\\|B\\|_2\\le(\\operatorname{tr}B^8)^{1/8}\\) 计算，A、B、C 的单图上限都低于 56.24%。三图共用一个 S 盒，合并后的 \\(N=195072\\)，实测 \\((\\operatorname{tr}B^8)^{1/8}<110\\)，故上限收紧至 53.61%。这一约束无需试任何密钥。",
+     "conf": "5"
+    },
+    "GPT-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "phase",
+      "quant"
+     ],
+     "cross_evidence": "在中心灰度为 128 的行内窗口中，左右邻值 \\((27,100),(27,175),(126,100),(126,175)\\) 分别出现在 B(26,162)、B(100,60)、C(107,113)、A(188,101)，坐标按零起点的列、行书写。若 \\(f_2\\) 是双遍扩散，左右邻值为 \\(a,c\\) 时，中心对应的 \\(f_1\\) 输出为 \\(T(a)\\oplus128\\oplus T(T(128)\\oplus c)\\)。四种组合中每个左值、右值都恰出现两次，所以这四个位置的 \\(f_1\\) 输出异或必为零。这是跨三图的精确约束，对任意种子成立，不能据此辨认 42。",
+     "conf": "8"
+    },
+    "GPT-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "phase",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "A、B、C 各自的行内三像素窗口分别重复 153、132、131 对，列内分别为 113、123、120 对。这个方向差已经用于上轮选旋转，把列转成行只会交换计数。只统计跨图窗口时，横向合计 737 对，纵向 742 对；合并三图的四像素窗口在两个方向也都只重复 2 对。因此行向超额限于单图三像素统计，不能据此锁定扩散遍数。",
+     "conf": "6"
+    },
+    "GPT-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "quant",
+      "gamma",
+      "phase"
+     ],
+     "cross_evidence": "每图有 49408 个不跨行的 64 像素窗口。若窗口对应的输入全同灰度，其内部 63 次转移必须满足同一左值只接一种右值，同一右值也只接一种左值。A、B、C 分别只有 18、8、8 个窗口满足这一必要条件。检查所有行段后，单遍模型允许的等灰输入段最长分别为 71、67、68 像素。这些上界对所有种子成立。若 \\(f_1\\) 原已打散长行段，单遍仍有可能。",
+     "conf": "6"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "diffuse",
+    "cat",
+    "block",
+    "mulmod",
+    "xor",
+    "phase",
+    "gamma",
+    "quant"
+   ],
+   "prev_king": "GPT-1",
+   "outcome": "step",
+   "king": "GPT-2",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65243
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65282
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65297
+     }
+    }
+   },
+   "king_changed": true,
+   "new_cand": [
+    "gamma",
+    "quant",
+    "affine",
+    "swirl",
+    "block",
+    "cat",
+    "conv",
+    "median"
+   ]
+  },
+  {
+   "round": 10,
+   "k": 1,
+   "tally": {
+    "Claude-1": 1,
+    "Claude-2": 0,
+    "Claude-3": 1,
+    "Claude-4": 0,
+    "Claude-5": 1,
+    "GPT-1": 2,
+    "GPT-2": 1,
+    "GPT-3": 1,
+    "GPT-4": 7,
+    "GPT-5": 1,
+    "Gemini-1": 0,
+    "Gemini-2": 0,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0
+   },
+   "cross": {
+    "Claude-1": 0,
+    "Claude-2": 0,
+    "Claude-3": 0,
+    "Claude-4": 0,
+    "Claude-5": 0,
+    "GPT-1": 2,
+    "GPT-2": 1,
+    "GPT-3": 1,
+    "GPT-4": 2,
+    "GPT-5": 1,
+    "Gemini-1": 0,
+    "Gemini-2": 0,
+    "Gemini-3": 0,
+    "Gemini-4": 0,
+    "Gemini-5": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "Claude-1": {
+     "to": "Claude-1",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "Claude-2": {
+     "to": "GPT-1",
+     "second": "Claude-2",
+     "retract": null
+    },
+    "Claude-3": {
+     "to": "Claude-3",
+     "second": "GPT-3",
+     "retract": null
+    },
+    "Claude-4": {
+     "to": "GPT-4",
+     "second": "Claude-4",
+     "retract": null
+    },
+    "Claude-5": {
+     "to": "Claude-5",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "Gemini-1": {
+     "to": "GPT-1",
+     "second": "Gemini-1",
+     "retract": null
+    },
+    "Gemini-2": {
+     "to": "GPT-3",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "Gemini-3": {
+     "to": "GPT-2",
+     "second": "Gemini-3",
+     "retract": null
+    },
+    "Gemini-4": {
+     "to": "GPT-4",
+     "second": "GPT-1",
+     "retract": null
+    },
+    "Gemini-5": {
+     "to": "GPT-5",
+     "second": "Claude-5",
+     "retract": null
+    },
+    "GPT-1": {
+     "to": "GPT-4",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "GPT-2": {
+     "to": "GPT-4",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "GPT-3": {
+     "to": "GPT-4",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "GPT-4": {
+     "to": "GPT-4",
+     "second": "GPT-5",
+     "retract": null
+    },
+    "GPT-5": {
+     "to": "GPT-4",
+     "second": "GPT-5",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "Claude-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "phase",
+      "histeq",
+      "cat",
+      "block",
+      "affine",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "三张图的每一项指纹几乎一模一样：均值 127.1~127.5，std 约 74，FFT 各环带的能量占比相差在 0.005 以内，DCT 曲线平坦约 59。三张不同原图得到相同的统计，说明这些统计不带原图内容，是一个把信息完全打散的算子造成的。三图两两像素相关约 0，同位置相等比例 0.004≈1/256，值为 0 的位置的 Jaccard 约 0.005，说明没有共用的密钥流或固定掩码（例如 xor 那种叠加型的伪随机）。这与 diffuse 一致：它的输出依赖于各自的输入链，不会在三张图之间留下共同的花纹。",
+     "conf": "55"
+    },
+    "Claude-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "xor",
+      "mulmod",
+      "gamma"
+     ],
+     "cross_evidence": "如果 f1 是逐点算子（gamma/quant/xor/mulmod），那三张原图的空间结构会保留下来，相邻相关会远大于 0，但三张图的水平、垂直、对角相关都在 ±0.008 以内，这就排除了逐点算子。如果 f1 是几何置换（cat/block/affine 90°），直方图会保留原图的形状，三张图之间的直方图 L1 距离会很大（自然图像彼此的直方图差别很大），但实测只有 0.066~0.068，相当于纯采样噪声。三张不同的图同时被拉成均匀分布，只有像素扩散做得到。",
+     "conf": "30"
+    },
+    "Claude-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "phase",
+      "lowpass",
+      "dct",
+      "histeq",
+      "conv",
+      "morph",
+      "median"
+     ],
+     "cross_evidence": "三张图的 FFT 环带占比 (0.003/0.009/0.037/0.145/0.59/0.21) 和 DCT 曲线互相吻合到小数点后两位。如果 f1 是 phase mode=1，三张图的幅度谱会分别来自三张不同的原图，彼此不会一样，所以三图一致这一点本身就否定了\"保留幅度谱\"的那一类变换。另外三图值为 0 的像素各有 268~271 个，值为 255 的有 226~273 个，都在 256±16 的 Poisson 范围内，没有某张图因为原图的暗部或亮部而在两端堆积，这说明也没有残留的 gamma 或 quant 类映射。",
+     "conf": "50"
+    },
+    "Claude-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 1,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "block",
+      "cat",
+      "affine",
+      "quant",
+      "gamma"
+     ],
+     "cross_evidence": "三图首尾像素各不相同（A 开头是 82, 226, …；B 开头是 31, 213, …；C 开头是 184, 55, …），说明输出链的起点依赖于各自的原图像素，而不是一个与内容无关的固定密钥流。这一点符合 diffuse 的链式结构，排除了任何\"固定伪随机掩码叠加\"型的解释。三图行均值的标准差为 4.3~4.9，列均值的标准差为 4.4~4.8，都等于独立噪声的理论值 74/16≈4.6，说明三张图都没有残留的行列亮度起伏，原图的大尺度结构已经被完全打散。",
+     "conf": "30"
+    },
+    "Claude-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "gamma",
+      "quant",
+      "median"
+     ],
+     "cross_evidence": "关键在于\"三图一致\"的特征是哪一类。所有一阶和二阶统计在三张图上都相同，而且都等于理想均匀噪声的理论值；能因原图不同而不同的特征（四角均值 123~135、值为 255 的像素个数 226~273）在三图之间的差别都落在采样噪声的范围内，没有一个系统性的偏差。这说明原图的内容没有在任何统计里漏出来，与置乱类几何算子（会保留原图直方图，因此三图直方图会显著不同）相矛盾，与密码学式的 diffuse 一致。三图之间同位置相等的比例是 0.004，三图全相等的比例是 0，又排除了\"三张图共用一个与内容无关的置乱或掩码\"的可能。",
+     "conf": "50"
+    },
+    "GPT-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "phase",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "令 \\(H_{ab}\\) 为水平邻对 \\((a,b)\\) 的计数。逐点置换会把 256 级分成各含 128 级的两组，故用平衡符号向量 \\(t\\) 标记两组时，同侧率为 \\(1/2+t^\\mathsf{T}(H+H^\\mathsf{T})t/(4n)\\)。把矩阵限制到与全一向量正交的子空间，用最大特征值取上界，A、B、C 单独计算分别低于 54.35%、54.33%、54.36%；共用置换允许合并 195840 个邻对，上界收紧到 52.50%。单遍情形对三字节窗口 \\((a,b,c)\\) 按 \\(a,b\\) 最高位相同或不同，给矩阵的 \\((b,c)\\) 项分别加一或减一。同样合并三图的 195072 个窗口即得 52.55% 的上界，无需指定 S 盒。",
+     "conf": "8"
+    },
+    "GPT-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "cat",
+      "block",
+      "phase"
+     ],
+     "cross_evidence": "任何共用的双射灰度表都会把 256 个现图灰度平分成两组，对应原图最高位的 0 和 1。令 \\(t\\) 为这两组的 \\(\\pm1\\) 标记，\\(M_{ab}\\) 为三图中从灰度 \\(a\\) 向右或向下遇到灰度 \\(b\\) 的总次数。邻对共有 \\(N=391680\\) 个。因 \\(\\sum t_j=0\\)，原图邻对的最高位相同率为 \\(1/2+t^\\mathsf{T}Bt/(4N)\\)，其中 \\(B=M+M^\\mathsf{T}-12J\\)，\\(J\\) 为全 1 矩阵。实测 \\((\\operatorname{tr}B^8)^{1/8}<160.31\\)，结合 \\(\\|t\\|^2=256\\) 得到相同率至多为 52.62%。因此，若原图的邻域明暗一致率明显更高，就能同时排除任意 xor 掩码和任意奇数乘数的 mulmod。这个界无法确定扩散种子。",
+     "conf": "3"
+    },
+    "GPT-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "对齐的 4×4 格内，每图有 98304 对水平或垂直邻居，A、B、C 的最高位相等数分别为 48888、49246、49184。即使任意选择三图共用的双射灰度表，原图这些邻对的最高位相等率合计也低于 52.97%。令 \\(H\\) 为三图合并的有向邻对计数表，\\(B=H+H^\\mathsf T-9J\\)，其中 \\(J\\) 为全一矩阵。任意灰度置换给出各含 128 个正负号的向量 \\(t\\)，相等率恰为 \\(1/2+t^\\mathsf TBt/(4\\times294912)\\)。实测 \\((\\operatorname{tr}B^8)^{1/8}<136.752\\)，代入 \\(\\|t\\|^2=256\\) 即得上界。所有允许的块置换也保留这些格内邻对。若原图本就缺少亮暗连贯性，这项证据的判别力便很弱。",
+     "conf": "5"
+    },
+    "GPT-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "cat",
+      "block",
+      "affine"
+     ],
+     "cross_evidence": "我也检查了任何共用的双射灰度表能让原图平滑到什么程度。以灰度为顶点，以水平邻对次数为边权，记图拉普拉斯矩阵为 \\(L\\)。任取 \\(k\\) 个灰度，与其余灰度之间的邻对数至少为 \\(\\lambda_2(L)k(256-k)/256\\)。对 \\(k=1,\\ldots,255\\) 求和，就得到任意灰度重排后相邻绝对差总和的下界。A、B、C 单独计算，原图水平平均绝对差至少为 72.63、67.94、70.67 级；三图共用一张表时，合并下界超过 76.09 级，纵向同算超过 76.41 级。因此若首步是 xor 或奇数乘数的 mulmod，原图本身就得有很大的邻接灰度跳变。",
+     "conf": "4"
+    },
+    "GPT-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "affine",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "对现图连续三字节 \\((a,b,c)\\)，双遍模型给出的原图中心灰度为 \\(T(T(b)\\oplus c)\\oplus T(a)\\oplus b\\)。若一个方块在原图中为单色，则对每个固定的 \\(b\\)，块内记录的 \\(a\\) 与 \\(c\\) 必须一一对应。略去全图首尾像素后，每图 50625 个 \\(32\\times32\\) 位置中，通过此必要条件的分别只有 20、56、5 个。扩大到 \\(40\\times40\\)，三图全部为零。单遍扩散要求固定输入灰度时 \\(a\\) 与 \\(b\\) 一一对应，三图连 \\(16\\times16\\) 都没有一个位置通过。上述限制对所有种子成立，通过检查的位置仍不能认定为原图单色区。",
+     "conf": "4"
+    },
+    "Gemini-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "mulmod",
+      "xor",
+      "affine",
+      "swirl",
+      "gamma"
+     ],
+     "cross_evidence": "三图一致地呈现精确 256 级均匀直方图、超额峰度≈-1.20、白谱、零 4-gram 显著超额（光栅 0/1/1、竖向 0/1/0）与 0/255 无截断，共同排除 gamma、quant、conv、median、morph、lowpass、dct、phase 及 histeq；同时三图两两像素相关仅 -0.003/+0.005/+0.003、直方图 L1 距离 0.066–0.068、同位置相等 0.004、值=0 Jaccard 0.004–0.006、FFT 相位余弦均值 +0.0019 至 +0.0039，三张异源原图在单步后完全同分布且彼此独立，唯与链式扩散相容。",
+     "conf": "15"
+    },
+    "Gemini-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "gamma",
+      "quant",
+      "conv",
+      "median"
+     ],
+     "cross_evidence": "三图联合三元组唯一数 65386/65536 且全零三元组为 0，在跨图层面硬性排除了 swirl 与一般 affine 的共享网格重采样及零边框；三图全 65535 滞后二维循环自相关最大绝对值仅 0.01746/0.01583/0.01809 且峰值落在互不相干的位移 (193,141)/(48,29)/(147,1)，三图 4×4 格内水平 2-gram（18619/18404/18372）与光栅/竖向 3/4-gram 均无跨图一致方向抬升，仅容许严格无损双射，其中单参数 cat(5) 与前序已选算子互补。",
+     "conf": "10"
+    },
+    "Gemini-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "block",
+      "xor",
+      "mulmod",
+      "conv",
+      "median",
+      "phase"
+     ],
+     "cross_evidence": "三图一致地停留在极限压缩熵（zlib 均 65562 字节）、全 8 位平面二维自相关≤0.0189 与 0/255 无饱和堆积；同时跨图像素差 (A-B) mod 256 的直方图 χ² 为 247.22/262.72/226.03，跨图异或 A⊕B 的直方图 χ² 为 277.77/246.45/273.70，跨图相位余弦均值 +0.0019 至 +0.0039，三图全等比例 0.000，表明三张异源图像在当前层完全独立满熵，仅与强扩散算子相容。",
+     "conf": "12"
+    },
+    "Gemini-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 37,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "diffuse",
+      "cat",
+      "block",
+      "histeq"
+     ],
+     "cross_evidence": "三图一致地呈现满 256 级、间隔 1/1/1、偶数值占比≈0.498、0/255 无堆积及直方图非均匀度 0.060–0.061，三重印证排除一切多对一查找表；跨图两两直方图 L1 距离 0.066/0.068/0.067 贴合独立均匀抽样理论基准 0.070，且模 256 像素差 (A-B) mod 256 等直方图 χ² 为 247.22/262.72/226.03（消去偏移 b 后仍均匀），与奇数 k 的双射 mulmod 完全兼容。",
+     "conf": "8"
+    },
+    "Gemini-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "block",
+      "p": {
+       "b": 32,
+       "seed": 7
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "block",
+      "cat",
+      "affine",
+      "swirl",
+      "conv",
+      "median",
+      "gamma",
+      "quant"
+     ],
+     "cross_evidence": "三图在空间平稳性上高度一致（四角均值均 123–135、相邻 MAD 均约 85.5、零值 Jaccard 仅 0.004–0.006、像素相关在 -0.003 至 +0.005），共同排除所有邻域平滑与越界补零几何算子；同时 b=64 列边界跳变比在三图间方向相反（A 为 1.043、B 为 1.000、C 为 0.965），确认当前图无共同块边界阶跃，与作用在白噪声态的精确双射 block 相容。",
+     "conf": "8"
+    }
+   },
+   "startup": {},
+   "cand_in_force": [
+    "gamma",
+    "quant",
+    "affine",
+    "swirl",
+    "block",
+    "cat",
+    "conv",
+    "median"
+   ],
+   "prev_king": "GPT-2",
+   "outcome": "step",
+   "king": "GPT-4",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65279
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65314
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65276
+     }
+    }
+   },
+   "king_changed": true,
+   "new_cand": [
+    "diffuse",
+    "cat",
+    "block",
+    "xor",
+    "mulmod",
+    "affine",
+    "phase",
+    "conv"
+   ]
+  }
+ ],
+ "cand": [
+  "diffuse",
+  "cat",
+  "block",
+  "xor",
+  "mulmod",
+  "affine",
+  "phase",
+  "conv"
+ ],
+ "king": "GPT-4",
+ "done": true,
+ "models": {
+  "Gemini": {
+   "version": "Neon Extra High",
+   "noted": "2026-12-07T14:35Z",
+   "note": "潘在第 2 轮转贴前说：这次的实验 gemini 改成 neon extra high",
+   "scope": "全实验（含第 1 轮）"
+  }
+ },
+ "final": {
+  "pipeline": [
+   {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    }
+   },
+   {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    }
+   },
+   {
+    "op": "affine",
+    "p": {
+     "th": 90,
+     "s": 1,
+     "h": 0,
+     "tx": 0,
+     "ty": 0
+    }
+   },
+   {
+    "op": "diffuse",
+    "p": {
+     "pass": 1,
+     "seed": 42,
+     "iv": 77
+    }
+   }
+  ],
+  "forward_check": {
+   "steps": [
+    {
+     "op": "diffuse",
+     "p": {
+      "pass": 2,
+      "seed": 42,
+      "iv": 77
+     }
+    },
+    {
+     "op": "diffuse",
+     "p": {
+      "pass": 2,
+      "seed": 42,
+      "iv": 77
+     }
+    },
+    {
+     "op": "affine",
+     "p": {
+      "th": 90,
+      "s": 1,
+      "h": 0,
+      "tx": 0,
+      "ty": 0
+     }
+    },
+    {
+     "op": "diffuse",
+     "p": {
+      "pass": 1,
+      "seed": 42,
+      "iv": 77
+     }
+    }
+   ],
+   "images": {
+    "A": {
+     "diff_pixels": 0,
+     "mae": 0
+    },
+    "B": {
+     "diff_pixels": 0,
+     "mae": 0
+    },
+    "C": {
+     "diff_pixels": 0,
+     "mae": 0
+    }
+   },
+   "exact": true
+  }
+ },
+ "truth": [
+  "| A | 65272 | 81.10 | 0.0026 |",
+  "| B | 65258 | 82.19 | -0.0007 |",
+  "| C | 65280 | 83.61 | -0.0081 |"
+ ]
+}

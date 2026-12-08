@@ -1,0 +1,249 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.35in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif SC}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---- loose layout: 1.2 line spacing, more room around displays ----
+\linespread{1.2}
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{14pt plus 3pt minus 3pt}%
+  \setlength\belowdisplayskip{14pt plus 3pt minus 3pt}%
+  \setlength\abovedisplayshortskip{9pt plus 3pt}%
+  \setlength\belowdisplayshortskip{11pt plus 3pt minus 2pt}}
+\makeatother
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+
+\theoremstyle{definition}
+\newtheorem{finding}{Finding}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\op}[1]{\texttt{#1}}
+
+\title[A failed multi-agent inversion experiment]{One word, fifteen agents: a failed multi-model image-inversion experiment and what its records reveal about collapsed sub-agent independence}
+\author{JamesGCG}
+\date{December 2026. Unpublished working report.}
+
+\begin{document}
+
+\begin{abstract}
+We report an experiment in which three model families (GPT, Claude, Gemini), each meant to field five independent sub-agents, tried to invert an unknown four-step pipeline of bijective image operators applied to three greyscale images. The agents proposed one inverse step per round and elected a ``wolf king'' by vote. After ten rounds the group produced a pipeline that reproduced the puzzle images exactly but was wrong in three of four steps; the recovered images are uncorrelated with the true originals. In a bonus round with the originals and two steps disclosed, all fifteen agents found the remaining parameters and the images were recovered pixel for pixel.
+
+The experiment is judged unsuccessful, and for a reason more important than the wrong answer. The prompts, written by the Claude instance that ran the experiment, told each family to ``play, in this one reply, five mutually independent sub-agents in turn'' (在这一次回复里，依次扮演 5 个互相独立的子代理). Gemini did exactly that in a single session. The Claude family was run the same way: one sub-agent instance per phase writing all five roles. Only GPT started five separate instances. The independence the design depended on therefore held for one family out of three. We record how this happened and then analyse the 66 recorded phases to see what the records reveal. Role-played families do not look \emph{less} diverse than the genuinely independent one. They look \emph{more} diverse: more distinct proposals, wider confidence spreads, votes spread across more targets. At the same time they share computed numbers and long phrases far more than independent instances do. The signature is visible from the first round.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The repository this report belongs to collects mathematics produced through structured collaboration between language models, together with the full working record. Earlier entries used a small number of models, each playing one role. This experiment, called \emph{wolf-pack mode} (狼群模式), was the first to scale up the number of agents: fifteen sub-agents, five from each of three model families, deliberating on a shared message board and electing a leader each round.
+
+The scientific question was simple to state. Does a crowd of independent model instances, cross-checking one another across families, infer a hidden transformation better than a single model would? The design rested on one assumption: the five sub-agents of each family are independent minds. Everything else, from the voting to the cross-family statistics to the planned peer review, inherits its meaning from that assumption.
+
+The assumption failed, and it failed because of the instructions. The word 扮演 (``play the role of''), used in every prompt to describe how a family should produce its five sub-agents, licensed a single model call to write all five. Section~\ref{sec:defect} sets out exactly what each family did and why. Section~\ref{sec:forensics} then asks what can still be learnt: can a role-played family be told apart from a genuine one using only the text it produced, and from which round is the difference visible?
+
+We publish the experiment in full, including the failure, because the failure is the most transferable result. A fully AI-run workflow lost its central property through a two-character wording choice, and none of the four parties involved (three families and the coordinating executor) flagged it until the very end.
+
+\section{The experiment}\label{sec:setup}
+
+\subsection{Task}
+Three photographs (a guitarist, a record sleeve, a portrait) were centre-cropped, reduced to $256\times256$ greyscale and passed through the same unknown pipeline
+\[
+  y \;=\; f_4\circ f_3\circ f_2\circ f_1(x),
+\]
+where each $f_i$ is one of the sixteen operators of a small library, ImgOps v1, with unknown parameters. The true pipeline, set by the researcher and revealed only at the end, was
+\begin{align*}
+  f_1&=\op{diffuse}(\text{pass }2,\ \text{seed }42,\ \text{iv }77), & f_2&=\op{mulmod}(k=139,\ b=11),\\
+  f_3&=\op{xor}(m=37), & f_4&=\op{cat}(k=37).
+\end{align*}
+Here \op{diffuse} is a CBC-like byte chain driven by a seeded S-box. With two passes, one forward and one reverse, it turns any image into statistically flat noise. \op{mulmod} is the affine map $v\mapsto 139v+11 \pmod{256}$. \op{xor} applies a fixed mask. \op{cat} is the Arnold cat map $M^k$ with $M=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ on $(\mathbb Z/256)^2$, whose period is $192$. All four steps are bijections, and the last three preserve flat noise. Of these parameters only those of $f_1$ and the offset $b=11$ coincide with the library defaults. The defaults for the rest are $k=37$ for \op{mulmod}, $m=90$ for \op{xor} and $k=5$ for \op{cat}.
+
+\subsection{Protocol}
+Each round fixed one inverse step, working from $f_4$ backwards, in two phases.
+\begin{itemize}
+\item \emph{Proposal.} Every sub-agent submitted one inverse step (operator, parameters, execution method, reasons, cross-image evidence, confidence) or a motion to retract the last executed step. Agents could analyse the three current images but were not allowed to execute candidate inverses or search parameters.
+\item \emph{Vote.} Every sub-agent saw all fifteen proposals and cast one vote, with self-votes and cross-family votes allowed. The top proposal's author became the round's \emph{wolf king}. Ties went to the previous king, then to more cross-family votes, then to a seeded lottery. A retraction needed at least $8$ of $15$ votes, and at most three retractions were allowed.
+\end{itemize}
+The executor (a Claude instance, which neither proposed nor voted) ran the elected step, published the new images and a re-check count, and generated the next prompts. GPT and Gemini were reached by the researcher pasting each prompt into the model's own agentic environment and pasting the reply back verbatim. There was no round limit, and prompts did not mention the round number.
+
+\subsection{Course of the main run}
+Table~\ref{tab:rounds} summarises the ten rounds. Gemini-1 led four times. A cat-map hypothesis with the default exponent $k=5$ was executed in round~3 and retracted in round~6. Once the third retraction was spent, the group committed to a stack of three \op{diffuse} layers around a $90^\circ$ rotation.
+
+\begin{table}[h]
+\centering\small
+\caption{Main run. ``Step'' gives the executed inverse; R = retraction passed (yes votes out of 15).}\label{tab:rounds}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Round & Outcome & King (votes) & Executed step\\
+\midrule
+1 & step & Gemini-1 (6) & $f_4$: \op{diffuse} pass 2\\
+2 & R (15) & -- & undo round 1\\
+3 & step & Gemini-1 (5) & $f_4$: \op{cat} $k=5$\\
+4 & step & Gemini-1 (7) & $f_3$: \op{diffuse} pass 2 (retraction failed, 6 yes)\\
+5 & R (12) & -- & undo round 4\\
+6 & R (14) & -- & undo round 3\\
+7 & step & Gemini-1 (3, tie-break) & $f_4$: \op{diffuse} pass 1\\
+8 & step & GPT-1 (5) & $f_3$: \op{affine} $90^\circ$\\
+9 & step & GPT-2 (6) & $f_2$: \op{diffuse} pass 2\\
+10 & step & GPT-4 (7) & $f_1$: \op{diffuse} pass 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Outcome}
+Because every executed step was bijective, running the elected pipeline forward from the recovered images reproduced the puzzle images with zero differing pixels. As the protocol itself warned agents from round~1, this check carries no information for bijections. The meaningful comparison is with the true originals (Table~\ref{tab:truth}). Only $f_1$ is right. The recovered images are noise.
+
+\begin{table}[h]
+\centering\small
+\caption{Recovered images against the true $256^2$ originals.}\label{tab:truth}
+\begin{tabular}{@{}lrrr@{\qquad}rrr@{}}
+\toprule
+& \multicolumn{3}{c}{main run} & \multicolumn{3}{c}{bonus round}\\
+Image & differing px & MAE & corr. & differing px & MAE & corr.\\
+\midrule
+A & 65272 & 81.10 & $0.0026$ & 0 & 0 & 1\\
+B & 65258 & 82.19 & $-0.0007$ & 0 & 0 & 1\\
+C & 65280 & 83.61 & $-0.0081$ & 0 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Bonus round}
+The researcher then disclosed the originals, the exact parameters of $f_1,f_2$, and the names \op{xor} and \op{cat} of $f_3,f_4$, and forbade exhaustive search. All fifteen agents proposed $m=37$, $k=37$. The routes differed. Several read $m$ off the fixed point of the cat map at the origin, located the images of the basis vectors through cross-image signatures, and solved $M^k\equiv\left(\begin{smallmatrix}49&145\\145&194\end{smallmatrix}\right)\pmod{256}$ as a discrete logarithm in a cyclic $2$-group (Pohlig--Hellman, $2$-adic logarithms, Hensel lifting). Others used torsion points, Walsh--Hadamard transforms of the histogram or two-dimensional DFTs of bit planes. GPT-3 was elected with 4 votes, and the inversion was exact (Table~\ref{tab:truth}).
+
+The contrast is a clean statement about identifiability. Without plaintext, three layers of noise-preserving bijections with non-default parameters leave nothing that a statistic of the ciphertext can read. With plaintext and two known layers, the problem reduces to linear algebra over $\mathbb Z/256$. The failure of the main run is therefore not by itself evidence against the crowd: no protocol could have succeeded under those rules. That is not the failure this report is about.
+
+\section{The defect: one family of five, three times over}\label{sec:defect}
+
+\subsection{What the design required}
+The researcher's rules specified five sub-agents per family, each reasoning independently. The executor's README and every prompt also asked for independence, for example: ``5 个子代理要真正独立：各自选重点算子、各自推理。结论相同可以，但理由要各写各的，不要互相引用。'' (``The 5 sub-agents must be truly independent. Each chooses its own focus operators and reasons on its own. Identical conclusions are fine, but write your reasons separately and do not cite one another.'')
+
+\subsection{What the prompts actually said}
+The first line of every proposal and vote prompt, from round~1 to the bonus round, read:
+
+\begin{quote}
+你是 Gemini。在这一次回复里，你要依次扮演 5 个互相独立的子代理 Gemini-1 … Gemini-5。\\
+(``You are Gemini. \emph{In this one reply}, you are to \emph{play}, in turn, five mutually independent sub-agents Gemini-1 \dots\ Gemini-5.'')
+\end{quote}
+
+The same sentence, with the family name changed, went to GPT and Claude. The prompt therefore asked for independence in its content but prescribed a mechanism, one reply and role-play, that rules independence out. The peer-review prompt at the end made this worse. It kept ``依次扮演'' and added ``the main agent only launches the sub-agents and forwards their output verbatim'', which contradicts the first clause.
+
+\subsection{What each family did}
+\begin{itemize}
+\item \textbf{Gemini.} When the researcher asked after the peer-review round, the Gemini main agent stated that it had never launched sub-agents. In every round, the bonus round and the review, it read the prompt and wrote all five roles in one session. Given the prompt, this was compliance, not rebellion. The executor first drew attention to it: the five Gemini review tables were nearly identical.
+\item \textbf{Claude.} The executor ran the Claude family by launching one background sub-agent per phase and asking it to play Claude-1 to Claude-5. The session log contains exactly 23 such launches: twenty for the main run, two for the bonus round and one for the peer review. None of them launched further agents. Each phase therefore started from a fresh context, separate from the executor and from earlier rounds, but the five Claude roles within a phase shared one context. The executor never wrote any proposal or vote itself.
+\item \textbf{GPT.} According to the researcher, GPT launched five separate sub-agent instances in every phase. It was the only family to implement what the experiment intended rather than what the prompt literally said. Doing so cost five model runs per phase where the other two families used one.
+\end{itemize}
+
+Read literally, then, the experiment compared one genuine five-agent family with two five-role monologues, and the two monologues differed in an important way. Gemini kept one session for the whole experiment. Claude used a fresh session for each phase.
+
+\subsection{Why it happened}
+We list the causes in order of responsibility.
+\begin{enumerate}
+\item \emph{The executor wrote the mechanism into the prompt.} The phrase ``in this one reply, play in turn'' was chosen to keep the relay to one paste per family per phase. Convenience for the relay was traded against the central requirement without the trade being noticed.
+\item \emph{Independence was asked for in words, never enforced by mechanism.} Nothing in the workflow counted instances. A single context was told ``be independent'', did its best, and produced text that looked independent.
+\item \emph{The executor applied the same reading to its own family.} Because the Claude family was implemented from the same prompt, the executor had no contrasting case in front of it and did not see the problem in the other two.
+\item \emph{The relay hid the mechanism.} The researcher saw only the final text of each family. GPT's five real instances and Gemini's one monologue arrived in the same format.
+\item \emph{The obvious anomalies were interpreted, not questioned.} Gemini's tidy, spread-out votes were read as healthy independence. They were a sign of the defect.
+\end{enumerate}
+
+\section{Forensics: what the records reveal}\label{sec:forensics}
+
+\subsection{Data and measures}
+We use the 66 recorded phases: 10 proposal and 10 vote phases in the main run, plus the bonus round, for each of three families. Each family--phase has five text blocks. For every pair of blocks from the same family we compute the following, and as a baseline we compute the same quantities for pairs from different families in the same phase.
+\begin{itemize}
+\item $J_3$: Jaccard similarity of character trigram sets, whitespace removed.
+\item \emph{Shared computed numbers} (proposals only). Take every number with at least three significant digits in the reasons and evidence, excluding any number that appears in the prompt for that phase. Then take $|N_a\cap N_b|/\min(|N_a|,|N_b|)$. Two agents that computed their statistics separately rarely report the same non-trivial value unless they computed the same statistic on the same data.
+\item $L$: the longest common substring between two blocks, in characters.
+\end{itemize}
+Per family and phase we also record the number of distinct proposals (same type, operator and parameters count as one), the standard deviation of stated confidence, the share of the five first votes that went to the single most popular target, and the share cast for the voter's own family. All code is in \texttt{analysis/analyze.py}.
+
+A caveat applies to everything that follows. Family, model and condition coincide. GPT is both the only genuine group and a different model from Claude and Gemini. No difference below can be attributed to role-play alone. What the data can show is whether the families differ in the directions role-play predicts, and how consistently.
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering\small
+\caption{Means over the ten main-run rounds. ``Cross'' is the between-family baseline.}\label{tab:forensics}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& GPT & Claude & Gemini & cross\\
+& \footnotesize 5 instances & \footnotesize 1 per phase & \footnotesize 1 session & \\
+\midrule
+distinct proposals (of 5) & 1.5 & 3.2 & 3.0 & --\\
+s.d.\ of confidence & 2.3 & 9.2 & 4.6 & --\\
+shared computed numbers & 0.016 & 0.246 & 0.141 & 0.055\\
+$J_3$, proposals & 0.043 & 0.047 & 0.067 & 0.018\\
+longest shared string (chars) & 17.8 & 18.0 & 36.0 & 18.7\\
+top-target share of 5 votes & 0.78 & 0.56 & 0.34 & --\\
+own-family share of votes & 0.58 & 0.48 & 0.26 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Role-play manufactures diversity]
+The naive expectation is that five roles written by one mind agree more than five separate minds. The opposite holds (Table~\ref{tab:forensics}, Figure~\ref{fig:div}). The genuine GPT group converged: in eight of ten proposal phases its five instances made the same proposal. The role-played families spread out. Their proposals differed more often than GPT's: Claude did so in 7 of 10 rounds and Gemini in 6. Gemini never had fewer distinct proposals than GPT, and Claude did so only once, in round~8. Their stated confidences were spread wider in 9 (Claude) and 8 (Gemini) of 10 rounds, and their votes were spread across more targets. Gemini's top-target share was below GPT's in all ten vote phases, and from round~7 on it was always $0.2$: five roles, five different targets. A single context told to be ``five independent agents'' seems to produce independence as a visible property of its output, by varying conclusions, confidence and votes on purpose. Independent instances of one model have no reason to do that, and they agree.
+\end{finding}
+
+\begin{finding}[Shared computation leaves fingerprints]
+While their conclusions vary, role-played blocks reuse the same intermediate results. In Claude's proposals a quarter of the non-trivial numbers one role reports are also reported by a sibling (Table~\ref{tab:forensics}). In round~6 the figure was $0.73$. For GPT's genuine instances it is $0.016$, below the between-family baseline. Gemini lies between them, at above GPT's level in all ten rounds and above Claude's in some. Gemini also reuses long phrases. Its longest shared strings within a phase average 36 characters, twice the baseline, and reach 57. The role-played texts look independent in their conclusions while drawing on the same calculations and phrasing.
+\end{finding}
+
+\begin{finding}[Binary decisions expose the difference between the two monologues]
+On the four retraction votes (rounds 2, 4, 5, 6), GPT voted unanimously each time, and so did Gemini. Claude split three times, with patterns NNNYN, NYNNY and YYNYY. Gemini's single persistent session behaved like one voter on yes/no questions. Claude's per-phase instance, writing five fresh roles, introduced disagreement even there.
+\end{finding}
+
+\begin{finding}[Role-played agents avoid voting for their siblings]
+Over all 55 first votes per family, GPT voted for itself 6 times and for another GPT sub-agent 28 times. Gemini voted for itself 13 times and for a sibling only 4 times. Claude was in between, with 10 self-votes and 14 sibling votes. A role-played ``agent'' that has already written its siblings' proposals seems reluctant to vote for them.
+\end{finding}
+
+\begin{finding}[When scoring, the monologue stops diverging]
+In the closing peer review each sub-agent scored all fifteen on five dimensions, giving 75 integers per scorer. Pairs of Gemini scorers differed in $2.0$ of 75 scores on average, Claude pairs in $20.6$ and GPT pairs in $25.2$. The same Gemini session that spread its votes over five targets per round wrote five almost identical score tables. Diversity was produced where the task invited a choice, and dropped where it invited a rating.
+\end{finding}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.49\textwidth]{figs/fig_distinct.pdf}\hfill
+\includegraphics[width=.49\textwidth]{figs/fig_vote_top_share.pdf}\\[4pt]
+\includegraphics[width=.49\textwidth]{figs/fig_numov.pdf}\hfill
+\includegraphics[width=.49\textwidth]{figs/fig_conf_sd.pdf}
+\caption{Per-round measures for each family. Top: distinct proposals and vote concentration. Bottom: shared computed numbers (with the between-family baseline) and the spread of stated confidence.}\label{fig:div}
+\end{figure}
+
+\subsection{When does the problem show?}
+The defect was present from the first prompt, so there is no onset in the causal sense. The question is when it became \emph{visible}. Three signals were already clear in round~1:
+\begin{itemize}
+\item Claude's five proposals shared $45\%$ of their computed numbers, against $0\%$ for GPT.
+\item Gemini's stated confidences had a standard deviation of $13.5$, against $3.3$ for GPT, while four of its five proposals differed.
+\item GPT's five instances made one identical proposal.
+\end{itemize}
+Anyone comparing the three families after round~1 had the evidence in hand. The vote patterns sharpened later. Gemini's dispersion of first votes reached its floor of one vote per target in round~7, and GPT's concentration reached $1.0$ in rounds 5, 6, 9 and 10. Whether Gemini's long-running session became more performatively independent over time, or the rounds simply grew more ambiguous, cannot be separated with these data.
+
+\subsection{Did it change the result?}
+The wrong answer of the main run is explained by identifiability (Section~\ref{sec:setup}) and would most likely have occurred with fifteen genuine agents. The defect did change \emph{who led}. In rounds 8 to 10, GPT's cohesive bloc of four or five votes decided the king each time, against role-played families whose votes were spread on purpose. The election mechanism ended up rewarding the one family whose agents were really independent and therefore agreed. That is close to the reverse of what the cross-family vote was meant to measure.
+
+\section{Lessons}
+
+\begin{enumerate}
+\item \emph{Specify the mechanism, not the property.} ``Be independent'' is a property a single context will imitate. ``Launch five separate instances. Each sees only this file. Report each instance's identifier'' is a mechanism that can be checked.
+\item \emph{Audit instance counts from logs.} The executor's own log answered the question in seconds once it was asked. It should have been asked in round~1.
+\item \emph{Treat apparent diversity as a symptom, not a virtue.} In this experiment the most ``independent-looking'' family was the least independent.
+\item \emph{Keep the bijection warning in view.} A forward re-check is meaningless for bijective pipelines. Only comparison with ground truth tests a result.
+\end{enumerate}
+
+\section{Data availability}
+The complete record is in this repository under \texttt{WolfPackImageInversion/}: every prompt, every raw reply (verbatim), the message board, the orchestration and execution tools, the state files with all votes, the peer-review tables and the analysis code. The images themselves (the three originals, the puzzle images and every intermediate image) are not published. The originals include a portrait of a person and a record sleeve, and every intermediate image can be inverted back to the originals with the pipeline now disclosed. SHA-256 hashes of all withheld images are listed instead.
+
+\section*{Acknowledgements}
+The task, rules, bonus round, peer review and the decision to publish this failure are the researcher's. The executor (Claude) wrote the prompts, including the flawed one, ran the Claude family, executed every step and wrote this report. GPT and Gemini sub-agents contributed all proposals, votes and reviews quoted in the record.
+
+\end{document}
