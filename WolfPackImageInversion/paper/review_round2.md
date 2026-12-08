@@ -236,7 +236,7 @@ GPT 实际采用的方式，恰恰说明可以先启动多个实例，再由主�
 | P0 §5.5 因果句 | 按建议改写，并补一句“不知道 Claude 和 Gemini 隔离运行时会怎样投票” |
 | P0 冻结 commit | v1 `96b17f3`，v2 `6c6a9ad`，v3 冻结在 git tag `wolfpack-exp1-v3` |
 | P1 缺失样本与平均方式 | 说明表 4 是“先每轮平均再平均”；新增表 5，给出三种汇总（每轮均值的均值、合并可用对、跳过对记 0）。两个扮演家族在三种口径下都远高于 GPT 和跨家基线，但 Claude 与 Gemini 之间的先后不稳定。分析代码新增 `sensitivity()`，输出 `analysis/out/numov_sensitivity.csv` |
-| P1 模型版本与环境 | 新增 §2.3，按潘的记录写明 Claude Opus 5.5（xhigh）、GPT 6.2（max），并注明各家推理等级名称不可横向比较。Gemini 的记录前后不一致（Neon Extra High 与 Gemini 4 Carbon high），正文如实写出，待潘确认 |
+| P1 模型版本与环境 | 新增 §2.3，按潘的记录写明 Claude Opus 5.5（xhigh）、GPT 6.2（max）、Gemini Neon Extra High（全程），并注明各家推理等级名称不可横向比较 |
 | P1 GPT 证据一致性 | 表 3、表 4 和图例都标注“依据研究者观察，无日志”。表 3 另披露第 8 轮 GPT 压缩上下文后主代理介入、潘提醒后重交、事后核验版决策字段一致 |
 | P2 Conclusion | 新增 §7 |
 | 2.2 六种参数化历史 | 明确写出 3×2=6，并注明是下界 |
