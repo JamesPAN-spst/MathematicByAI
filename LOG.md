@@ -71,6 +71,7 @@
 - 报告 v1：*One word, fifteen agents: a failed multi-model image-inversion experiment and what its records reveal about collapsed sub-agent independence*（署名 JamesGCG，10 页）
 - 报告 v2（12-08，按外部审稿意见大修，结论为 Major Revision）：*One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment*（11 页）
 - 报告 v3（12-08，第 2 轮审稿结论为 Minor Revision，按意见小修，13 页，git tag `wolfpack-exp1-v3`）
+- 报告 v3.1（12-08，第 3 轮审稿结论为 Accept with Minor Corrections，纠错后冻结，13 页，git tag `wolfpack-exp1-v3.1`）
 - **所用模型**：
   - Claude Opus 5.5，推理等级 xhigh（执行者，同时负责 Claude 家子代理）
   - GPT 6.2，推理等级 max
