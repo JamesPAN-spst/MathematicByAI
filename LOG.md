@@ -92,7 +92,7 @@
 
 ## 2026-12-08（至 12-09）· 实验⑤ 狼群模式图像反解（DeepSeek 单模型，20 场）
 
-- 目录：[`WolfPackImageInversion/ds/`](WolfPackImageInversion/ds/)
+- 目录：[`WolfPackImageInversion/`](WolfPackImageInversion/)（报告在 `paper/ds/`，程序和数据在 `ds/`）
 - 报告：*From conjecture to verification: a process study of a single-model “wolf pack” solving an inverse problem*（署名 JamesGCG）
   - v1（12-09，13 页）
   - v2（12-09，按 Gemini 与 Codex 第 1 轮意见修订，16 页）
