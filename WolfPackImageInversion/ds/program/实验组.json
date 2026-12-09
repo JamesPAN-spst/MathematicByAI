@@ -1,0 +1,24 @@
+{
+  "组名": "对照组1",
+  "题图组": 1,
+  "每格次数": 3,
+  "费用上限": 80,
+  "每场费用上限": 10,
+  "只在非高峰跑": true,
+  "固定设置": {
+    "model": "deepseek-flash",
+    "effort": "max",
+    "n": 15,
+    "vision": true,
+    "persist": false,
+    "max_tool_calls": 16,
+    "max_tokens": null
+  },
+  "格": [
+    {"名": "主线有python", "mode": "main",  "tools": true},
+    {"名": "主线无python", "mode": "main",  "tools": false},
+    {"名": "附加有python", "mode": "bonus", "tools": true},
+    {"名": "附加无python", "mode": "bonus", "tools": false}
+  ],
+  "备注": "此前的单次试跑不计入本组：DS实验1（主线有python）、DS实验1-2（主线无python）、DS附加1（附加有python，接着 DS实验1 的子代理，整场一个会话）、DS附加1-2（附加有python，新开，整场一个会话）、DS附加1-3（附加无python，新开）。"
+}

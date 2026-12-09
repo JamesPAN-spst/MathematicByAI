@@ -1,0 +1,37 @@
+{
+ "name": "DS实验2",
+ "mode": "main",
+ "group": 2,
+ "exp": 2,
+ "created": "2026-12-08T22:53:30Z",
+ "cfg": {
+  "model": "deepseek-flash",
+  "effort": "max",
+  "n": 15,
+  "tools": false,
+  "vision": true,
+  "persist": false,
+  "max_tool_calls": 16,
+  "max_tokens": null
+ },
+ "sources": {
+  "A": "实验2-01-弹吉他-avif.png",
+  "B": "实验2-02-唱片封面.png",
+  "C": "实验2-03-肖像.png"
+ },
+ "round": 1,
+ "phase": "提议",
+ "stack": [
+  {
+   "dir": "S0",
+   "step": null
+  }
+ ],
+ "retractions": 0,
+ "rounds": [],
+ "cand": null,
+ "king": null,
+ "done": false,
+ "cost": 0.0,
+ "cur": null
+}

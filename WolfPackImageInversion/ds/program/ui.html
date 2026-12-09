@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>单模型狼群实验 · DeepSeek</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6e6e73; --line:#e3e3e8; --bg:#fafafa; --card:#fff; --acc:#2456d6; --ok:#1a7f37; --warn:#b26a00; --bad:#c62828; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:1180px; margin:0 auto; padding:28px 32px 80px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  .sub { color:var(--muted); margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:18px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  label { color:var(--muted); }
+  input, select { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  input[type=number] { width:70px; }
+  button { font:inherit; padding:6px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+  button:disabled { opacity:.45; cursor:default; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#eef1f8; color:var(--acc); }
+  .badge.mock { background:#fff3e0; color:var(--warn); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size:12px; }
+  .s-done { color:var(--ok); } .s-running, .s-queued { color:var(--acc); } .s-error, .s-bad_format { color:var(--bad); }
+  .kv { display:grid; grid-template-columns: 120px 1fr; gap:4px 12px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  .msg { padding:8px 12px; border-radius:6px; margin-top:12px; white-space:pre-wrap; }
+  .msg.err { background:#fdecea; color:var(--bad); }
+  .msg.ok { background:#e9f6ec; color:var(--ok); }
+  textarea { width:100%; height:320px; font:12px/1.5 Consolas, monospace; border:1px solid var(--line); border-radius:6px; padding:10px; }
+  .copied { color:var(--ok); margin-left:8px; }
+  .files button { margin:0 6px 6px 0; font-size:12px; padding:3px 9px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>单模型狼群实验 · DeepSeek <span id="mode"></span></h1>
+  <div id="grp" class="msg ok" style="display:none;white-space:pre-wrap"></div>
+  <div class="sub">每个子代理是一个独立的 API 会话；表格里的会话 id 由本程序生成，请求 id 由 DeepSeek 返回。所有文本自动收集，可以一键复制。</div>
+
+  <div class="card">
+    <h2>API key</h2>
+    <div class="row">
+      <input id="key" type="password" placeholder="sk-…（只存在内存里；也可以放 key.txt）" style="width:360px">
+      <button onclick="saveKey()">保存</button>
+      <span id="keystate"></span>
+      <span id="peak" class="badge"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>实验</h2>
+    <div class="row">
+      <label>已有</label><select id="exp" onchange="pick()"></select>
+      <span style="flex:1"></span>
+    </div>
+    <details style="margin-top:12px">
+      <summary>新建实验</summary>
+      <div class="row" style="margin-top:12px">
+        <label>类型</label><select id="etype" onchange="if (this.value === 'bonus') $('g').value = 1"><option value="main">主线（四步都要找）</option><option value="bonus">附加轮（四步照旧；另给原图、f1 f2 精确值、f3 f4 名字）</option></select>
+        <label>题图组</label><select id="g"></select>
+        <label>模型</label><select id="model"><option>deepseek-flash</option><option>deepseek-v4-pro</option></select>
+        <label>推理</label><select id="effort"><option>high</option><option>max</option><option>low</option><option>none</option></select>
+        <label>子代理数</label><input id="n" type="number" min="2" max="30" value="15">
+        <label>每阶段 python 上限</label><input id="mtc" type="number" min="0" max="60" value="16">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label><input id="tools" type="checkbox" checked> python 工具</label>
+        <label><input id="vision" type="checkbox" checked> 图片输入（只对 deepseek-flash 有效）</label>
+        <label><input id="persist" type="checkbox"> 每个子代理整场实验用同一个会话（默认每阶段新开）</label>
+        <label><input id="cont" type="checkbox" checked> 附加轮接着同组上次主线实验的子代理（各带自己的全部对话；模型、推理等级、子代理数等沿用那次，整场一个会话）</label>
+        <button class="primary" onclick="newExp()">新建</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="statusCard" style="display:none">
+    <h2 id="title"></h2>
+    <div class="kv" id="kv"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="primary" id="bAuto" onclick="autoRun()">一键跑完</button>
+      <button id="bRun" onclick="run()">运行本阶段</button>
+      <button id="bRetry" onclick="retry()">重跑没成功的子代理</button>
+      <button id="bStop" onclick="stopRun()">停止</button>
+      <span style="flex:1"></span>
+      <button class="primary" id="bClose" onclick="closePhase(false)">收束本阶段</button>
+      <button id="bForce" onclick="closePhase(true)">强制收束（缺的算弃权）</button>
+      <button id="bTruth" onclick="truth()" style="display:none">与原图比对</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card" id="agentsCard" style="display:none">
+    <h2>子代理</h2>
+    <table><thead><tr><th>子代理</th><th>状态</th><th>会话 id</th><th>DeepSeek 请求 id</th><th>调用</th><th>python</th><th>费用 $</th><th>交了没</th></tr></thead><tbody id="agents"></tbody></table>
+  </div>
+
+  <div class="card" id="copyCard" style="display:none">
+    <h2>收集的文本（一键复制）</h2>
+    <div class="row">
+      <button class="primary" onclick="copyWhich('phase')">复制本阶段</button>
+      <button onclick="copyWhich('phasecode')">复制本阶段代码记录</button>
+      <button onclick="copyWhich('round')">复制本轮（提议 + 投票 + 计票）</button>
+      <button onclick="copyWhich('lastround')">复制上一轮</button>
+      <button onclick="copyWhich('summary')">复制汇总</button>
+      <button onclick="copyWhich('all')">复制全部</button>
+      <button onclick="copyWhich('allcode')">复制全部代码记录</button>
+      <span id="copied" class="copied"></span>
+    </div>
+    <div class="files" id="files" style="margin-top:14px"></div>
+    <textarea id="preview" readonly placeholder="点上面的按钮，复制的同时会在这里显示。"></textarea>
+  </div>
+</main>
+<script>
+let NAME = localStorage.getItem('wolfds_exp') || '';
+let FOLLOW = true;   // 实验组进行中：没手动选过实验时，自动跟着正在跑的那场
+let VIEW = null;
+const $ = id => document.getElementById(id);
+for (let i = 1; i <= 8; i++) $('g').insertAdjacentHTML('beforeend', `<option value="${i}">第 ${i} 组</option>`);
+$('g').value = 1;
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+function esc(s) { return String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function say(t, ok) { $('msg').innerHTML = t ? `<div class="msg ${ok ? 'ok' : 'err'}">${esc(t)}</div>` : ''; }
+
+async function refresh() {
+  let j;
+  try { j = await api('/api/state?name=' + encodeURIComponent(NAME)); } catch (e) { return; }
+  $('mode').innerHTML = j.mock ? '<span class="badge mock">模拟模式 · 不调用 API</span>' : '';
+  $('keystate').textContent = j.key_set ? '已设置' : (j.mock ? '模拟模式不需要' : '未设置');
+  $('peak').textContent = j.peak ? '现在是 DeepSeek 高峰价时段' : '现在是非高峰价（半价）';
+  const sel = $('exp'), cur = sel.value;
+  if (sel.options.length !== j.exps.length || [...sel.options].some((o, i) => o.value !== j.exps[i])) {
+    sel.innerHTML = j.exps.map(x => `<option>${esc(x)}</option>`).join('') || '<option value="">（还没有）</option>';
+  }
+  $('grp').style.display = j.group ? '' : 'none';
+  if (j.group) $('grp').textContent = j.group.line || '';
+  if (j.group && j.group.current && FOLLOW && j.exps.includes(j.group.current)) NAME = j.group.current;
+  if (!j.exps.includes(NAME) && j.exps.length) { NAME = j.exps[j.exps.length - 1]; }
+  sel.value = NAME;
+  VIEW = j.view;
+  const show = !!VIEW;
+  ['statusCard', 'agentsCard', 'copyCard'].forEach(id => $(id).style.display = show ? '' : 'none');
+  if (!show) return;
+  const v = VIEW, c = v.cfg;
+  const bonus = v.mode === 'bonus';
+  const where = `${bonus ? '附加轮 · ' : ''}第 ${v.round} 轮 · ${v.phase}阶段 · 要找 f${v.k}`;
+  $('title').textContent = `${v.name} · ${v.done ? '已结束' : where}${v.auto ? ' · 一键跑完进行中' : ''}`;
+  const stack = v.stack.map(e => `f${e.k}=${e.op}${JSON.stringify(e.p)}（${e.king}）`).join(' → ') || '（无）';
+  const setting = ['设置', `${c.model} · effort ${c.effort} · 子代理 ${c.n} 个 · python ${c.tools ? '开' : '关'} · 图片 ${c.vision && c.model === 'deepseek-flash' ? '开' : '关'} · ${c.persist ? '整场一个会话' : '每阶段新开会话'}`];
+  const truthRow = v.truth_exact == null ? [] : [['与原图比对', v.truth_exact ? '逐像素复原成功' : '没有逐像素复原']];
+  const rows = bonus ? [
+    setting,
+    ['已知', `原图；f1 = ${v.bonus.f1.op} ${JSON.stringify(v.bonus.f1.p)}；f2 = ${v.bonus.f2.op} ${JSON.stringify(v.bonus.f2.p)}`],
+    ['只给方法名', `f3 = ${v.bonus.f3}（求 m），f4 = ${v.bonus.f4}（求 k）`],
+    ['子代理', v.from ? `接着 ${v.from} 的 ${c.n} 个（各带自己的全部对话）` : '新开的'],
+    ['狼王', v.king ? v.king + (v.from && !v.stack.length ? `（${v.from} 的最后一任）` : '') : '（还没有）'],
+    ['反解栈', stack], ['撤回', `${v.retractions}/3`],
+    ...truthRow, ['累计费用', '$' + v.cost.toFixed(4)],
+  ] : [
+    setting,
+    ['狼王', v.king || '（还没有）'], ['候选集', (v.cand || []).join(', ') || '（无）'],
+    ['反解栈', stack], ['撤回', `${v.retractions}/3`], ...truthRow, ['累计费用', '$' + v.cost.toFixed(4)],
+    ...(v.startup ? [['主代理启动', v.startup.status || '未运行']] : []),
+  ];
+  $('kv').innerHTML = rows.map(([a, b]) => `<div>${a}</div><div>${esc(b)}</div>`).join('');
+  $('agents').innerHTML = v.agents.map(a => `<tr><td>${a.label}</td><td class="s-${a.status}">${esc(a.status)}${a.error ? '<br><span class="mono">' + esc(a.error) + '</span>' : ''}</td>
+    <td class="mono">${esc(a.session_id || '')}</td><td class="mono">${(a.ids || []).map(esc).join('<br>')}</td><td>${a.calls || 0}</td><td>${a.tool_calls || 0}</td>
+    <td>${(a.cost || 0).toFixed(4)}</td><td>${a.got ? '✓' : ''}</td></tr>`).join('');
+  const busy = v.running || v.auto;
+  $('bAuto').disabled = busy || v.done;
+  $('bRun').disabled = busy || v.done; $('bRetry').disabled = busy || v.done; $('bStop').disabled = !busy;
+  $('bClose').disabled = busy || v.done; $('bForce').disabled = busy || v.done;
+  $('bTruth').style.display = v.done ? '' : 'none';
+  if (j.error) say('后台出错：' + j.error);
+  $('files').innerHTML = v.files.map(f => `<button onclick="copyFile('${esc(f)}')">${esc(f.replace('.md', ''))}</button>`).join('');
+}
+setInterval(refresh, 2000);
+refresh();
+
+function pick() { FOLLOW = false; NAME = $('exp').value; localStorage.setItem('wolfds_exp', NAME); say(''); refresh(); }
+async function saveKey() { try { await api('/api/key', {key: $('key').value}); $('key').value = ''; refresh(); } catch (e) { say(e.message); } }
+async function newExp() {
+  const cfg = {model: $('model').value, effort: $('effort').value, n: +$('n').value, tools: $('tools').checked, vision: $('vision').checked,
+               persist: $('persist').checked, max_tool_calls: +$('mtc').value};
+  try { const j = await api('/api/new', {group: +$('g').value, cfg, mode: $('etype').value, cont: $('cont').checked}); NAME = j.name; localStorage.setItem('wolfds_exp', NAME); say('已新建 ' + j.name, true); refresh(); }
+  catch (e) { say(e.message); }
+}
+async function run() { try { await api('/api/run', {name: NAME}); say(''); refresh(); } catch (e) { say(e.message); } }
+async function autoRun() {
+  if (!confirm('一键跑完：自动运行每个阶段，没交的子代理最多重跑 2 次，然后收束；一直到实验结束，最后与原图比对。中途可以点“停止”。开始吗？')) return;
+  try { await api('/api/auto', {name: NAME}); say('一键跑完已开始', true); refresh(); } catch (e) { say(e.message); }
+}
+async function retry() {
+  const bad = VIEW.agents.filter(a => !a.got).map(a => a.label);
+  if (!bad.length) return say('都交了，不用重跑', true);
+  try { await api('/api/run', {name: NAME, only: bad}); say('重跑：' + bad.join('、'), true); refresh(); } catch (e) { say(e.message); }
+}
+async function stopRun() { try { await api('/api/stop', {name: NAME}); say('已请求停止：正在等的请求返回后停下（一键跑完也会停在当前阶段）', true); } catch (e) { say(e.message); } }
+async function closePhase(force) {
+  if (force && !confirm('没交的子代理按弃权算，确定吗？')) return;
+  try { const j = await api('/api/close', {name: NAME, force}); say(j.text, true); refresh(); } catch (e) { say(e.message); }
+}
+async function truth() { try { const j = await api('/api/truth', {name: NAME}); say(j.text, true); refresh(); } catch (e) { say(e.message); } }
+
+async function copyText(t) {
+  $('preview').value = t;
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { $('preview').select(); document.execCommand('copy'); }
+  $('copied').textContent = t ? `已复制 ${t.length} 字` : '没有内容';
+  setTimeout(() => $('copied').textContent = '', 4000);
+}
+async function getText(which, r) {
+  const j = await api(`/api/text?name=${encodeURIComponent(NAME)}&which=${encodeURIComponent(which)}${r ? '&r=' + r : ''}`);
+  return j.text;
+}
+async function copyWhich(w) {
+  const v = VIEW; if (!v) return;
+  const rr = String(v.round).padStart(2, '0');
+  let t = '';
+  if (w === 'phase') t = await getText(`R${rr}_${v.phase}.md`);
+  else if (w === 'phasecode') t = await getText(`R${rr}_${v.phase}_代码.md`);
+  else if (w === 'round') t = await getText('round', v.round);
+  else if (w === 'lastround') t = await getText('round', v.done ? v.round : v.round - 1);
+  else t = await getText(w);
+  copyText(t);
+}
+async function copyFile(f) { copyText(await getText(f)); }
+</script>
+</body>
+</html>
