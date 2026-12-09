@@ -1,0 +1,5593 @@
+{
+ "name": "对照组1修正-附加无python-1",
+ "mode": "bonus",
+ "group": 1,
+ "exp": 1,
+ "created": "2026-12-09T13:29:50Z",
+ "cfg": {
+  "model": "deepseek-flash",
+  "effort": "max",
+  "n": 15,
+  "tools": false,
+  "vision": true,
+  "persist": false,
+  "max_tool_calls": 16,
+  "max_tokens": null
+ },
+ "sources": {
+  "A": "实验1-01-弹吉他-avif.png",
+  "B": "实验1-02-唱片封面.png",
+  "C": "实验1-03-肖像.png"
+ },
+ "bonus": {
+  "f1": {
+   "op": "diffuse",
+   "p": {
+    "pass": 2,
+    "seed": 42,
+    "iv": 77
+   }
+  },
+  "f2": {
+   "op": "mulmod",
+   "p": {
+    "k": 139,
+    "b": 11
+   }
+  },
+  "f3": "xor",
+  "f4": "cat"
+ },
+ "from": null,
+ "prev_king": null,
+ "round": 4,
+ "phase": "投票",
+ "stack": [
+  {
+   "dir": "S0",
+   "step": null
+  },
+  {
+   "dir": "S1_R1",
+   "step": {
+    "k": 4,
+    "op": "cat",
+    "p": {
+     "k": 5
+    },
+    "method": "inv",
+    "round": 1,
+    "king": "DS-9"
+   }
+  },
+  {
+   "dir": "S2_R2",
+   "step": {
+    "k": 3,
+    "op": "xor",
+    "p": {
+     "m": 90
+    },
+    "method": "inv",
+    "round": 2,
+    "king": "DS-2"
+   }
+  },
+  {
+   "dir": "S3_R3",
+   "step": {
+    "k": 2,
+    "op": "mulmod",
+    "p": {
+     "k": 139,
+     "b": 11
+    },
+    "method": "inv",
+    "round": 3,
+    "king": "DS-2"
+   }
+  },
+  {
+   "dir": "S4_R4",
+   "step": {
+    "k": 1,
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "round": 4,
+    "king": "DS-2"
+   }
+  }
+ ],
+ "retractions": 0,
+ "rounds": [
+  {
+   "round": 1,
+   "k": 4,
+   "tally": {
+    "DS-5": 1,
+    "DS-8": 0,
+    "DS-10": 1,
+    "DS-6": 0,
+    "DS-3": 0,
+    "DS-11": 1,
+    "DS-1": 1,
+    "DS-13": 0,
+    "DS-2": 1,
+    "DS-15": 0,
+    "DS-9": 8,
+    "DS-14": 1,
+    "DS-7": 0,
+    "DS-4": 1,
+    "DS-12": 0
+   },
+   "cross": {
+    "DS-5": 0,
+    "DS-8": 0,
+    "DS-10": 0,
+    "DS-6": 0,
+    "DS-3": 0,
+    "DS-11": 0,
+    "DS-1": 0,
+    "DS-13": 0,
+    "DS-2": 0,
+    "DS-15": 0,
+    "DS-9": 0,
+    "DS-14": 0,
+    "DS-7": 0,
+    "DS-4": 0,
+    "DS-12": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "DS-10": {
+     "to": "DS-10",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-3": {
+     "to": "DS-9",
+     "second": "DS-3",
+     "retract": null
+    },
+    "DS-13": {
+     "to": "DS-9",
+     "second": "DS-13",
+     "retract": null
+    },
+    "DS-7": {
+     "to": "DS-9",
+     "second": "DS-7",
+     "retract": null
+    },
+    "DS-12": {
+     "to": "DS-9",
+     "second": "DS-4",
+     "retract": null
+    },
+    "DS-11": {
+     "to": "DS-11",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-1": {
+     "to": "DS-1",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-15": {
+     "to": "DS-9",
+     "second": "DS-4",
+     "retract": null
+    },
+    "DS-2": {
+     "to": "DS-2",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-5": {
+     "to": "DS-5",
+     "second": "DS-1",
+     "retract": null
+    },
+    "DS-4": {
+     "to": "DS-4",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-8": {
+     "to": "DS-9",
+     "second": "DS-4",
+     "retract": null
+    },
+    "DS-9": {
+     "to": "DS-9",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-6": {
+     "to": "DS-9",
+     "second": "DS-4",
+     "retract": null
+    },
+    "DS-14": {
+     "to": "DS-14",
+     "second": "DS-9",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "DS-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "phase"
+     ],
+     "cross_evidence": "(a) 三张原图差异极大（一张亮背景下的人像，背景中有大字和签名；一张暗背景下的人像；一张持吉他的小图），但三张当前图的全部指纹几乎逐项相同（均值约 128±0.3，标准差 73.7–74.0，位平面 0.50，平均绝对差 85.0–85.4，FFT 环占比相同，DCT 的 AC 系数全部约为 58–61）。这说明“diffuse+LUT”已经把内容完全白化，末级算子对三类不同内容的作用必须是无偏的测度保持映射；这与 cat（以及 block 类置换）一致，与相位打乱一致，但与任何引入结构或减少灰度的算子都不符。(b) 三图两两像素相关为 −0.007/0.004/−0.004，同位置相等比例为 0.004（约 1/256 的偶然水平），值 0 位置的 Jaccard 为 0.000–0.004。这三者互相独立说明管线对每张图都是“逐像素一一对应”，没有共用掩码的塌缩（例如 histeq、quant 那类多对一映射会提高同位置相等的比例，并在三图之间留下共同的结构）。因此第 4 级必然把白噪声映射成同等白噪声。(c) 边界跳变比在三图上都约为 1（没有 16×16/64×64 的分块接缝），说明末级没有引入块结构；但 block 置换本身就是无接缝的，所以不能用这一点区分 block 与 cat，只能靠题面的公开信息取 cat。(d) 因为这三张图都是“无特征”的白噪声，k 的任何取值都会得到同一套指纹；三图交叉能确认的是“末级是（近似）恒等的保持测度的像素置换”，但无法提供 k 的线索，所以 k 由默认值先验决定。如果 k 猜错，本轮的复核数仍会是 0（cat 是双射），真正的校验要等到逆向 xor、mulmod、diffuse 之后，图像变为图片时才能看出端倪。",
+     "conf": "10"
+    },
+    "DS-8": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "block",
+      "affine",
+      "phase",
+      "lowpass"
+     ],
+     "cross_evidence": "A、B、C 的原图差异极大（吉他肖像、带大字浅色区域的专辑封面、近景肖像），若 f4 是逐点、邻域或频率算子，三张当前图应保留各自不同的直方图/平滑度/频谱痕迹；实际三图却收敛到几乎相同的均匀直方图（两两直方图 L1 仅 0.065/0.067/0.068，接近独立均匀场的抽样水平）、相同的位平面 0.50、相同的 FFT 环能量和相同的近零相关。这说明 f3 之前的值域已被 f1 diffuse 充分打散，f4 只做位置置换，不做值域混合。三图同位置相等比例仅 0.004（≈1/256=0.003906），两两像素相关≈0，说明三图是相互独立的近似均匀场；由于三图共用同一个 cat 置换，置换后仍应保持“独立均匀”，这与观察一致，也排除了 f4 是逐点置换（xor/mulmod 等）会造成的三图直方图同步偏移。块置换 b=4/8/16/32/64 的边界跳变比在三图均约 0.97–1.04，无块边界结构，排除 block；四角 16×16 均值约 121–139 的起伏在 256 像素均值标准误约 4.6 下属正常白噪声起伏，不构成几何插值留下的零值/重复值证据。结论：三图一致地只支持“纯双射像素置换”，即 cat；三图不一致的细节只来自各自原图经 diffuse 后的不同随机链，不能为 k 提供可辨信息，因此取默认 k=5 并用 inv 退回 f4 的输入。",
+     "conf": "20"
+    },
+    "DS-10": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "phase",
+      "xor",
+      "mulmod",
+      "histeq"
+     ],
+     "cross_evidence": "三张原图差异极大（暗背景人像、高对比带字专辑封面、另一幅人像），但三张当前图统计几乎相同：均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、直方图非均匀度 0.058/0.062/0.060、四角 16×16 均值都在 121–139（16×16 均值抽样 σ≈4.6）、列边界跳变比 0.966–1.036 在噪声内。两两像素相关 −0.007/0.004/−0.004、同位置相等率 0.004、0 值 Jaccard 0.000–0.004：三图完全去相关、无共同空间结构。这交叉证明：(a) 把三种不同结构抹成同一噪声统计的是已知的 diffuse，而不是 cat——cat 保留直方图，若 cat 之前还有原图结构/非均匀直方图，三张当前图的直方图不可能都平到泊松极限，故排除“前几步温和、cat 后仍能看出结构”的假设；(b) 三图统计同族说明 f3/f4 对三图是同一 (m,k)，排除逐图参数不同的假设；(c) 由于任何 k 只是对三图共同施加同一空间置换，三图两两关系、单图直方图与谱统计都不随 k 变化，排除“靠比较三图挑 k”的路径。因此三图只能共同支持本轮用 cat 的精确逆，参数只能按默认先验取 5。",
+     "conf": "25"
+    },
+    "DS-6": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 192
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "phase",
+      "diffuse",
+      "mulmod",
+      "xor"
+     ],
+     "cross_evidence": "(a) 三张原图内容差异极大（暗调室内吉他场景 / 高对比唱片封面带文字 / 浅背景人像），若管线任何一步保留了输入结构，三张输出应出现与各自原图对应的不同结构；但实测 A、B、C 的单图指纹几乎逐项相同：均值 127.4/127.8/128.0，标准差 74.0/73.7/73.9，直方图非均匀度 0.058/0.062/0.060，8 个位平面全部 0.50，FFT 各环带占比一致到 0.003，DCT 各 AC 阶均 ≈59 且平坦，块边界跳变比 b=4/8/16/32/64 全 ≈1（0.966–1.036 属抽样涨落），四角 16×16 均值仅在 127.5±4.6 的噪声涨落内。三图一致表明同一白化前级把不同内容全部抹平，输出与输入内容无关。(b) 两两之间：像素相关 −0.007/0.004/−0.004，同位置相等率 0.004≈1/256，直方图 L1 0.065–0.068 ≈ 两组独立均匀直方图的期望 L1（每级泊松差约 18，总计约 0.070），值=0 位置 Jaccard 0.000–0.004——三图互相独立，没有任何共享的几何痕迹可供差分。(c) 关键排除：几何算子若作用在非白噪声上，会以同一 k/同一参数在三图上留下相同方向性/块边界/条纹/环状痕迹；三图一致地没有这些痕迹，因此“cat 之前中间图带结构、可借三图差分反推 k”的路线被排除；同时 block（b=32/64 的边界比应显著偏离 1，实测 1.036/0.966/1.014）、affine/swirl（会留下方向性相关）作为 f4 的解释也被三图一致排除，f4 只能是作用在已白化中间图上的 cat，k 的几何作用被白噪声完全掩盖。三图唯一能互相印证的是“白化已彻底”，这与公开的 f1=diffuse(pass2,seed42,iv77) 强白化 + f2/f3 点置换一致。",
+     "conf": "35"
+    },
+    "DS-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "phase",
+      "xor",
+      "mulmod",
+      "diffuse"
+     ],
+     "cross_evidence": "关键点是 f4 对 A、B、C 施加的是同一个猫映射置换，所以任意“同位置”跨图统计量——像素相关、同位置相等比例、值 0 位置的 Jaccard——在 cat 前后严格不变；实测 A–B、A–C、B–C 相关约 -0.007/0.004/-0.004，同位置相等比例均约 0.004，说明三张图在 cat 之前已经是相互独立的随机图，无法用跨图对齐关系反推 k。同时三张图的单图径向 FFT、位平面比例、直方图非均匀度（0.058/0.062/0.060）和零相关特征高度一致，共同排除了“某一张图残留了可见剪切或块结构”的假设；三图一致地没有给出任何 k≠0 的几何证据。因此三图交叉只能说明当前步在统计上不可辨识，不能区分具体 k，只能采用默认先验。",
+     "conf": "12"
+    },
+    "DS-11": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "phase"
+     ],
+     "cross_evidence": "A、B、C 的尺寸、均值/标准差、灰度级数、位平面、FFT/DCT 轮廓几乎逐项相同，说明它们共享同一条 f1–f4 管线且 f4 对三图是同一个坐标置换。三图两两像素相关 -0.007/0.004/-0.004，同位置相等比例 0.004 左右（≈1/256），值=0 位置 Jaccard≈0，说明三张原图经过 `diffuse` 后已成为彼此独立的均匀噪声，`cat` 只是各自独立地重排坐标。三图都没有出现 block 边界跳变（b=4…64 的边界比约 0.97–1.04）、仿射/漩涡采样造成的边缘各向异性或 FFT 低频残留；这交叉排除了 f4 为邻域、值域或含插值几何算子的可能，支持 f4 是精确双射的 `cat`。但正因为三张图都已被白化，任意 \\(k\\) 下的 cat 置换都给出同样的“白噪声三图”，A/B/C 之间没有可用于对齐的公共纹理或同位置结构，所以三图交叉只能确认“是 cat、是同一参数”，不能进一步确定 \\(k\\) 的具体值。",
+     "conf": "8"
+    },
+    "DS-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "phase",
+      "histeq"
+     ],
+     "cross_evidence": "A、B、C 三图不仅各自呈白噪声，而且两两像素相关仅 -0.007～0.006，同位置相等比例 0.004（接近 1/256=0.0039），直方图 L1 距离 0.065～0.068（接近两个独立均匀直方图的抽样期望），值=0 位置的 Jaccard 仅 0.000～0.004；这说明三图之间没有任何共同的残余空间结构。假如 f1 没有充分白化、且 f4 是非平凡 cat_k，那么同一个 k 会对三图做同一坐标置换，三图交叉统计中应保留某种一致的边缘/方向性异常；实测没有这种共同异常，说明当前三图在 f4 这一步下是可交换的白噪声，交叉比较既不能支持某个特殊 k，也不支持 block/affine 等会留下可见几何痕迹的假设。三图之间均值、四角均值、FFT 环能量的微小差异均在抽样涨落范围内，不能区分为不同的 k；因此三图交叉证据与“cat 作用在已白化图像上、k 不可由统计量辨识”一致，只能退回默认先验 k=5，并用精确 inv 保证本步复核为 0，把真正的检验留给下一轮中间图。",
+     "conf": "38"
+    },
+    "DS-13": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "phase",
+      "diffuse",
+      "xor",
+      "mulmod"
+     ],
+     "cross_evidence": "三张原图内容差异极大（A 为持吉他场景、B 为专辑封面、C 为肖像），但当前 A/B/C 的尺寸、灰度级数、min/max、均值/标准差、直方图非均匀度、位平面比例、FFT 能量占比、DCT 各阶系数几乎完全一致，说明共同管线中 f1 已把三图都压成同分布的近白噪声。三图两两像素相关仅 -0.007–0.006，同位置相等比例仅 0.004，值 0 位置 Jaccard 仅 0.000–0.004，说明 f4 没有在三图间引入共享的值结构；任何逐点值变换型 f4（gamma/quant/mulmod/xor）都会使当前直方图与原图直方图产生可追踪的对应，且三图不会都呈现完全相同的均匀谱，故排除。三图中不一致的只有四角 16×16 均值和 b=64 跳变比等小幅波动；16×16 块均值在白噪声下的抽样标准差约 4.6，b=64 比值标准误约 0.04，这些差异均在随机涨落内，不能作为某个非零 k 在三图间稳定复现的证据。结论：三图交叉只能确认 f4 是保直方图的 cat 型位置置换，不能从白噪声指纹中唯一反推出 k；因此用默认 k=5，置信度偏低。",
+     "conf": "35"
+    },
+    "DS-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "affine",
+      "block",
+      "swirl",
+      "phase"
+     ],
+     "cross_evidence": "A、B、C 三图的直方图非均匀度仅 0.058–0.062（iid 均匀噪声的抽样涨落量级），相邻相关绝对值 ≤0.010，三图两两像素相关为 -0.007~0.006，同位置相等比例仅约 0.004，说明同一管线作用在三张差异很大的 Elvis 原图上后，空间信息已被 diffuse 充分白化；三图统计一致地支持“最后一步是全局双射置换”而非任何逐点/邻域/频域值变换。另一方面，三图直方图并非完全相同（A–B、A–C、B–C 的直方图 L1 距离约 0.065–0.068），这可由三张原图不同、diffuse 输出不同、再经同一个 xor/mulmod 点置换解释；而 cat 对每张图分别保持其直方图不变，与当前三图“各自近均匀但细节不同”完全吻合。由于三图在 cat 之前都近似 iid，任意 k 都会把三张噪声图分别变成统计上同类的噪声图，所以三图交叉只能确认 f4 是保持值多重集的全局置换（cat 类），不能从统计上排除其他 k；这也是本轮置信度不高的原因。",
+     "conf": "35"
+    },
+    "DS-15": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "gamma"
+     ],
+     "cross_evidence": "A、B、C 三张不同原图经过同一管线后给出几乎相同的白噪声指纹：直方图非均匀度 0.058/0.062/0.060，位平面全 0.50，FFT 环能量逐项相差不超过约 0.003，99% 半径 168.3/168.4/168.3。这说明最后的白化是 image-independent 的，已经被 f1 的扩散饱和，cat 无论取何 k 都只是在白噪声上再做一次置换，三图都不会保留可对齐的 k 依赖结构。三图两两像素相关为 −0.007/0.004/−0.004，同位置相等比例仅 0.004，值 0 位置的 Jaccard 为 0.000/0.002/0.004，说明不同原图经扩散后互不相关；若 cat 的某个 k 使三图在相同偏移处出现共同边缘或共同角点，才可能反推 k，但四角 16×16 均值只在 121–139 间随机波动（A:128,133,128,138；B:128,134,129,121；C:124,139,122,130），没有三图一致的方向性模式。另一方面，三图共同缺少块边界跳变（b=4..64 全部接近 1）和 FFT 各向异性，这与“f4 是纯像素置换的 cat”相容，并共同排除了 block、affine、swirl 等会引入固定几何伪影的末步假设。三图交叉只能确认 f4 是双射几何置换且其输入已被白化，不能进一步区分 cat 的 k；这正是本轮只能取默认 k=5 的原因。",
+     "conf": "15"
+    },
+    "DS-9": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "phase",
+      "diffuse",
+      "mulmod",
+      "xor"
+     ],
+     "cross_evidence": "A/B/C 的原图差异很大（弹吉他、专辑封面、肖像），但当前图的均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、直方图非均匀度 0.058/0.062/0.060、位平面 0.50、LSB 一致率 0.501/0.501/0.500、相邻相关 ≤0.01、FFT 壳占比几乎逐项相同；这说明三图经过同一 f1 后都成为同分布的近白噪声，f4 只做公共置换。三图两两像素相关 −0.007/0.004/−0.004，同位置相等比例 0.004（接近 1/256=0.0039），直方图 L1 0.065–0.068，值=0 位置 Jaccard 0.000–0.004，均与三张独立均匀噪声图一致；如果 f4 之前仍残留原图空间结构，或 f4 为带插值/块结构的几何算子，三图会共享非随机的空间/边界相关，实际没有。三图不一致的只是 16×16 块均值、0/255 计数和 b=64 边界比等有限样本涨落（例如角块均值 121–139，对应 256 像素块均值的抽样标准差约 4.6），不构成共同的 k 指纹。因此三图能有力地排除非置换类和“最后一步仍保留原图结构”的假设，但不能在三图上区分 cat 的 k；在没有可执行正向比对的情况下，取默认 k=5 是唯一自洽且非退化的选择。",
+     "conf": "55"
+    },
+    "DS-14": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma"
+     ],
+     "cross_evidence": "三张原图内容差别很大（三张不同 Elvis 照片），但当前 A、B、C 的均值/标准差、256 级直方图、位平面比例、FFT/DCT 能量和相邻相关几乎完全相同；两两同位置相等比例约 0.004≈1/256，恰为两幅独立均匀噪声的期望，像素相关≈0，说明 f1–f3 已把不同原图都压成统计上不可区分的白噪声。这个“三图一致”支持 f4 是纯置换的 cat（若是 block 会留下列边界跳变、affine/swirl 会留下采样或补零痕迹、邻域/频域算子会留下平滑或频带结构；这些在 b=4/8/…/64 边界比≈1 与 FFT 高熵分布中均未见）。但 cat_k 的同一 k 同时作用于三图只改变空间位置、不改变任何值分布或同位置跨图联合分布，故三图的交叉统计只能确认“是 cat 类置换”，不能区分具体 k；三图一致反而排除了任何会给某一 k 留下空间指纹的非置换假设，留下 k 不可辨识，取默认 5。",
+     "conf": "20"
+    },
+    "DS-7": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "phase",
+      "diffuse",
+      "xor",
+      "mulmod"
+     ],
+     "cross_evidence": "三图指纹几乎逐项一致：均值 127.4/127.8/128.0，std 74.0/73.7/73.9，直方图非均匀度均≈0.06，位平面全 0.50，相邻相关均在 ±0.01 内，FFT 99% 能量半径 168，DCT 各阶 AC≈59，四角 16×16 均值差（128/133/128/138 等）在 256 样本均值标准误 ≈4.6 的 1–2σ 内。这说明三张不同的猫王原图经同一 diffuse 后被同质化为同一 i.i.d. 均匀律：凡与位置无关的统计三图必然一致；凡与位置有关的统计（相邻相关随位移、块边界、四角）只有抽样噪声级差异，且没有共同的各向异性轴。若 w=xor_m(mulmod(diffuse(x))) 残留 raster 方向偏置，正确 k 会把它搬到 M^k(1,0) 方向并在三图平均中显现；实测水平/垂直/对角相关都 <0.01，说明 w 已各向同性，该检验对 192 个 k 不可分辨。交叉排除：block 要求三图共享块对齐边界（实测 b=4/8/16/32/64 跳变比 0.997–1.036，无对齐），affine/swirl 要求共享重采样几何（DCT 各向同性、无边缘模糊），phase 要求共享频谱改造（FFT/DCT 三图一致且为白谱），均被否定，留下 cat。三图同位置相等率 0.004≈1/256 的随机期望、互相关≈0，说明三图是独立噪声实现；两两 XOR 确实可消去 m（y_A⊕y_B=cat_k(u_A⊕u_B)，u_i=mulmod(diffuse(x_i))），但要算出 u_i 必须在已知原图上执行 f1/f2，在无 python 且禁试算下不可行——因此三图只能把 f4 锁到 cat，不能把 k 锁到唯一值；任何声称能从三图直接读出 k 的推理都隐含使用了被禁止的正向计算。",
+     "conf": "12"
+    },
+    "DS-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "block",
+      "affine",
+      "phase",
+      "histeq"
+     ],
+     "cross_evidence": "A、B、C 三图的单图指纹几乎逐项一致（均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、直方图非均匀度 0.058/0.062/0.060、位平面全部 0.50、偶数值占比约 0.500），说明同一管线把三张不同原图都推到了同一白噪声统计类；三图两两像素相关 -0.007/0.004/-0.004、同位置相等比例均约 0.004（接近独立随机图期望 1/256），值=0 位置 Jaccard 仅 0.000–0.004，排除三图来自同一原图或同一噪声底图。若 f4 是 block/affine/swirl/phase 等会在三图上留下一致的块边界、旋转方向或相位结构，但列边界跳变比 b=64 在三图分别为 1.036/0.966/1.014，方向不一致，FFT 能量占比三图一致且平坦，因此这些假设都被排除，只留下“cat 对已白噪声化图像做纯位置置换”这一解释。cat 作为同一置换作用在三张独立噪声图上，不改变任何单图或跨图相关指纹，所以 A、B、C 只能共同确认 f4 是 cat，不能共同确定 k；这也是采用默认 k=5 而不是从三图拟合参数的原因。",
+     "conf": "40"
+    },
+    "DS-12": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "cat",
+      "p": {
+       "k": 5
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "cat",
+      "block",
+      "affine",
+      "swirl",
+      "xor",
+      "mulmod",
+      "diffuse",
+      "gamma"
+     ],
+     "cross_evidence": "A、B、C 来自横构图、专辑封面、近景肖像三种差异很大的原图，但当前图却给出几乎相同的全局统计：三者均为 256 个灰度级、均值约 128、直方图非均匀度 0.058–0.062（约等于 65536 个像素均匀落入 256 级时的 0.0625）、位平面全 0.50、相邻相关绝对值 ≤0.01、同位置相等的比例约 0.004≈1/256、交叉相关约 0。这说明 f1+f2+f3 是强白化且对三图一致的过程：若是 block、affine、swirl 等带边界/插值/块结构的几何算子，三图应出现与图像内容无关的固定边界黑边、块边界跳变或方向性频谱；实测块边界跳变比接近 1（0.97–1.04，仅随机波动），没有这种伪影。cat 是纯像素置换、无插值、无补零，正好符合“直方图和灰度多重集完全保持、像素级统计呈白噪声”的现象。三图独立性也排除了“用 A/B/C 对齐找共同空间结构反推 k”的可能：因为 z 已近似 i.i.d. 均匀，任何公共的 k 置换都会把独立白噪声仍变成独立白噪声，同位置相等率和 Jaccard 都落在随机期望附近。故三图能共同确认 f4=cat，但不能提供 k 的信息；k=5 只是默认先验下的暂定值。",
+     "conf": "10"
+    }
+   },
+   "agents": {
+    "提议": {
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "提议",
+      "session_id": "0d68d49b-c656-4ca6-866a-cc7c540741eb",
+      "user_id": "wolf-1python1-DS-5-0d68d49b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:30:49Z",
+      "tool_calls": 0,
+      "cost": 0.008690100000000001,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10714,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 11805,
+       "reasoning_tokens": 10429
+      },
+      "ids": [
+       "ab83a408-2628-45f4-861a-804203600d38"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "提议",
+      "session_id": "21ca9417-5a58-48f4-996c-f90507727c2a",
+      "user_id": "wolf-1python1-DS-8-21ca9417",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:08Z",
+      "tool_calls": 0,
+      "cost": 0.0170295,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10714,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 25704,
+       "reasoning_tokens": 24739
+      },
+      "ids": [
+       "da4f03c6-9116-4dc0-90d4-d733bf23f779"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "提议",
+      "session_id": "f87e79d9-2d1d-4f6b-9ae2-3eb8df1f2156",
+      "user_id": "wolf-1python1-DS-10-f87e79d9",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:09Z",
+      "tool_calls": 0,
+      "cost": 0.01825635,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10721,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 27747,
+       "reasoning_tokens": 26704
+      },
+      "ids": [
+       "3b92a0b1-8998-4f4b-95fb-37e4afd35607"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "提议",
+      "session_id": "49c7a953-9362-4f87-960b-2cf9d6b4a7a9",
+      "user_id": "wolf-1python1-DS-6-49c7a953",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:16Z",
+      "tool_calls": 0,
+      "cost": 0.02044905,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10719,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 31402,
+       "reasoning_tokens": 30079
+      },
+      "ids": [
+       "36050b46-bf7e-4953-ba8c-1e7627a6205a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "提议",
+      "session_id": "026d39b2-71de-4dca-94cc-747c30643028",
+      "user_id": "wolf-1python1-DS-3-026d39b2",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:30Z",
+      "tool_calls": 0,
+      "cost": 0.019558950000000002,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10713,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 29920,
+       "reasoning_tokens": 29305
+      },
+      "ids": [
+       "54336f83-7409-4fce-b874-5be6b8bf66af"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "提议",
+      "session_id": "0cff6f16-c832-4af8-a6ce-0356cb4ff432",
+      "user_id": "wolf-1python1-DS-11-0cff6f16",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:37Z",
+      "tool_calls": 0,
+      "cost": 0.020173499999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10714,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 30944,
+       "reasoning_tokens": 30191
+      },
+      "ids": [
+       "e4bed82f-2d3b-4bc0-b5b3-69969144117c"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "提议",
+      "session_id": "4ef2e9ca-7eea-4f3a-95dd-baa7bafb2d39",
+      "user_id": "wolf-1python1-DS-1-4ef2e9ca",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:38Z",
+      "tool_calls": 0,
+      "cost": 0.020956649999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10719,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 32248,
+       "reasoning_tokens": 31385
+      },
+      "ids": [
+       "7aedc535-4ec6-470e-80d4-fc742e67911b"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "提议",
+      "session_id": "fba2341b-cc34-4f57-95c8-4020a9dbbbc7",
+      "user_id": "wolf-1python1-DS-13-fba2341b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:48Z",
+      "tool_calls": 0,
+      "cost": 0.02224335,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10717,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 34393,
+       "reasoning_tokens": 33496
+      },
+      "ids": [
+       "c3d036e4-2d8a-4a46-974f-7666b7eff789"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "提议",
+      "session_id": "0fbc3f5b-20d9-4887-96d8-2c7b048c9614",
+      "user_id": "wolf-1python1-DS-2-0fbc3f5b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:48Z",
+      "tool_calls": 0,
+      "cost": 0.02483505,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10719,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 38712,
+       "reasoning_tokens": 37857
+      },
+      "ids": [
+       "6658dde4-da56-48f9-ab4d-972d0e3a4114"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "提议",
+      "session_id": "ed233e60-ffa7-4d65-9dc7-b3c4a35cc68b",
+      "user_id": "wolf-1python1-DS-15-ed233e60",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:32:56Z",
+      "tool_calls": 0,
+      "cost": 0.02304015,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10717,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 35721,
+       "reasoning_tokens": 34568
+      },
+      "ids": [
+       "8361faa9-f918-49f3-89ee-7ea70d6febd1"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "提议",
+      "session_id": "5d90c3b3-92ad-41b9-956e-6792dddd3f0b",
+      "user_id": "wolf-1python1-DS-9-5d90c3b3",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:33:09Z",
+      "tool_calls": 0,
+      "cost": 0.024563099999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10718,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 38259,
+       "reasoning_tokens": 37328
+      },
+      "ids": [
+       "2f10ca9e-903d-4831-bc89-00ec98a3c8f3"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "提议",
+      "session_id": "1b0df406-dccf-4463-81b4-bafd3acecc62",
+      "user_id": "wolf-1python1-DS-14-1b0df406",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:33:19Z",
+      "tool_calls": 0,
+      "cost": 0.0247101,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10714,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 38505,
+       "reasoning_tokens": 37815
+      },
+      "ids": [
+       "7f5fb2b1-5d8e-40ca-b041-adfb6ac78cf5"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "提议",
+      "session_id": "635ca08a-57b3-4a0d-8988-5b0fbbb3739b",
+      "user_id": "wolf-1python1-DS-7-635ca08a",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:33:22Z",
+      "tool_calls": 0,
+      "cost": 0.02797275,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10717,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 43942,
+       "reasoning_tokens": 42662
+      },
+      "ids": [
+       "e534b98a-f04a-4073-9d1d-72b8b3ccda17"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "提议",
+      "session_id": "2d5e6205-dedf-41cb-8b48-1f240d7bb8fe",
+      "user_id": "wolf-1python1-DS-4-2d5e6205",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:33:42Z",
+      "tool_calls": 0,
+      "cost": 0.028141949999999995,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10717,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 44224,
+       "reasoning_tokens": 43389
+      },
+      "ids": [
+       "c25c6938-80fd-4b53-886c-445510d1f450"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "提议",
+      "session_id": "df404597-5772-46da-b4bb-954ecd0e08ec",
+      "user_id": "wolf-1python1-DS-12-df404597",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:29:51Z",
+      "ended": "2026-12-09T13:33:44Z",
+      "tool_calls": 0,
+      "cost": 0.028072049999999998,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10711,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 44109,
+       "reasoning_tokens": 43320
+      },
+      "ids": [
+       "2d95630f-8e07-4781-8d36-283dd2c8cf40"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    },
+    "投票": {
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "投票",
+      "session_id": "789ef542-6f82-4592-a535-a492ba5aeeb6",
+      "user_id": "wolf-1python1-DS-10-789ef542",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:49Z",
+      "tool_calls": 0,
+      "cost": 0.0023783999999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14892,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 241,
+       "reasoning_tokens": 119
+      },
+      "ids": [
+       "62e0b5f2-86b3-4d8e-bb58-9f8795fc4635"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "投票",
+      "session_id": "5f33e8d3-b721-44d4-a573-726c8b2d32c3",
+      "user_id": "wolf-1python1-DS-3-5f33e8d3",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:45Z",
+      "ended": "2026-12-09T13:33:49Z",
+      "tool_calls": 0,
+      "cost": 0.0025551,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14898,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 534,
+       "reasoning_tokens": 417
+      },
+      "ids": [
+       "2ad28931-039e-4111-8e52-8fdecb5e4a30"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "投票",
+      "session_id": "4707ec81-40ed-43b3-82fc-0419d628bf31",
+      "user_id": "wolf-1python1-DS-13-4707ec81",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:49Z",
+      "tool_calls": 0,
+      "cost": 0.0024675,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14894,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 389,
+       "reasoning_tokens": 308
+      },
+      "ids": [
+       "78e27e59-0380-4153-a603-838203ebab79"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "投票",
+      "session_id": "81c27406-6212-4317-b48e-82d6b6042fc7",
+      "user_id": "wolf-1python1-DS-7-81c27406",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:45Z",
+      "ended": "2026-12-09T13:33:49Z",
+      "tool_calls": 0,
+      "cost": 0.00260025,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14895,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 610,
+       "reasoning_tokens": 462
+      },
+      "ids": [
+       "909c5113-f530-427f-833a-51568dc59e10"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "投票",
+      "session_id": "6bcda6aa-7e9b-4e8d-a65e-b2386d4d47cf",
+      "user_id": "wolf-1python1-DS-12-6bcda6aa",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:50Z",
+      "tool_calls": 0,
+      "cost": 0.00253545,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14899,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 501,
+       "reasoning_tokens": 306
+      },
+      "ids": [
+       "9fcb583c-9184-4f97-9ba2-ad18e83f311a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "投票",
+      "session_id": "aaa092e4-1398-4ed7-b35a-3e5fa1fcf206",
+      "user_id": "wolf-1python1-DS-11-aaa092e4",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:50Z",
+      "tool_calls": 0,
+      "cost": 0.0025314,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14896,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 495,
+       "reasoning_tokens": 338
+      },
+      "ids": [
+       "95e02558-bc51-4869-b5d8-220e75515abf"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "投票",
+      "session_id": "6ebf9d49-b316-48ff-a663-ffa7f60502ff",
+      "user_id": "wolf-1python1-DS-1-6ebf9d49",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:45Z",
+      "ended": "2026-12-09T13:33:50Z",
+      "tool_calls": 0,
+      "cost": 0.0026865,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14894,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 754,
+       "reasoning_tokens": 622
+      },
+      "ids": [
+       "394d3601-0887-4a09-8240-3dbaa7887148"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "投票",
+      "session_id": "d199e399-6ea9-4830-9fb0-c6b22e344441",
+      "user_id": "wolf-1python1-DS-15-d199e399",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:50Z",
+      "tool_calls": 0,
+      "cost": 0.00263385,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14895,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 666,
+       "reasoning_tokens": 532
+      },
+      "ids": [
+       "234a1924-ef37-4f78-bf9e-b17d11a6163c"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "投票",
+      "session_id": "5d25d33c-dd24-4a43-beb4-91b598aaecc8",
+      "user_id": "wolf-1python1-DS-2-5d25d33c",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:45Z",
+      "ended": "2026-12-09T13:33:50Z",
+      "tool_calls": 0,
+      "cost": 0.0026508,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14896,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 694,
+       "reasoning_tokens": 559
+      },
+      "ids": [
+       "cc3e6960-fcbb-4e49-ae57-b95faa17ad21"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "投票",
+      "session_id": "230fd116-0dba-4cdd-9943-c39f0c40ae65",
+      "user_id": "wolf-1python1-DS-5-230fd116",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:45Z",
+      "ended": "2026-12-09T13:33:51Z",
+      "tool_calls": 0,
+      "cost": 0.00275985,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14895,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 876,
+       "reasoning_tokens": 731
+      },
+      "ids": [
+       "cb229cc5-a4d5-4628-b695-a82e08da236c"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "投票",
+      "session_id": "b78acc6d-4756-45a7-8c37-57b6b17604b0",
+      "user_id": "wolf-1python1-DS-4-b78acc6d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:45Z",
+      "ended": "2026-12-09T13:33:52Z",
+      "tool_calls": 0,
+      "cost": 0.0028898999999999995,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14898,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1092,
+       "reasoning_tokens": 960
+      },
+      "ids": [
+       "24281822-70eb-4316-952b-0b539c5a13db"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "投票",
+      "session_id": "ca5fc4c9-c11b-485d-aa0c-64feaafc9591",
+      "user_id": "wolf-1python1-DS-8-ca5fc4c9",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:53Z",
+      "tool_calls": 0,
+      "cost": 0.0030241499999999998,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14897,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1316,
+       "reasoning_tokens": 1165
+      },
+      "ids": [
+       "4d595d1f-a625-41db-a65c-9e6a2c242d3d"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "投票",
+      "session_id": "f275d375-3668-4241-b7ec-db36197cdaa1",
+      "user_id": "wolf-1python1-DS-9-f275d375",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:53Z",
+      "tool_calls": 0,
+      "cost": 0.0029817,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14894,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1246,
+       "reasoning_tokens": 1129
+      },
+      "ids": [
+       "f4dc6eb2-6e98-4002-81a0-e948b152cda6"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "投票",
+      "session_id": "57d67dcc-7e25-4d59-ba79-cafebbbb9eda",
+      "user_id": "wolf-1python1-DS-6-57d67dcc",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:45Z",
+      "ended": "2026-12-09T13:33:54Z",
+      "tool_calls": 0,
+      "cost": 0.00313665,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14895,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1504,
+       "reasoning_tokens": 1372
+      },
+      "ids": [
+       "6582ae33-6e1f-434a-addc-584c042882fa"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "投票",
+      "session_id": "62b73c9b-2f82-4adb-82a5-b29bca417228",
+      "user_id": "wolf-1python1-DS-14-62b73c9b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:46Z",
+      "ended": "2026-12-09T13:33:55Z",
+      "tool_calls": 0,
+      "cost": 0.0030354,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14896,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1335,
+       "reasoning_tokens": 1163
+      },
+      "ids": [
+       "ff646a20-7cdc-49ce-b567-46fcae58122f"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    }
+   },
+   "startup": null,
+   "cand_in_force": null,
+   "prev_king": null,
+   "outcome": "step",
+   "king": "DS-9",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "cat",
+    "p": {
+     "k": 5
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "cat",
+    "p": {
+     "k": 5
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65283
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65268
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65247
+     }
+    }
+   },
+   "king_changed": false,
+   "new_cand": [
+    "xor",
+    "mulmod",
+    "gamma",
+    "quant",
+    "histeq",
+    "phase",
+    "affine",
+    "block"
+   ],
+   "result_md": "### [2026-12-09T13:33:55Z] 程序：第 1 轮计票与执行\n\n| 提议 | 得票 |\n|---|---|\n| DS-9 | 8 |\n| DS-5 | 1 |\n| DS-10 | 1 |\n| DS-11 | 1 |\n| DS-1 | 1 |\n| DS-2 | 1 |\n| DS-14 | 1 |\n| DS-4 | 1 |\n\n弃权、无效票或未交：无。\n\n**狼王：DS-9**（得票最高）。执行 f4 = `cat` 参数 `{\"k\": 5}`，执行方式 `\"inv\"`，算子在该参数下为 bij。\n\n复核 f4(反解结果) 与反解前图：A: 0 像素不同（MAE 0），反解改动了 65283 像素；B: 0 像素不同（MAE 0），反解改动了 65268 像素；C: 0 像素不同（MAE 0），反解改动了 65247 像素。\n\n下一轮推荐候选算子集（狼王指定，非限制）：xor, mulmod, gamma, quant, histeq, phase, affine, block。"
+  },
+  {
+   "round": 2,
+   "k": 3,
+   "tally": {
+    "DS-15": 1,
+    "DS-7": 0,
+    "DS-9": 4,
+    "DS-5": 0,
+    "DS-10": 0,
+    "DS-6": 0,
+    "DS-11": 1,
+    "DS-13": 0,
+    "DS-2": 6,
+    "DS-1": 1,
+    "DS-12": 2,
+    "DS-4": 0,
+    "DS-3": 0,
+    "DS-8": 0,
+    "DS-14": 0
+   },
+   "cross": {
+    "DS-15": 0,
+    "DS-7": 0,
+    "DS-9": 0,
+    "DS-5": 0,
+    "DS-10": 0,
+    "DS-6": 0,
+    "DS-11": 0,
+    "DS-13": 0,
+    "DS-2": 0,
+    "DS-1": 0,
+    "DS-12": 0,
+    "DS-4": 0,
+    "DS-3": 0,
+    "DS-8": 0,
+    "DS-14": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "DS-2": {
+     "to": "DS-2",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-1": {
+     "to": "DS-1",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-7": {
+     "to": "DS-2",
+     "second": "DS-14",
+     "retract": null
+    },
+    "DS-9": {
+     "to": "DS-9",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-11": {
+     "to": "DS-11",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-12": {
+     "to": "DS-9",
+     "second": "DS-8",
+     "retract": null
+    },
+    "DS-13": {
+     "to": "DS-2",
+     "second": "DS-14",
+     "retract": null
+    },
+    "DS-6": {
+     "to": "DS-2",
+     "second": "DS-14",
+     "retract": null
+    },
+    "DS-8": {
+     "to": "DS-12",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-15": {
+     "to": "DS-15",
+     "second": "DS-12",
+     "retract": null
+    },
+    "DS-4": {
+     "to": "DS-2",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-14": {
+     "to": "DS-2",
+     "second": "DS-14",
+     "retract": null
+    },
+    "DS-3": {
+     "to": "DS-12",
+     "second": "DS-3",
+     "retract": null
+    },
+    "DS-5": {
+     "to": "DS-9",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-10": {
+     "to": "DS-9",
+     "second": "DS-10",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "DS-15": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三张原图都是 Elvis 灰度照片，具有明显的空间相关和偏斜直方图；但当前三图彼此像素相关约 -0.007/0.004/-0.004，同位置相等比例仅 0.004（≈1/256 的独立均匀期望），直方图 L1 距离 0.065~0.068，说明同一管线把三张不同原图独立地抹成了近似均匀噪声。三图的所有单图统计（均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、位平面、相关、FFT 能量分布、列边界跳变比）在误差范围内一致，这既佐证 f1 的强扩散（与公开的 diffuse 参数吻合），也说明 f3 的 xor 掩码不会在三图之间留下可供交叉比对的共同结构：无论 m 取何值，三图仍会各自呈现同样的均匀性，无法用“A、B、C 中哪些特征一致/不一致”来排除其他 m。三图交叉的净结论是：当前图确实是 f3 的输出而非噪声以外的其他算子，且 m 只能按参数先验选取 90；若 m 非默认，本轮在统计上不可识别。",
+     "conf": "60"
+    },
+    "DS-7": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "gamma",
+      "quant",
+      "histeq",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 来自内容与亮度完全不同的三张原图（A 为低对比暖调室内照，B 为高对比专辑封面含大片白底与黑字，C 为中对比肖像），但当前图三者的单图统计惊人一致：均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、非均匀度 0.058/0.062/0.060、位平面全 0.50、相邻相关均≈0、FFT 六档能量占比逐档相同、DCT 各阶约 59、块边界比全≈1；三图之间像素相关 -0.007/0.004/-0.004、同位置相等比例 0.004、0 位置 Jaccard 0.000/0.002/0.004。三图“一致地白”说明它们之前有一个强混合的全局算子（正是已知的 diffuse，其马尔可夫递推把任何直方图推向均匀），把原图的全部结构抹平；而“三图都无结构”一致地排除了当前可见步为几何类（cat/block/affine/swirl 会留下块边界比偏离 1、周期性格点或相关异常）与邻域/频域类（conv/median/morph/lowpass/dct 会使 FFT 低频能量偏高或 DCT 中高阶衰减、直方图出现间隔>1 或级数<256）；逐点类中 gamma/quant/mulmod 也会造成显著非均匀直方图与大量未用灰度级，与三图“256 级全用、间隔全 1、非均匀度≈泊松下限”矛盾。因此三图交叉独立地支持“本步是 xor”，但也同时说明：xor 的 m 只影响值的标签而不影响上述任何三图一致的统计量，交叉对比不能提供 m 的取值信息，只能通过“三图必须用同一个 m”约束后续验证（若最终三图同时恢复成各自原图，则 m 正确；若三图同时仍为噪声，则 m 错）。三图交叉还有一个用处：排除了“m 依赖图像”的可能（同一条管线、同一 m），因此只需一个全局 m。",
+     "conf": "30"
+    },
+    "DS-9": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "block",
+      "affine",
+      "gamma",
+      "histeq"
+     ],
+     "cross_evidence": "三图过同一管线、共用同一 m。三图之间像素相关 -0.007/0.004/-0.004，同位置相等比例 0.004≈1/256，值=0 位置的 Jaccard≤0.004，直方图 L1 0.065–0.068 与独立抽样的期望同量级，说明当前三图是三个互相独立的均匀噪声场：若 m 留下任何可测痕迹，三图应出现一致的、超出抽样噪声的共性（如按同一模式偏移的 0/255 计数或同位置直方图异常），但实测 0/255 计数为 270/251、243/271、269/271，全部落在 256±16 的抽样范围内。三图的位平面、相关、FFT 指纹（含 99% 能量半径 168.0–168.4）完全一致，说明当前层不存在几何或邻域残差，现在要剥的正是逐点 xor；这也反过来排除 block/affine：列边界跳变比 b=4/8/16/32/64 全在 0.97–1.03，没有块置换或仿射残留。同时三张原图（三张 Elvis 照片，直方图有峰、空间强相关）给出最终判据：正确的 m 应使 mulmod(diffuse(x_A))⊕m 逐像素等于当前图 A，且对 B、C 同时成立（等价于 m = u_i ⊕ t_i 的一次性代数判定，而不是枚举 m），但这需要正向算 diffuse，本实验没有计算工具，本轮无法执行，只能按默认先验取 m=90，并把最终检验留给末端与原图的比对。",
+     "conf": "45"
+    },
+    "DS-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "phase"
+     ],
+     "cross_evidence": "A、B、C 三张原图内容与直方图差异很大（Elvis 持琴照、专辑封面照、深底肖像），但经同一管线后统计上完全同质：直方图非均匀度 0.058/0.062/0.060、均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、位平面全 0.50、水平相邻一致率 0.500/0.500/0.497、相邻相关均≈0、平均绝对差≈85。三图两两直方图 L1 距离 0.065/0.067/0.068 恰好等于两个独立均匀多项分布的期望（每桶差 ~N(0,2·256)，ΣE|Δ|≈0.07·N），同位置相等率 0.004≈1/256，说明三图之间不共享任何残余结构——这正好印证\"同一个逐点掩码 m + 各自独立的逐图扩散\"的模型；m 对三图是同一个，但正因为两两几乎独立同分布，任何基于跨图比对的 m 估计都被排除。另一方面，列边界跳变比 b=4/8/16/32/64 全部在 0.97–1.03（三图均无 >1.1 或 <0.9 的块/边界异常），且无平滑、无中值台阶、无频带缺失、无相位噪声痕迹，共同排除 f3 为 block/cat/swirl/conv/median/morph/lowpass/dct/phase 等几何、邻域、频域算子，支持 f3 为 xor；三图一致的只是\"统计指纹的形状\"，不一致的具体像素值恰是各自扩散的结果，与掩码作用于扩散输出完全相容。",
+     "conf": "42"
+    },
+    "DS-10": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "三张当前图是三条不同原图经同一管线得到的，它们的统计几乎是同一组数：均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、直方图非均匀度 0.058/0.062/0.060、偶数值占比 0.500/0.499/0.500、位平面全 0.50、相邻相关都在 ±0.006 内、99% 能量半径 168.3/168.0/168.4、列边界跳变比都在 1 附近。一致性说明：f3 对三图用的是同一个全局逐点映射（同一个 m），且这个映射不引入任何空间结构，这排除了 f3 是几何类（cat/block/affine/swirl 会在三图上留下块边界或采样结构，列边界跳变比会偏离 1）、邻域类（中值/卷积会降低高频能量、抬高相邻相关）、变换域类（lowpass/dct/phase 会改变 FFT 能量分布或让 DCT 高频系数明显变小：实测 u+v≥1 的 DCT 平均绝对值都在 57~62，和 DC 的 1019 并列看就是白噪声谱）；同时三图之间的像素相关 -0.007/0.004/-0.004、同位置相等比例仅 0.004、值=0 位置的 Jaccard≈0，说明 f1 之后三图已经完全去相关，任何跨图的对应关系都不存在，因此 m 无法靠“A、B、C 互相比对”解出来。这既印证了 xor（逐点双射）的假设，也说明三图只能用来在最后反解到 x 时验证（三张都应当变回可辨认的照片），而不能用来定 m；三个 m 必须一致这一约束本身也不缩小取值，所以只能采用默认值先验 m=90。",
+     "conf": "55"
+    },
+    "DS-6": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 来自三张不同原图，但当前三图都已被 diffuse+mulmod+xor 白化：三者的直方图 L1 距离仅 0.065 左右，同位置相等比例约 0.004，值=0 位置的 Jaccard 近 0，像素相关约 0，且三图的位平面占比、相邻相关、FFT 能量分布和 DCT 系数谱几乎一致。若对三图使用同一个候选 m，c_A⊕c_B = z_A⊕z_B 与 m 无关；改变 m 只是把三图各自直方图的桶做同一个 XOR 置换，不会破坏“三图同为均匀噪声”的结论。因此三图交叉可以排除 f3 是带空间结构的算子（cat/block/affine 等），并确认逐点 XOR 与均匀噪声一致；但无法从 A/B/C 中选出唯一 m，故采用默认 m=90。",
+     "conf": "60"
+    },
+    "DS-11": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三张当前图的像素相关约 -0.007/0.004/-0.004，同位置相等比例均约 0.004，零值位置 Jaccard 约 0.000/0.002/0.004，说明三图内容彼此独立；但三图的灰度级数、均值、位平面占比、相邻相关、FFT 能量分布和块边界指标几乎完全一致，说明同一个逐点值置换 f3 必须对三图施加同一个 m。若 f3 是几何、分块或邻域算子，三图不会同时保持这种完全一致的均匀指纹；这也排除了按图像内容自适应选 m 的假设。三图 0/255 计数分别为 270/251、243/271、269/271，均在均匀抽样涨落内，没有饱和尾部可支持某个特殊 m，因此三图交叉后仍只能落在统一默认掩码 90 上。",
+     "conf": "60"
+    },
+    "DS-13": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "affine"
+     ],
+     "cross_evidence": "A、B、C 三图彼此像素相关≈0（-0.007/0.004/-0.004）、同位置相等比例仅 0.004≈1/256、值=0 位置 Jaccard 近 0，说明三张独立原图经同一 f3 掩码后仍互相独立，符合 XOR 为逐点、三图共用同一个 m 的设定；三图的位平面占比均精确落在 0.50，偶数值占比均为 0.500 左右，排除了任何会改变值分布形状的 f3 算子（如 gamma、quant、histeq），也说明掩码 m 不能从单图直方图或位平面偏斜中读出——这正是默认 m=90 与其它 m 在统计上不可区分的表现，只能靠默认参数模式选取。",
+     "conf": "32"
+    },
+    "DS-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "block",
+      "histeq"
+     ],
+     "cross_evidence": "(1) 三张原图内容/直方图迥异（吉他照、专辑封面、头像），但退到 f3 前的三张当前图统计上同构：均值 127.4/127.8/128.0，σ 74.0/73.7/73.9，位平面全 0.50，水平/垂直/对角相关 0.003/0.006/0.005、0.003/−0.001/0.003、−0.002/−0.001/0.000，平均绝对差 85.36/85.00、84.79/85.21、85.48/85.39，直方图非均匀度 0.058/0.062/0.060，FFT 累计 99% 能量半径 168.3/168.0/168.4。三图一致地“无结构”说明 f3 必须位于完全扩散之后、cat 之前，且是逐点常数置换（xor）；若 f3 是 conv/median/morph/lowpass/dct/phase/histeq 之类，三张不同原图不可能恰好都变成同分布白噪声（histeq/quant 会改直方图、邻域算子会留相关、变换域算子会削高频）。(2) 两两像素相关 ≈0、同位置相等比例 0.004≈1/256、直方图 L1 0.065–0.068（≈独立均匀的期望）、值 0 位置 Jaccard≈0，说明三条管线完全相同、输入独立；若掩码逐图不同，值=0/255 计数（270/251、243/271、269/271，均在 256±16 的 Poisson 噪声内）与两两相等率会出现系统偏差，观测不到 ⇒ 三图共用一个常数 m，且 m 不改变任何边际/联合统计。(3) 偶数值占比 0.500/0.499/0.500、最低位平面相邻一致率 0.500/0.500/0.497 同样落在均匀噪声抽样误差内，排除了“某张图仍残留可判别 m 的结构”。因此三图能交叉排除非逐点/非双射/会留结构的候选，却无法区分 m 的具体值；由于 xor 是双射，任意 m 对三图都给出复核 0/0/0 且中间图仍是白噪声，m 的最终裁决只能靠管线走完后与三张原图逐像素吻合——若最终反解图仍是噪声而非三张照片，说明本步 m 或上一步 cat k 有误，应提撤回。",
+     "conf": "68"
+    },
+    "DS-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq",
+      "phase",
+      "diffuse",
+      "cat"
+     ],
+     "cross_evidence": "A、B、C 的单图指纹几乎重合（非均匀度 0.058/0.062/0.060、位平面全 0.50、MAD≈85、相关≈0），说明三张不同原图经同一个 f1 的 S 盒后都进入同一白化状态，f2、f3 又都是逐点双射，因此\"直方图形状/裁剪/量化\"类线索在三图上被同步抹平，无法提供 m。三图之间的量更是逐点双射的不变量：直方图 L1 距离（0.065/0.067/0.068）与同位置相等比例（0.004）在\"同一个 h 作用于两张图\"下严格不变（L1 只是桶重排、相等比例逐像素保持），所以它们对 m 完全不敏感；L1≈0.065–0.068 与两个独立均匀多项分布的理论期望≈0.070 吻合，进一步证明白化彻底、且 m 对三图是同一个、没有逐图残差可利用。三图的 0/255 计数（270/251、243/271、269/271）都在 256±16 内，偶数值占比均 0.500——mulmod 会翻转奇偶（139、11 均奇），xor 的 LSB 再决定是否再翻转，但 p 已均匀，任何 m 都给出 0.500，无判别力。结论：三图互相印证\"当前只剩逐点双射且已白化\"，一致排除了靠单图或图间统计定 m 的可能，只能按隐藏参数取默认的先验选 m=90；若后续有轮次能验证，唯一定案方法是解出 m 后做完整逆链并与随消息给出的三张原图逐像素比对（属被禁的试算，本轮不做）。",
+     "conf": "30"
+    },
+    "DS-12": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "一致面：三图直方图非均匀度 0.058/0.062/0.060 都恰在多项式噪声底；位平面全 0.50、相邻相关 ≈0（0.003/0.006/0.005 等）、平均绝对差 ≈85、DCT AC 平坦、FFT 高频占 0.588–0.592；列边界跳变比 b=4/8/16/32/64 三图均在 0.97–1.03。如果当前还残留 block/affine/lowpass/conv 等几何、邻域或频域算子，至少会有一张图在这些统计上出现块边界、方向性或平滑异常，实际三图都没有 → 剩余步骤是逐点（mulmod、xor）加已知 diffuse 的组合，f3 必为点算子；mulmod 已知后只剩 xor，且 xor 的参数无法由值统计定出。不一致面：三张原图差异极大（A 暗背景吉他手，直方图偏暗、有硬边与织物纹理；B 大面积白底黑字的封面，偏亮、强双峰、含文字高频；C 灰背景半身像，中间调、平滑背景），但它们经过同一条管线后，当前图的全部对应统计完全一致且落在噪声底——这正说明 diffuse 已把三张图的直方图全部洗平，因此不可能用“A 图的某个直方图特征”去定 m，B、C 给出的独立约束同样落在噪声底，三图给不出可辨识 m 的信息。同一掩码作用三图：A–B、A–C、B–C 像素相关 -0.007/0.004/-0.004，同位置相等比例 0.004，值=0 位置 Jaccard ≈0（0.000/0.002/0.004），直方图 L1 0.065–0.068，与三张独立噪声完全一致，说明同掩码 xor 不会在图上留下跨图共性，跨图自洽性对 m 无偏；唯一有效的判据在最后：只有真 m 才能让三张图经 mulmod⁻¹、diffuse⁻¹ 后同时还原成三张原图，错误 m 等价于给三图各加同一个 δ=m⊕m'，三图会同时变成噪声、无法互相补偿，故 m 的错误无法用任何单图统计事后补救。",
+     "conf": "40"
+    },
+    "DS-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "affine"
+     ],
+     "cross_evidence": "A、B、C 三张当前图彼此独立：像素相关 -0.007/0.004/-0.004，同位置相等比例 0.004/0.004/0.004 ≈ 1/256（纯随机巧合），同位置三图全等 0.000，直方图 L1 距离 0.065–0.068。三图“一致”的是管线痕迹：尺寸、256 级全用、均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、位平面 0.50、零相关、无块边界跳变、FFT 各向同性高频、四角均值都 ≈128——这正是 diffuse 把三张内容完全不同的原图都白化成近似均匀噪声、再由 mulmod 与 xor 这两个双射保持均匀性的结果。三图“不一致”的只是各自白化后的独立随机实现（具体像素值、0/255 计数 270/251、243/271、269/271，四角均值 ±10 的起伏，直方图 L1 的微小差异），没有共享的空间结构。关键推理：xor 对三图施加同一个 m，把 m 换成 m′ 等价于同时给三图的值轴做同一重标号，同位置相等关系、联合直方图、跨图相关等全部不变，所以三图交叉比对也无法定出 m；它只能用来确认算子类别——三图都没有邻域相关、模糊、块效应、几何位移或量化间隙（量化会留下相邻已用灰度级间隔>1，实际最小/最大间隔都是 1），故 f3 为逐点双射（xor）与指纹完全相容，而 conv/median/morph/lowpass/dct/quant/几何类都被三图一致的零相关、无块、无间隙、各向同性高频排除。反过来，若第 1 轮 cat k=5 有误，当前图也只是“位置被置换后的噪声”（相关仍≈0、无块结构），三图同样给不出 cat 参数对错的证据，因此没有撤回上一步的实证理由，本轮应继续做 xor，把不确定性交给后续 mulmod、diffuse 逆完后对最终图的目视检查。",
+     "conf": "55"
+    },
+    "DS-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "diffuse",
+      "cat",
+      "gamma",
+      "quant",
+      "affine",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三图在撤掉 cat 后都表现为相互独立的均匀噪声场：两两像素相关 −0.007～0.004，同位置相等比例 0.004（随机期望约 1/256=0.0039），直方图 L1 距离 0.065～0.068（与两个独立 256-bin 多项样本的抽样涨落一致），值=0 位置 Jaccard 仅 0.000～0.004，同位置全相等像素比例 0.000；0/255 像素数 243～271，也在均值 256、标准差约 16 的抽样范围内。三图共同具有 256 级、级间隔 1、位平面 0.50、零相关、平坦频谱这些特征，排除了 quant（会减少级数、拉大间隔）、gamma/histeq（会留下非均匀直方图或空间结构）、几何/邻域/变换域算子（会留下块边界、相邻相关或频域各向异性）。三图一致地只剩逐点双射，符合题目给定的 xor。又因为 A/B/C 是三个独立噪声实现，且 XOR 掩码相同也不会产生跨图像的同位置相等或直方图相关性，所以三图交叉只能确认 f3 是 xor 且 m 对指纹不可辨识；无法从 A/B/C 的共同特征反推出 90 以外的具体掩码，m=90 属于默认先验而非统计证据。",
+     "conf": "30"
+    },
+    "DS-8": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor"
+     ],
+     "cross_evidence": "A、B、C 来自三张不同原图，但当前指纹的三图一致性极高：均值差 <0.6，标准差差 <0.4，水平/垂直/对角相关均落在 ±0.006 内，FFT 能量分布几乎重合（>128 半径占比 0.211/0.215/0.214），8×8 DCT 各阶系数均值也仅差 1–3。这说明 f1 的扩散对三图都达到了同样的“完全随机化”效果，三图之间没有残留任何与 m 相关的共同偏移或差异。若 m 错误，三图仍会同时表现为均匀噪声，因此本轮无法用三图互证缩小 m；真正的交叉验证只能等到 f2、f1 全部逆完后，检查三图是否分别精确恢复为已知的三张原图（A–B、A–C、B–C 的像素相关应回到自然图像级别，而不是现在的 ≈0）。在无计算工具下，取默认 m=90 是唯一有依据的起点。",
+     "conf": "35"
+    },
+    "DS-14": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "xor",
+      "p": {
+       "m": 90
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq",
+      "affine",
+      "block",
+      "cat"
+     ],
+     "cross_evidence": "A、B、C 三图在同一管线后呈现几乎相同的白噪指纹：均值 127.4/127.8/128.0、标准差 74.0/73.7/73.9、水平相邻相关 0.003/0.003/-0.002、FFT 累计 99% 半径约 168、DCT 非 DC 系数约 58–62、块边界跳变比全部接近 1。这证明三图经过的是同一个全局扩散与同一组逐点置换；f3 的掩码 m 对三图相同。对任意两个候选 m0、m1，当前图只相差统一 XOR 常量 δ=m0⊕m1；而 XOR 是值域上的同一置换，会同时置换三图的直方图标签，因此 A–B、A–C、B–C 的直方图 L1、同位置相等比例、值=0 位置的 Jaccard 等交叉统计对 m 都不变。三图交叉因此既排除了“不同图不同参数”的解释，也说明无法用 A/B/C 的相互差异来选 m；只能依赖默认参数先验。",
+     "conf": "62"
+    }
+   },
+   "agents": {
+    "提议": {
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "提议",
+      "session_id": "89b3a4b1-407c-499d-8af5-99f825abbf9a",
+      "user_id": "wolf-1python1-DS-15-89b3a4b1",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:57Z",
+      "ended": "2026-12-09T13:35:08Z",
+      "tool_calls": 0,
+      "cost": 0.01021935,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10885,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 14311,
+       "reasoning_tokens": 13563
+      },
+      "ids": [
+       "1279a008-87f9-4fce-a86c-41413126936f"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "提议",
+      "session_id": "66641ee5-1ce8-4fd3-b0ce-0a70c1bb9164",
+      "user_id": "wolf-1python1-DS-7-66641ee5",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:10Z",
+      "tool_calls": 0,
+      "cost": 0.0103188,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10884,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 14477,
+       "reasoning_tokens": 13364
+      },
+      "ids": [
+       "bbc1aa44-1420-44c6-92fc-7438328bacdd"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "提议",
+      "session_id": "893c806e-06bf-459d-8b23-8f9ed6d70a76",
+      "user_id": "wolf-1python1-DS-9-893c806e",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:13Z",
+      "tool_calls": 0,
+      "cost": 0.011074200000000001,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10884,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 15736,
+       "reasoning_tokens": 14768
+      },
+      "ids": [
+       "2c1ff6d2-403c-49f7-817e-512754565996"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "提议",
+      "session_id": "88f1cd17-6e54-4ea1-875e-e8b1449bdfba",
+      "user_id": "wolf-1python1-DS-5-88f1cd17",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:16Z",
+      "tool_calls": 0,
+      "cost": 0.011231399999999999,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10884,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 15998,
+       "reasoning_tokens": 14941
+      },
+      "ids": [
+       "e79652a7-ef1f-4c3c-93ed-d87838e4a170"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "提议",
+      "session_id": "4c26847d-1ff3-4e56-ae47-21dcb57673e6",
+      "user_id": "wolf-1python1-DS-10-4c26847d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:17Z",
+      "tool_calls": 0,
+      "cost": 0.0115056,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10884,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 16455,
+       "reasoning_tokens": 15298
+      },
+      "ids": [
+       "0ffcce0b-7346-45c3-a20c-e63e0e69917a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "提议",
+      "session_id": "e0244079-6fce-41d9-9819-ce06dc997e09",
+      "user_id": "wolf-1python1-DS-6-e0244079",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:30Z",
+      "tool_calls": 0,
+      "cost": 0.01232235,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10881,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 17817,
+       "reasoning_tokens": 17172
+      },
+      "ids": [
+       "c67eca27-a759-447b-a04d-8be9bfc7ef03"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "提议",
+      "session_id": "a7e9419a-f938-4e7c-bc87-04b82706e35b",
+      "user_id": "wolf-1python1-DS-11-a7e9419a",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:35Z",
+      "tool_calls": 0,
+      "cost": 0.012360600000000001,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10884,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 17880,
+       "reasoning_tokens": 17322
+      },
+      "ids": [
+       "e1ae3de7-b3d8-4851-b717-91deebc499a6"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "提议",
+      "session_id": "c5745c28-90c3-42f1-b7e8-c8d8fe084e6c",
+      "user_id": "wolf-1python1-DS-13-c5745c28",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:43Z",
+      "tool_calls": 0,
+      "cost": 0.0152667,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10886,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 22723,
+       "reasoning_tokens": 22189
+      },
+      "ids": [
+       "06d5f9f3-7872-420c-b06e-c45569108cfc"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "提议",
+      "session_id": "b58630f8-1655-4c10-9331-8c469a77085a",
+      "user_id": "wolf-1python1-DS-2-b58630f8",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:55Z",
+      "ended": "2026-12-09T13:35:46Z",
+      "tool_calls": 0,
+      "cost": 0.01569525,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10883,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 23438,
+       "reasoning_tokens": 22139
+      },
+      "ids": [
+       "aa0e52e4-3a82-48cf-a221-e9e3e511760a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "提议",
+      "session_id": "8e77116b-6f63-4f56-83e9-e361f1220798",
+      "user_id": "wolf-1python1-DS-1-8e77116b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:55Z",
+      "ended": "2026-12-09T13:35:52Z",
+      "tool_calls": 0,
+      "cost": 0.016309050000000002,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10883,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 24461,
+       "reasoning_tokens": 23233
+      },
+      "ids": [
+       "851dd5df-0fb7-428c-bdf6-63e1005ba506"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "提议",
+      "session_id": "3835bc0d-f502-48a1-99f9-e830d8463516",
+      "user_id": "wolf-1python1-DS-12-3835bc0d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:58Z",
+      "tool_calls": 0,
+      "cost": 0.01620015,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10881,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 24280,
+       "reasoning_tokens": 22980
+      },
+      "ids": [
+       "387595c7-f141-4f00-b0d8-b8fc03b5fac1"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "提议",
+      "session_id": "3fc8a6d7-7056-4dd4-b709-8de8d6eae111",
+      "user_id": "wolf-1python1-DS-4-3fc8a6d7",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:35:59Z",
+      "tool_calls": 0,
+      "cost": 0.01841775,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10885,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 27975,
+       "reasoning_tokens": 26973
+      },
+      "ids": [
+       "91da164a-1d2b-40b9-8235-55585e99fb7f"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "提议",
+      "session_id": "0e1dfca3-d64e-43e0-9b24-95b5ef5d1076",
+      "user_id": "wolf-1python1-DS-3-0e1dfca3",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:55Z",
+      "ended": "2026-12-09T13:36:10Z",
+      "tool_calls": 0,
+      "cost": 0.0165171,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10886,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 24807,
+       "reasoning_tokens": 23921
+      },
+      "ids": [
+       "8ca62419-9b69-42a3-9f14-efecc69fe9d3"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "提议",
+      "session_id": "f2bf9fbb-7ea7-42de-bee5-229563110059",
+      "user_id": "wolf-1python1-DS-8-f2bf9fbb",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:56Z",
+      "ended": "2026-12-09T13:36:14Z",
+      "tool_calls": 0,
+      "cost": 0.019919549999999998,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10881,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 30479,
+       "reasoning_tokens": 29862
+      },
+      "ids": [
+       "c39ad4e7-b0b2-48f0-8516-9b08aaf2da62"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "提议",
+      "session_id": "79ac0529-5db0-4157-8716-b88388f6e8e9",
+      "user_id": "wolf-1python1-DS-14-79ac0529",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:33:57Z",
+      "ended": "2026-12-09T13:36:32Z",
+      "tool_calls": 0,
+      "cost": 0.019416450000000002,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10883,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 29640,
+       "reasoning_tokens": 28934
+      },
+      "ids": [
+       "d80ac10b-dc92-42c5-906b-520743e70f8f"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    },
+    "投票": {
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "投票",
+      "session_id": "492bc4af-6bfb-416a-a7b2-211a89ae878d",
+      "user_id": "wolf-1python1-DS-2-492bc4af",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:33Z",
+      "ended": "2026-12-09T13:36:36Z",
+      "tool_calls": 0,
+      "cost": 0.0023547,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14438,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 315,
+       "reasoning_tokens": 147
+      },
+      "ids": [
+       "56a2e527-e98d-4de2-954e-afe5df2036df"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "投票",
+      "session_id": "363cf41c-e413-4705-887a-65733685fbb5",
+      "user_id": "wolf-1python1-DS-1-363cf41c",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:33Z",
+      "ended": "2026-12-09T13:36:36Z",
+      "tool_calls": 0,
+      "cost": 0.00237945,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14435,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 357,
+       "reasoning_tokens": 233
+      },
+      "ids": [
+       "1c86d368-9cfe-41fa-97c4-e593b1a13df6"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "投票",
+      "session_id": "b5b76843-826c-4bcd-9cf7-483d917743b6",
+      "user_id": "wolf-1python1-DS-7-b5b76843",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:37Z",
+      "tool_calls": 0,
+      "cost": 0.00254085,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14439,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 625,
+       "reasoning_tokens": 463
+      },
+      "ids": [
+       "d2f109f0-0794-40c2-b12f-aba2e63586ca"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "投票",
+      "session_id": "b5aa1aad-24c4-48f9-8eae-0ee3ddb50b37",
+      "user_id": "wolf-1python1-DS-9-b5aa1aad",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:37Z",
+      "tool_calls": 0,
+      "cost": 0.0024766499999999995,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14443,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 517,
+       "reasoning_tokens": 412
+      },
+      "ids": [
+       "bc630cfd-fab8-4ea0-b09e-8358b95989f8"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "投票",
+      "session_id": "707b86e2-aae5-4557-8452-6cbf3eeda96b",
+      "user_id": "wolf-1python1-DS-11-707b86e2",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.00237525,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14439,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 349,
+       "reasoning_tokens": 241
+      },
+      "ids": [
+       "06331803-f755-4fc4-a63c-4a9927067bb8"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "投票",
+      "session_id": "1b047ecb-20f8-4ef5-bcd9-fb314e944912",
+      "user_id": "wolf-1python1-DS-12-1b047ecb",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.0024926999999999996,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14438,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 545,
+       "reasoning_tokens": 391
+      },
+      "ids": [
+       "29a65c02-0221-403f-abf1-23fe3201d418"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "投票",
+      "session_id": "7e10463f-9368-4ed8-92b8-fe305e74d955",
+      "user_id": "wolf-1python1-DS-13-7e10463f",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.0025172999999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14438,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 586,
+       "reasoning_tokens": 479
+      },
+      "ids": [
+       "16335efe-f307-48ae-9fec-36afbf9430d9"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "投票",
+      "session_id": "b5505efb-4428-4940-ae3f-8db003971f59",
+      "user_id": "wolf-1python1-DS-6-b5505efb",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:33Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.0025952999999999996,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14438,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 716,
+       "reasoning_tokens": 570
+      },
+      "ids": [
+       "4885a5cc-7965-4102-93f7-eb408fc27cf6"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "投票",
+      "session_id": "38697b4c-0928-4c56-bd1a-5e07e4cd4be5",
+      "user_id": "wolf-1python1-DS-8-38697b4c",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.0025268999999999995,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14442,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 601,
+       "reasoning_tokens": 456
+      },
+      "ids": [
+       "135d82b7-d7cc-46be-a241-0da0a39c27b7"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "投票",
+      "session_id": "73f977d2-eaed-4d28-b721-1718a92ef956",
+      "user_id": "wolf-1python1-DS-15-73f977d2",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.0024817499999999996,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14437,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 527,
+       "reasoning_tokens": 380
+      },
+      "ids": [
+       "f3aed163-49f4-4e06-869d-d6aa0dae4d0b"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "投票",
+      "session_id": "91ed26c0-f348-4f6d-8f7a-d4ff84882584",
+      "user_id": "wolf-1python1-DS-4-91ed26c0",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:33Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.00262365,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14439,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 763,
+       "reasoning_tokens": 636
+      },
+      "ids": [
+       "ed634574-5d2d-4b4f-9b38-0c11e4186fb7"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "投票",
+      "session_id": "87a4df48-7aed-4239-9da5-ba47206df837",
+      "user_id": "wolf-1python1-DS-14-87a4df48",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:38Z",
+      "tool_calls": 0,
+      "cost": 0.0025713,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14438,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 676,
+       "reasoning_tokens": 534
+      },
+      "ids": [
+       "0b5558db-771b-448b-a256-c14089a9ac27"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "投票",
+      "session_id": "7c840145-6efe-46c0-aa8e-7d1e6910cd66",
+      "user_id": "wolf-1python1-DS-3-7c840145",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:33Z",
+      "ended": "2026-12-09T13:36:39Z",
+      "tool_calls": 0,
+      "cost": 0.0026921999999999996,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14440,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 877,
+       "reasoning_tokens": 731
+      },
+      "ids": [
+       "5fdf43c2-e95d-4c2a-856b-44cae15c9b07"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "投票",
+      "session_id": "96376a2e-463c-4e67-a672-40ef1654011d",
+      "user_id": "wolf-1python1-DS-5-96376a2e",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:33Z",
+      "ended": "2026-12-09T13:36:40Z",
+      "tool_calls": 0,
+      "cost": 0.00280155,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14437,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1060,
+       "reasoning_tokens": 893
+      },
+      "ids": [
+       "60465419-84f8-4ac3-b031-0d74464e9fa5"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "投票",
+      "session_id": "7f4b66ff-9359-4c8f-8db4-ed4b91f9e7f2",
+      "user_id": "wolf-1python1-DS-10-7f4b66ff",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:34Z",
+      "ended": "2026-12-09T13:36:40Z",
+      "tool_calls": 0,
+      "cost": 0.0028223999999999996,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 14444,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1093,
+       "reasoning_tokens": 951
+      },
+      "ids": [
+       "23750e44-6524-4b22-80d5-790e29c4f6b8"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    }
+   },
+   "startup": null,
+   "cand_in_force": [
+    "xor",
+    "mulmod",
+    "gamma",
+    "quant",
+    "histeq",
+    "phase",
+    "affine",
+    "block"
+   ],
+   "prev_king": "DS-9",
+   "outcome": "step",
+   "king": "DS-2",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "xor",
+    "p": {
+     "m": 90
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "xor",
+    "p": {
+     "m": 90
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65536
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65536
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65536
+     }
+    }
+   },
+   "king_changed": true,
+   "new_cand": [
+    "mulmod",
+    "diffuse",
+    "xor",
+    "cat",
+    "gamma",
+    "quant",
+    "block",
+    "histeq"
+   ],
+   "result_md": "### [2026-12-09T13:36:40Z] 程序：第 2 轮计票与执行\n\n| 提议 | 得票 |\n|---|---|\n| DS-2 | 6 |\n| DS-9 | 4 |\n| DS-12 | 2 |\n| DS-15 | 1 |\n| DS-11 | 1 |\n| DS-1 | 1 |\n\n弃权、无效票或未交：无。\n\n**狼王：DS-2**（得票最高，换王）。执行 f3 = `xor` 参数 `{\"m\": 90}`，执行方式 `\"inv\"`，算子在该参数下为 bij。\n\n复核 f3(反解结果) 与反解前图：A: 0 像素不同（MAE 0），反解改动了 65536 像素；B: 0 像素不同（MAE 0），反解改动了 65536 像素；C: 0 像素不同（MAE 0），反解改动了 65536 像素。\n\n下一轮推荐候选算子集（狼王指定，非限制）：mulmod, diffuse, xor, cat, gamma, quant, block, histeq。"
+  },
+  {
+   "round": 3,
+   "k": 2,
+   "tally": {
+    "DS-7": 0,
+    "DS-15": 1,
+    "DS-6": 0,
+    "DS-14": 1,
+    "DS-12": 0,
+    "DS-13": 1,
+    "DS-10": 0,
+    "DS-2": 5,
+    "DS-4": 1,
+    "DS-9": 3,
+    "DS-11": 0,
+    "DS-1": 0,
+    "DS-3": 1,
+    "DS-5": 2,
+    "DS-8": 0
+   },
+   "cross": {
+    "DS-7": 0,
+    "DS-15": 0,
+    "DS-6": 0,
+    "DS-14": 0,
+    "DS-12": 0,
+    "DS-13": 0,
+    "DS-10": 0,
+    "DS-2": 0,
+    "DS-4": 0,
+    "DS-9": 0,
+    "DS-11": 0,
+    "DS-1": 0,
+    "DS-3": 0,
+    "DS-5": 0,
+    "DS-8": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "DS-2": {
+     "to": "DS-2",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-4": {
+     "to": "DS-4",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-8": {
+     "to": "DS-9",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-13": {
+     "to": "DS-13",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-10": {
+     "to": "DS-5",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-3": {
+     "to": "DS-3",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-14": {
+     "to": "DS-14",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-1": {
+     "to": "DS-5",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-11": {
+     "to": "DS-2",
+     "second": "DS-11",
+     "retract": null
+    },
+    "DS-7": {
+     "to": "DS-2",
+     "second": "DS-7",
+     "retract": null
+    },
+    "DS-5": {
+     "to": "DS-2",
+     "second": "DS-5",
+     "retract": null
+    },
+    "DS-12": {
+     "to": "DS-2",
+     "second": "DS-1",
+     "retract": null
+    },
+    "DS-6": {
+     "to": "DS-9",
+     "second": "DS-6",
+     "retract": null
+    },
+    "DS-15": {
+     "to": "DS-15",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-9": {
+     "to": "DS-9",
+     "second": "DS-13",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "DS-7": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三张当前图的单图指纹几乎逐项相同（均值 127.5/127.8/127.7，标准差 73.9/73.9/73.9，FFT 能量占比与 99%/99.9% 半径 168.0/168.3/167.7 与 176.8/176.8/176.8，DCT 各阶 ≈59，四角均值都在 116–133），说明它们经过了同一条管线、同一组参数（含同一个 mulmod 与同一个 xor 掩码）——若某张图的 mulmod 参数不同，其值分布经置换后仍是平坦的、但三图\"直方图 L1 距离\"不会只有 0.065–0.068（相对均匀分布 1/256 的抽样起伏量级），因此支持三图共用 {k:139,b:11}。另一方面三图两两像素相关 0.002/0.004/−0.004、同位置相等比例 0.004（≈1/256 的随机碰撞率）、同位置全相等比例 0.000，说明三图内容互相独立、完全去相关，这排除了\"三图是同一底图加不同逐点参数\"的假设：若底图相同，撤掉逐点置换后它们应高度相似。反过来，三张原图（三张不同的 Elvis 照片，B 还带 \"ELVIS PRESLEY / A Valentine Gift For You\" 文字排版）内容与直方图差异很大，却能收敛到几乎相同的平坦指纹，正是 diffuse 白化 + 逐点置换（mulmod、xor）造成的；mulmod 作为值置换无法自己造出平坦直方图，所以它必须与上游 diffuse 同时成立——这与顺序 y = cat_k(xor_m(mulmod(diffuse(x)))) 自洽。三图一致地支持：对 A、B、C 一律执行同一个 mulmod 逆 {k:139,b:11}，execution=inv，不必按图区分参数。",
+     "conf": "98"
+    },
+    "DS-15": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "gamma",
+      "quant",
+      "block",
+      "affine"
+     ],
+     "cross_evidence": "A、B、C 的原图内容与直方图差异很大，但经过同一管线后，三张当前图在均值（127.5、127.8、127.7）、标准差（均约 73.9）、灰度级数（均 256）、位平面占比（均 0.50）、相邻相关（均约 0）和 FFT 能量分布上几乎一致。这说明当前统计特征由管线中的逐点均匀化与置换主导，与各原图内容无关，符合 diffuse 之后接奇数 mulmod 的行为。三图之间像素相关仅约 0.002 到 0.004、同位置相等比例仅 0.004，排除了常量输出或过度多对一压缩；而三图各自仍保留 256 级和随机纹理，排除了 quant 断裂及 gamma 偏置。若 f2 是几何或邻域算子，三图应保留各自原图的边缘、块边界或频谱方向性，但实际上列边界跳变比均约 1，DCT 高频系数也平坦，因此三图共同支持“mulmod 精确逆”。三图同时满足 odd-k 置换特征，也支持公开参数 k=139；b=11 是同一循环平移参数，不影响均匀性，只能由公开信息确定。",
+     "conf": "100"
+    },
+    "DS-6": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "gamma",
+      "quant",
+      "block",
+      "lowpass"
+     ],
+     "cross_evidence": "A、B、C 互为不同原图，却给出几乎逐项相同的单图指纹（均值 127.5/127.8/127.7，标准差均 73.9，位平面全 0.50，FFT 能量占比各带差 <0.01，四角均值都落在 116–133 的无结构区间），说明这一步对三图施加的是同一个全局逐点置换，它保持每张图的边缘分布形状、不引入任何空间耦合；同时三图之间像素相关 0.002/−0.004、同位置相等比例仅 0.004、值 0 像素 Jaccard ≤0.004、同位置全相等比例 0.000，说明三图的信息已在 diffuse 处被完全打散、任何逐点逆都不可能把三图拉近或推远，因此“三图完全独立、但统计同型”与 mulmod 作为逐点双射作用在已扩散噪声上唯一吻合。若假设成 block/affine/cat 之外的其它几何或邻域算子，三图应各自表现出同类但位置不同的边界/平滑异常（如 b=16 的列跳变比 >1），实测三图 b=4…64 的跳变比均在 1±0.02 内、相邻相关都在 ±0.007 内，三图一致地否定这些假设；若假设成 quant 或 gamma，三图都会出现级数减少或偶数值占比偏离 0.5，实测三图级数均 256、间隔均 1、偶数占比 0.499–0.500，也被三图一致否定。故三图交叉只留下“逐点双射 + 前级强扩散”这一解释，即 mulmod {\"k\":139,\"b\":11}。",
+     "conf": "96"
+    },
+    "DS-14": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "（1）三图统计几乎逐项重合：均值 127.5/127.8/127.7、标准差都为 73.9、直方图非均匀度 0.058/0.062/0.060、FFT 累计能量 99% 都在半径 167.7~168.3、列边界跳变比 b=4/8/16/32/64 都在 1 附近（0.98~1.02，没有块结构）。这说明同一条管线、同一组参数作用在三张完全不同的原图上，输出分布却几乎相同，说明 f2 是“与图像内容无关的固定逐点 LUT”，也就是 mulmod 使用固定 {k,b}；如果按图设置参数或使用自适应操作（histeq、quant），三图统计就会因原图内容不同而分化。（2）三图之间的像素相关≈0（0.002/0.004/−0.004）、同位置相等比例只有 0.004（接近随机碰撞的 1/256≈0.0039）、同位置为 0 的 Jaccard 0.004/0.002/0.002，说明三图已经彼此独立地白化；而同一 LUT 的 mulmod 在三个都已白化的中间图上不会重新引入任何 A–B–C 的共同结构，与观察相符。（3）三图在同一指标上“一起正常、一起正常”的一致模式同时也排除了逐图不同的 mask 或参数：如果 f2 的 k 或 b 不同，三图直方图虽然都接近平坦，但 0/255 计数与偶数值占比会明显偏离 0.5，而实测三图都落在 0.499~0.500。（4）三图都不显示块边界、几何位移或周期结构（块置换、cat、affine 都已在更上层被撤掉或未涉及），进一步确认此刻的残留层只能是逐点类操作，即 mulmod。",
+     "conf": "98"
+    },
+    "DS-12": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三图统计几乎逐项一致（均值 127.5/127.8/127.7，标准差均 73.9，位平面全 0.50，水平/垂直平均绝对差 85.1~85.5，FFT 能量占比 0.003/0.010/0.037/0.15/0.59/0.21 三图相同，四角均值无重复结构），说明同一管线同一密钥作用于三张不同原图，得到的是三个独立噪声实现而非残留结构。三图之间像素相关 0.002/0.004/−0.004、同位置相等率 0.004~0.000，直方图 L1 距离仅 0.065~0.068（三张图直方图各自不同：非均匀度 0.058/0.062/0.060），这排除了 histeq（会把三图直方图强行拉成几乎相同）和任何多对一压缩（median/morph/conv/lowpass/dct 会在三图留下同向的平滑或块边界痕迹）；列边界跳变比 b=4/8/16/32/64 三图均落在 0.98~1.02（无块边界），排除再有一层 block；四角 16×16 均值在三图间无一致位移模式，排除再有一层几何算子（cat/affine/swirl）。因此“三图一致的是无结构噪声统计、不一致的是各自直方图与空间分布”正好对应唯一剩余的非几何、非压缩的逐点双射 mulmod，其逆必为精确逆（差异 0）。",
+     "conf": "99"
+    },
+    "DS-13": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "diffuse",
+      "histeq",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三图逐项统计几乎完全相同（均值 127.5/127.8/127.7，std 全部为 73.9，FFT 径向能量分布 0.003/0.010/0.037/0.15/0.59/0.21 三图一致，8×8 DCT 各阶平均绝对值一致，位平面占比全部为 0.50，列边界跳变比都在 1.00±0.02），但同位置相等的比例只有 0.004，像素相关 ≈0.002~0.004，值=0 位置的 Jaccard 只有 0.002~0.004，三图同位置全相等比例 0.000。这正是“同一个逐点置换 LUT 作用在三张互不相关的噪声图上”的特征：置换保持直方图和位平面均匀性（所以三图统计逐项相同），却不会让三张图的像素排列产生任何关联（所以同位置相等比例≈1/256）。这些图像反证了当前图之前不会再残留邻域、几何或变换域算子：任何 block/cat/conv/lowpass/dct 都会使列边界跳变比明显偏离 1，使高频端 FFT 能量塌缩，或使三图中的某一张出现块结构/方向相关性，而实测三图的边界跳变比全为 1.00，>128 半径能量 0.213/0.216/0.214 与各向同性白噪声一致；任何 histeq/quant 量化类算子都会使三图的灰度级数下降或直方图非均匀度大幅上升，实测三图均为 256 级全占据、直方图平坦。因此，三图从“空间无结构”“频域各向同性”“直方图平坦但像素互不相同”三个方向一致地排除了其他算子，锁定剩下的唯一逐点置换 f2 = mulmod{139,11}。",
+     "conf": "98"
+    },
+    "DS-10": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "affine"
+     ],
+     "cross_evidence": "A、B、C 来自三张不同的原图（三张不同构图的 Elvis 照片，原始直方图、构图、角落明暗差异很大），但撤除 cat 与 xor 之后，三张当前图的统计几乎完全一致：均值 127.5/127.8/127.7、标准差 73.9/73.9/73.9、直方图非均匀度 0.058/0.062/0.060、偶数值占比 0.500/0.499/0.500、平均绝对差≈85.2–85.5、DCT 高频≈58–60、列边界跳变≈1.00。这种“内容不同但统计完全相同”只能由内容无关的全局值映射（mulmod 是同一 k=139,b=11 的逐点置换）加上同一 seed=42 的 diffuse 造成；任何几何或邻域步骤都会把原图的空间结构（人脸轮廓、矩形唱片边框、渐变背景）以块边界、边缘或平滑的形式留在三图之一中，而三图都没有这些特征。三图彼此像素相关≈0.002/0.004/−0.004、同位置相等比例≈0.4%（≈1/256，即值置换后同值碰撞的基线）、同位置全相等比例 0.000，这证明三图共享“值域置换参数”但不共享“空间内容”，正好符合 mulmod 的语义；如果 f2 是几何类，同位置相等比例会因坐标重排而显著偏离 1/256 基线。因此可以确认三图共用同一组 f2 参数，且该步是逐点双射。",
+     "conf": "98"
+    },
+    "DS-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "lowpass",
+      "dct"
+     ],
+     "cross_evidence": "A、B、C 来自三张不同原图（猫王照片），却给出几乎同一套统计：均值 127.5/127.8/127.7、标准差全为 73.9、直方图非均匀度 0.058/0.062/0.060、FFT 累计能量 99% 半径 168.0/168.3/167.7、DCT 各阶绝对值逐项几乎相同——说明三图被“同一个”逐点置换作用过，且该置换把各自的中间分布都摊成近均匀；同时三图彼此像素相关 0.002/0.004/−0.004、同位置相等比例仅 0.004、值=0 位置 Jaccard 仅 0.002–0.004，说明这一步是逐像素独立映射、不混合位置信息（否则三图会在同一空间模板上留下共同的边缘/块结构，使同位置相等比例或相关显著抬高）。关键交叉排除：若 f2 是多对一（quant/gamma/histeq），三张不同原图的直方图会分别出现“缺级/尖峰”，且缺级位置随各自分布而不同——但三图都表现为 256 级无缺级、位平面均衡 0.50、偶数值占比 0.500/0.499/0.500，三图一致地排除多对一与非置换映射；若 f2 是几何或邻域算子，块边界跳变比（b=4/8/16/32/64）会在三图中至少一图中显著偏离 1，实测 0.984–1.021 全部贴近 1，一致排除。故三图共同锁定：f2 是逐点双射置换，与公开的 mulmod(139,11) 相符；用 inv 反解后三图都应回到 diffuse(x) 这一层。",
+     "conf": "97"
+    },
+    "DS-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "gamma",
+      "quant",
+      "affine",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 都呈现同一套逐点统计：均值、标准差、直方图波动、位平面平衡、偶值比例、0/255 像素数和相邻相关几乎完全一致；三图两两同位置相等的比例仅 0.002–0.004（约 1/256），像素相关约 0，直方图 L1 距离仅 0.065–0.068，说明它们是三张不同原图经同一条确定性管线后得到的独立均匀场，而不是彼此拷贝或同一图平移。三图都有 256 个灰度级，且没有块边界、模糊、几何扭曲或量化痕迹，这共同排除了 f2 是几何算子、邻域算子或会压缩灰度的量化的可能，并与“共同的逐点双射 mulmod”一致；若 k 为偶数（非双射），灰度级会合并、直方图会出现空隙或配对结构，而三图都没有。逆向执行同一组 mulmod{139,11} 的 inv 后，三图都应仍保持近乎均匀的直方图，且只改变像素顺序对应的值映射，后续 diffuse 逆步骤才能继续自洽。",
+     "conf": "100"
+    },
+    "DS-9": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "block",
+      "quant",
+      "histeq",
+      "gamma"
+     ],
+     "cross_evidence": "A、B、C 来自三张不同的原图（三张 Elvis 照片，内容、对比、文字/纹理完全不同），若管线中还有保留输入结构的环节，三图的指纹应出现差异；但三图的单图指纹在抽样误差内几乎逐项相同（均值 127.5/127.8/127.7、std 均 73.9、直方图非均匀度 0.058/0.062/0.060、位平面全 0.50、FFT 各环能量 0.003/0.010/0.037/0.15/0.59/0.21 几乎一致、DCT 各阶底噪 ~58–60），说明同一算子栈把三张极不相同的输入都推到了同一个“均匀噪声”不动点，与 diffuse（全局链式 S 盒）+ mulmod（值置换）这类抹平输入统计的环节相符，而与任何会保留原图边缘/块/频率结构的算子不符。三图之间：像素相关 0.002/0.004/−0.004，同位置相等比例 0.004 ≈ 1/256 = 0.0039（纯独立均匀的期望），值=0 位置 Jaccard 0.002–0.004，直方图 L1 0.065–0.068（两张独立均匀噪声直方图之间的典型距离），三图同位置全相等比例 0.000——即三条管线各自独立地完全去相关，证明不存在跨图共享的结构性痕迹，也就没有理由怀疑本轮之外还有一个\"看得见\"的环节没被剥离。此外三图值=0/值=255 的像素数分别 248/269、237/247、253/240（均匀期望 256，σ≈16），三图一致地处于均匀波动范围内，进一步支持“此时只剩值置换型环节”。综上，三图一致支持：当前中间图 = mulmod(diffuse(x))，本轮按公开参数精确剥掉 mulmod；三图之间没有任何不一致之处可用以否定 k=139、b=11，也没有任何一致的结构特征支持别的候选算子。",
+     "conf": "97"
+    },
+    "DS-11": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 的原图是三张内容差别很大的照片（木棚吉他照、带文字边框的唱片封面、纯色背景人像），但当前三图的统计几乎完全相同：均值 127.5/127.8/127.7、标准差 73.9、直方图非均匀度 0.058/0.062/0.060、位平面全为 0.50、平均绝对差 85.19/85.41/85.36、FFT 能量分布逐带一致（>128 半径占比 0.213/0.216/0.214）、DCT 系数谱同样呈平坦水平。这说明：当前所处的阶段不包含任何内容相关的算子，内容已被 diffuse 的 S 盒扩散完全“白化”，而后面的 mulmod、xor、cat 都只是双射置换，因此三图必然具有内容无关的统计量——这正是我们观察到的。其次，三图两两像素相关为 0.002/0.004/−0.004，同位置相等比例 0.004（≈1/256），即完全独立，说明扩散对不同原图分别产生了独立的伪随机流，不存在跨图共享的结构；因此三图不必各自估计参数，同一个 mulmod{139,11} 应统一逆掉。第三，三图的“值=0 / 值=255”像素数 248/269、237/247、253/240 都在均匀期望 256±16 内，说明没有剪切死值或退化通道，进一步排除 quant、gamma、histeq 这类会破坏均匀性的逐点算子，也排除把当前层当多对一、从而用 keep 的假设。综上，三图一致支持“先在白噪声上做逐点值置换的精确逆”，而不支持任何几何、邻域或直方图类算子；三张图互为重复实验，任何一个候选算子只要在三图中有一张不成立，就应被排除，而 mulmod 的逆在三种独立噪声上都自洽。",
+     "conf": "96"
+    },
+    "DS-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "quant",
+      "gamma",
+      "histeq",
+      "block",
+      "cat"
+     ],
+     "cross_evidence": "三张原图内容迥异（吉他弹唱人像 / 专辑封面 / 特写头像），但当前 A、B、C 的全局统计几乎重合到不可能区分：均值 127.5/127.8/127.7、标准差均 73.9、灰度级数均 256、级间隔均 1、八位平面占比全 0.50、FFT 99% 半径 168.0/168.3/167.7、99.9% 半径均 176.8、四角 16×16 均值都落在 116–133（纯随机起伏）、偶值占比 0.500 左右。这说明“同一管线作用在三张不同原图上”后，唯一被保留下来的公共特征是**直方图形状（最大均匀）**，而内容差异被彻底抹平 —— 这正是逐点双射（mulmod）叠在白化（diffuse）之后的签名：内容不同 ⇒ 三图逐像素不相关（相关 0.002/0.004/−0.004，同位置相等仅 0.004，值=0 位置 Jaccard 0.002–0.004，三图全等比例 0.000），而统计形状一致 ⇒ 末尾一步不引入空间结构、只做灰阶重排。反过来，若 f2 是几何/邻域/频域算子，它对三张原图的噪声场施加的是同一套空间印记，三图会同时出现相同的块边界跳变、FFT 各向异性或相关系数抬升；实测三图的列边界跳变比、FFT 径向分布、DCT 平坦度、相邻相关都彼此一致地“无结构”，交叉排除了这些类。再看三图直方图 L1 距离 0.065/0.067/0.068（≈均匀场抽样涨落量级）而非系统性整形偏差，三图均无缺级、无梳状间隔，也一致地排除 quant/gamma/histeq。结论：三图一致指向“逐点双射、保均匀、无空间印记”，与 mulmod{139,11} 的精确逆（35·y+127）完全吻合。",
+     "conf": "99"
+    },
+    "DS-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "gamma",
+      "quant",
+      "cat",
+      "histeq",
+      "affine"
+     ],
+     "cross_evidence": "同一管线作用在三张内容迥异的原图（弹吉他肖像、带“ELVIS PRESLEY”文字的专辑封面、正面头像）上。一致的量：三图灰度级数 256、均值 127.5/127.8/127.7、标准差均 73.9、位平面全 0.50、最低位水平一致率 0.500/0.500/0.497、FFT 与 DCT 能量分布几乎逐格相同、四角 16×16 均值都在 116–133 的随机涨落内。不一致/被抹掉的量：A–B、A–C、B–C 像素相关仅 0.002/0.004/−0.004，同位置相等比例 0.004（≈1/256=0.0039 的偶然相等），值=0 位置 Jaccard 仅 0.002–0.004，三图同位置全相等比例 0.000。结论：三张图之间差异极大，但各自的边际统计都精确落在均匀噪声的涨落内，这说明各自的“信息”都被同一组与内容无关的全局双射（diffuse 的同一 S 盒 + 同一 iv，再接同一个逐点置换）彻底打散；能同时做到“破坏三图间一切位置/取值对应”又“逐像素保持 0..255 均匀、灰度级不塌缩”的，只有双射点运算 mulmod。若 f2 是 quant/gamma/histeq 之类非双射，则三图灰度级数/直方图形状会与均匀场不一致；若是 cat/block 等几何算子，会留下块边界跳变（此处 b=4/8/16/32/64 跳变比 1.001/1.002–1.019/0.987–1.021 均≈1）；均被三图一致排除。此外正向复核关系 139·35+0≡1、35·11≡129、−129≡127 (mod 256) 给出往返恒等，故执行后复核数应为 0/0/0，且下一轮再做 diffuse.inv（pass=2, seed=42, iv=77）应能还原出与三张原图逐像素一致的 Elvis 图（结构相关骤升、直方图变为照片型），这是本提议可证伪的预测。",
+     "conf": "99"
+    },
+    "DS-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "diffuse",
+      "xor",
+      "cat",
+      "gamma",
+      "quant",
+      "block",
+      "histeq"
+     ],
+     "cross_evidence": "A、B、C 是三张完全不同的原图（三张 Elvis 照片，直方图差异很大），但当前指纹几乎逐项相同：均值 127.5/127.8/127.7、std 均 73.9、8 个位平面全 0.50、相邻相关 |ρ|≤0.007、FFT 三档能量 0.587/0.587/0.590 与 0.213/0.216/0.214 一致、DCT AC 三图都平坦≈59、块边界比 0.984–1.021 全部≈1。三张内容迥异的原图被拉平成同一副“白噪声+近均匀直方图”，只能说明管线中有一步强值混合（diffuse，仍在管线中）和一步公共的逐点置换（mulmod，对三图用同一张 LUT）；反之，若顶层不是双射点运算，三图不会同时保持 256 级全在、间隔 1。三图之间相关 0.002/0.004/−0.004、同位置相等 0.4%、0 位置 Jaccard 0.002–0.004，说明原图间的任何对应都被彻底打散，任何“局部/几何”残余假设（块、仿射、卷积、DCT/低通，会让三图保留各自局部结构或产生边界/补零痕迹）都被三图一致地排除。最关键的是原像计数预言必须在 A、B、C 三图上同时成立（0→127、255→92）：这是同一张 LUT 作用在三张不同直方图上的可证伪交叉检验；若只在一张图上成立就说明 k 或参数错。若本步与已生效的 cat5、xor90 都正确，下一轮撤掉 diffuse（pass=2,seed=42,iv=77）后应直接还原出三张原图；若只得到“灰度被置换的噪声”，则说明前两步的 cat k 或 xor m 需撤回重定。",
+     "conf": "99"
+    },
+    "DS-8": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "mulmod",
+      "p": {
+       "k": 139,
+       "b": 11
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "mulmod",
+      "xor",
+      "gamma",
+      "quant",
+      "histeq",
+      "diffuse",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "三图一致的：全局统计几乎相同（均值 127.5/127.8/127.7，标准差同为 73.9；各位平面占比 0.50；FFT 各半径能量占比 0.003/0.010/0.037/0.15/0.59/0.21；DCT 各阶幅度近乎一样；四角 16×16 均值 116–133；列边界跳变比都≈1）。这说明最后剩下的这一层与图像内容无关，是逐值、位置无关的置换（mulmod 只依赖像素值，符合）。三图不一致的：同位置像素相关 ≈0.00、同位置相等比例仅 0.004、两两直方图 L1 距离 0.065–0.068、值=0 位置的 Jaccard 只有 0.002–0.004——说明三图的具体排布完全由各自原图决定，共用管线没有把三图对齐或耦合，这可排除 cat/block/affine/swirl 这类几何算子（它们会留下共享的块边界或对齐伪影，而列边界跳变比都在 1 附近、四角均值无系统差异）；三图都保持 256 级满格、间隔为 1、无尖峰，且两两直方图 L1 距离与“独立均匀直方图”的波动量级相当，可排除量化/直方图均衡/卷积类等多对一算子；因此本轮这一步是保持直方图的逐点置换，与公开的 mulmod{k=139,b=11} 吻合，用 inv 即可精确抵消。",
+     "conf": "97"
+    }
+   },
+   "agents": {
+    "提议": {
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "提议",
+      "session_id": "8f9c3d27-4382-413b-8814-2af48b1943fb",
+      "user_id": "wolf-1python1-DS-7-8f9c3d27",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:36:55Z",
+      "tool_calls": 0,
+      "cost": 0.003315,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10940,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2790,
+       "reasoning_tokens": 1617
+      },
+      "ids": [
+       "3edb4062-9726-45d3-8135-019e1d6440fc"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "提议",
+      "session_id": "af5376a3-f612-4c07-a73b-99023c510dce",
+      "user_id": "wolf-1python1-DS-15-af5376a3",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:42Z",
+      "ended": "2026-12-09T13:36:56Z",
+      "tool_calls": 0,
+      "cost": 0.00320595,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10937,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2609,
+       "reasoning_tokens": 1891
+      },
+      "ids": [
+       "6a3bb825-047e-4591-9a90-ecbec9f8a9df"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "提议",
+      "session_id": "68363c90-69ea-4ee9-86fd-0bb5f737041e",
+      "user_id": "wolf-1python1-DS-6-68363c90",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:36:56Z",
+      "tool_calls": 0,
+      "cost": 0.0032649000000000003,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10938,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2707,
+       "reasoning_tokens": 1691
+      },
+      "ids": [
+       "97328b26-93b8-4dc8-91f0-5ef6d4fd0083"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "提议",
+      "session_id": "7edda408-519f-4cfd-b31b-abb743072135",
+      "user_id": "wolf-1python1-DS-14-7edda408",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:42Z",
+      "ended": "2026-12-09T13:36:56Z",
+      "tool_calls": 0,
+      "cost": 0.0033154499999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10935,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2792,
+       "reasoning_tokens": 1656
+      },
+      "ids": [
+       "f7bb2082-6c24-4a22-8aac-47a3078fbb7a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "提议",
+      "session_id": "97c7314e-36ea-49ea-bba6-500ca37ab276",
+      "user_id": "wolf-1python1-DS-12-97c7314e",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:42Z",
+      "ended": "2026-12-09T13:36:58Z",
+      "tool_calls": 0,
+      "cost": 0.0033276,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10936,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2812,
+       "reasoning_tokens": 1972
+      },
+      "ids": [
+       "54a64e3d-ea39-4192-b791-6b84a6437723"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "提议",
+      "session_id": "66d76543-bb6f-4d0d-be83-66f8532fa59a",
+      "user_id": "wolf-1python1-DS-13-66d76543",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:42Z",
+      "ended": "2026-12-09T13:36:58Z",
+      "tool_calls": 0,
+      "cost": 0.00370485,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10939,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 3440,
+       "reasoning_tokens": 2317
+      },
+      "ids": [
+       "aac5da3a-6401-42a4-95a9-b8580b9680a0"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "提议",
+      "session_id": "97ab14c4-8a23-4740-9eb0-0ba5fe9c846b",
+      "user_id": "wolf-1python1-DS-10-97ab14c4",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:42Z",
+      "ended": "2026-12-09T13:37:00Z",
+      "tool_calls": 0,
+      "cost": 0.0037885500000000003,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10941,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 3579,
+       "reasoning_tokens": 2403
+      },
+      "ids": [
+       "60ff884d-840f-4d4f-93b6-474521140235"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "提议",
+      "session_id": "be4e1a17-850b-42e1-83f5-8dee080100b3",
+      "user_id": "wolf-1python1-DS-2-be4e1a17",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:37:03Z",
+      "tool_calls": 0,
+      "cost": 0.00439875,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10941,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 4596,
+       "reasoning_tokens": 3463
+      },
+      "ids": [
+       "d5154b67-97cf-4ec7-b309-e2800c5d7882"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "提议",
+      "session_id": "ca69e03a-8c6f-4038-a0d1-310fcc1b3dfd",
+      "user_id": "wolf-1python1-DS-4-ca69e03a",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:37:06Z",
+      "tool_calls": 0,
+      "cost": 0.0045105,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10942,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 4782,
+       "reasoning_tokens": 4007
+      },
+      "ids": [
+       "d12ad5e5-8edb-44cd-b2b1-bbf688077890"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "提议",
+      "session_id": "e8000920-997d-40e4-986a-f1965f41bfa2",
+      "user_id": "wolf-1python1-DS-9-e8000920",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:37:07Z",
+      "tool_calls": 0,
+      "cost": 0.0047757,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10938,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5225,
+       "reasoning_tokens": 3906
+      },
+      "ids": [
+       "8432593e-9ce9-4745-a6c0-ed911f121960"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "提议",
+      "session_id": "1086f734-7381-4eb4-aafc-bc10cb4caf3f",
+      "user_id": "wolf-1python1-DS-11-1086f734",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:42Z",
+      "ended": "2026-12-09T13:37:09Z",
+      "tool_calls": 0,
+      "cost": 0.00481545,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10939,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5291,
+       "reasoning_tokens": 4196
+      },
+      "ids": [
+       "ed57c28b-4406-48f8-a35a-c74c611f14df"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "提议",
+      "session_id": "1ad16ad5-69da-4bbd-b8fe-4ddb769003c0",
+      "user_id": "wolf-1python1-DS-1-1ad16ad5",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:37:09Z",
+      "tool_calls": 0,
+      "cost": 0.005059049999999999,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10939,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5697,
+       "reasoning_tokens": 4236
+      },
+      "ids": [
+       "fe91d56c-61dd-44a4-aeb0-038cd11b35dd"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "提议",
+      "session_id": "624c26fe-b25a-4e98-a9fd-175ce4a12026",
+      "user_id": "wolf-1python1-DS-3-624c26fe",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:37:10Z",
+      "tool_calls": 0,
+      "cost": 0.00518355,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10937,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5905,
+       "reasoning_tokens": 4642
+      },
+      "ids": [
+       "7423ff07-e22e-4c3a-bf45-4e3723057586"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "提议",
+      "session_id": "c8fbb753-937c-4375-9602-95df1c32a390",
+      "user_id": "wolf-1python1-DS-5-c8fbb753",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:37:24Z",
+      "tool_calls": 0,
+      "cost": 0.0071949,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10938,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 9257,
+       "reasoning_tokens": 8070
+      },
+      "ids": [
+       "0629c3bb-589b-452c-a70b-7873f386b6c1"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "提议",
+      "session_id": "a160c521-7023-469b-b829-35577e4948aa",
+      "user_id": "wolf-1python1-DS-8-a160c521",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:36:41Z",
+      "ended": "2026-12-09T13:37:25Z",
+      "tool_calls": 0,
+      "cost": 0.00708645,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10935,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 9077,
+       "reasoning_tokens": 8100
+      },
+      "ids": [
+       "a2318eaa-4af9-4157-be4b-61bfb7c654dd"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    },
+    "投票": {
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "投票",
+      "session_id": "804b3363-c6ae-41b2-a082-0882fb208b06",
+      "user_id": "wolf-1python1-DS-2-804b3363",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:28Z",
+      "tool_calls": 0,
+      "cost": 0.0026968499999999998,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 232,
+       "reasoning_tokens": 126
+      },
+      "ids": [
+       "27f728f8-52c3-4d91-b4ff-758c3596b961"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "投票",
+      "session_id": "e59fbbf2-14dc-44af-aefd-181ead5c5317",
+      "user_id": "wolf-1python1-DS-4-e59fbbf2",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:29Z",
+      "tool_calls": 0,
+      "cost": 0.00273375,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17053,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 293,
+       "reasoning_tokens": 141
+      },
+      "ids": [
+       "89a010c4-ccad-4811-b3d2-5686d8f79179"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "投票",
+      "session_id": "6147e4ee-dc3d-4c03-844c-89de083b4bd8",
+      "user_id": "wolf-1python1-DS-8-6147e4ee",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:29Z",
+      "tool_calls": 0,
+      "cost": 0.00272985,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17055,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 286,
+       "reasoning_tokens": 131
+      },
+      "ids": [
+       "46eca0e2-c20b-478d-bed3-739965027cf4"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "投票",
+      "session_id": "61defc85-3f04-41cc-9e20-bbee45b0cfad",
+      "user_id": "wolf-1python1-DS-13-61defc85",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:27Z",
+      "ended": "2026-12-09T13:37:29Z",
+      "tool_calls": 0,
+      "cost": 0.00262875,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17053,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 118,
+       "reasoning_tokens": 0
+      },
+      "ids": [
+       "ee1a763f-a4f2-4091-9754-022726b3f8f2"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "投票",
+      "session_id": "c4a9faf2-a5a4-4795-a798-783b08731873",
+      "user_id": "wolf-1python1-DS-10-c4a9faf2",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:27Z",
+      "ended": "2026-12-09T13:37:29Z",
+      "tool_calls": 0,
+      "cost": 0.00274275,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17053,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 308,
+       "reasoning_tokens": 147
+      },
+      "ids": [
+       "f9124aaa-0f51-4f97-b4d1-c51c562a70e8"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "投票",
+      "session_id": "a13bf10d-177f-45fa-ac28-f4adbf25fe56",
+      "user_id": "wolf-1python1-DS-3-a13bf10d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:29Z",
+      "tool_calls": 0,
+      "cost": 0.00277245,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 358,
+       "reasoning_tokens": 161
+      },
+      "ids": [
+       "e27462b6-2a7b-422a-bfa3-3ba734d99075"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "投票",
+      "session_id": "f482f6df-dfc4-4fae-8943-b6c5cccb0020",
+      "user_id": "wolf-1python1-DS-14-f482f6df",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:27Z",
+      "ended": "2026-12-09T13:37:29Z",
+      "tool_calls": 0,
+      "cost": 0.0027189000000000002,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17054,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 268,
+       "reasoning_tokens": 153
+      },
+      "ids": [
+       "433702f4-9abd-40fe-8bb0-386bfcab4e08"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "投票",
+      "session_id": "f148eaf7-eab5-44db-94cf-c3bad519a355",
+      "user_id": "wolf-1python1-DS-1-f148eaf7",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:30Z",
+      "tool_calls": 0,
+      "cost": 0.00280725,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 416,
+       "reasoning_tokens": 228
+      },
+      "ids": [
+       "fb876e15-bc21-4c0f-9b9b-9f0bf2479841"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "投票",
+      "session_id": "84f0df39-a29f-49fc-b62e-e457667965c5",
+      "user_id": "wolf-1python1-DS-11-84f0df39",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:27Z",
+      "ended": "2026-12-09T13:37:30Z",
+      "tool_calls": 0,
+      "cost": 0.00275565,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 330,
+       "reasoning_tokens": 194
+      },
+      "ids": [
+       "27548437-645a-4eab-9079-a645bdb5478a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "投票",
+      "session_id": "05c24d11-b8b7-42c6-b360-7e1d4668bae1",
+      "user_id": "wolf-1python1-DS-7-05c24d11",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:30Z",
+      "tool_calls": 0,
+      "cost": 0.0028308,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17056,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 454,
+       "reasoning_tokens": 298
+      },
+      "ids": [
+       "b4bcc872-19c3-4282-a15d-af303d9faf3f"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "投票",
+      "session_id": "8d0df49d-6788-4677-84ad-c502c7d8ca94",
+      "user_id": "wolf-1python1-DS-5-8d0df49d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:30Z",
+      "tool_calls": 0,
+      "cost": 0.0028989000000000003,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17054,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 568,
+       "reasoning_tokens": 440
+      },
+      "ids": [
+       "ca74624e-702b-472b-a106-c3e582ad03c1"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "投票",
+      "session_id": "480b8a4d-13ea-4541-befb-5548bac2b325",
+      "user_id": "wolf-1python1-DS-12-480b8a4d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:27Z",
+      "ended": "2026-12-09T13:37:30Z",
+      "tool_calls": 0,
+      "cost": 0.00282075,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17053,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 438,
+       "reasoning_tokens": 311
+      },
+      "ids": [
+       "2c8d39b3-99ab-4ae7-8f39-19803140bfa4"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "投票",
+      "session_id": "300b1cbd-7da7-409c-a076-267574f23d32",
+      "user_id": "wolf-1python1-DS-6-300b1cbd",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:26Z",
+      "ended": "2026-12-09T13:37:30Z",
+      "tool_calls": 0,
+      "cost": 0.0029286,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17052,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 618,
+       "reasoning_tokens": 478
+      },
+      "ids": [
+       "d37319ec-ecd5-40ac-a41f-b00eeedf17a0"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "投票",
+      "session_id": "b2dd053b-937a-45b1-8321-38d5ca23636a",
+      "user_id": "wolf-1python1-DS-15-b2dd053b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:27Z",
+      "ended": "2026-12-09T13:37:31Z",
+      "tool_calls": 0,
+      "cost": 0.0028412999999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17054,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 472,
+       "reasoning_tokens": 370
+      },
+      "ids": [
+       "30615bea-2c22-4dd9-9648-a1d8e4c606b5"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "投票",
+      "session_id": "b9ee3c81-843a-421e-bb49-043e1b6dcd67",
+      "user_id": "wolf-1python1-DS-9-b9ee3c81",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:27Z",
+      "ended": "2026-12-09T13:37:31Z",
+      "tool_calls": 0,
+      "cost": 0.00279285,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 17055,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 391,
+       "reasoning_tokens": 191
+      },
+      "ids": [
+       "61795b14-ae42-43c3-9e29-78efa1d07dfc"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    }
+   },
+   "startup": null,
+   "cand_in_force": [
+    "mulmod",
+    "diffuse",
+    "xor",
+    "cat",
+    "gamma",
+    "quant",
+    "block",
+    "histeq"
+   ],
+   "prev_king": "DS-2",
+   "outcome": "step",
+   "king": "DS-2",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "mulmod",
+    "p": {
+     "k": 139,
+     "b": 11
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "mulmod",
+    "p": {
+     "k": 139,
+     "b": 11
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65536
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65536
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65536
+     }
+    }
+   },
+   "king_changed": false,
+   "new_cand": [
+    "diffuse",
+    "mulmod",
+    "xor",
+    "gamma",
+    "quant",
+    "median",
+    "conv",
+    "morph"
+   ],
+   "result_md": "### [2026-12-09T13:37:31Z] 程序：第 3 轮计票与执行\n\n| 提议 | 得票 |\n|---|---|\n| DS-2 | 5 |\n| DS-9 | 3 |\n| DS-5 | 2 |\n| DS-15 | 1 |\n| DS-14 | 1 |\n| DS-13 | 1 |\n| DS-4 | 1 |\n| DS-3 | 1 |\n\n弃权、无效票或未交：无。\n\n**狼王：DS-2**（得票最高）。执行 f2 = `mulmod` 参数 `{\"k\": 139, \"b\": 11}`，执行方式 `\"inv\"`，算子在该参数下为 bij。\n\n复核 f2(反解结果) 与反解前图：A: 0 像素不同（MAE 0），反解改动了 65536 像素；B: 0 像素不同（MAE 0），反解改动了 65536 像素；C: 0 像素不同（MAE 0），反解改动了 65536 像素。\n\n下一轮推荐候选算子集（狼王指定，非限制）：diffuse, mulmod, xor, gamma, quant, median, conv, morph。"
+  },
+  {
+   "round": 4,
+   "k": 1,
+   "tally": {
+    "DS-8": 1,
+    "DS-15": 0,
+    "DS-13": 1,
+    "DS-1": 1,
+    "DS-4": 0,
+    "DS-3": 0,
+    "DS-7": 0,
+    "DS-2": 5,
+    "DS-6": 2,
+    "DS-9": 1,
+    "DS-14": 0,
+    "DS-5": 1,
+    "DS-12": 1,
+    "DS-11": 1,
+    "DS-10": 1
+   },
+   "cross": {
+    "DS-8": 0,
+    "DS-15": 0,
+    "DS-13": 0,
+    "DS-1": 0,
+    "DS-4": 0,
+    "DS-3": 0,
+    "DS-7": 0,
+    "DS-2": 0,
+    "DS-6": 0,
+    "DS-9": 0,
+    "DS-14": 0,
+    "DS-5": 0,
+    "DS-12": 0,
+    "DS-11": 0,
+    "DS-10": 0
+   },
+   "abstain": [],
+   "retract_yes": 0,
+   "votes": {
+    "DS-5": {
+     "to": "DS-5",
+     "second": "DS-1",
+     "retract": null
+    },
+    "DS-4": {
+     "to": "DS-2",
+     "second": "DS-1",
+     "retract": null
+    },
+    "DS-1": {
+     "to": "DS-1",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-2": {
+     "to": "DS-2",
+     "second": "DS-3",
+     "retract": null
+    },
+    "DS-7": {
+     "to": "DS-2",
+     "second": "DS-7",
+     "retract": null
+    },
+    "DS-8": {
+     "to": "DS-8",
+     "second": "DS-3",
+     "retract": null
+    },
+    "DS-11": {
+     "to": "DS-11",
+     "second": "DS-9",
+     "retract": null
+    },
+    "DS-15": {
+     "to": "DS-2",
+     "second": "DS-1",
+     "retract": null
+    },
+    "DS-3": {
+     "to": "DS-2",
+     "second": "DS-3",
+     "retract": null
+    },
+    "DS-12": {
+     "to": "DS-12",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-13": {
+     "to": "DS-13",
+     "second": "DS-1",
+     "retract": null
+    },
+    "DS-9": {
+     "to": "DS-9",
+     "second": "DS-2",
+     "retract": null
+    },
+    "DS-6": {
+     "to": "DS-6",
+     "second": "DS-8",
+     "retract": null
+    },
+    "DS-10": {
+     "to": "DS-10",
+     "second": "DS-1",
+     "retract": null
+    },
+    "DS-14": {
+     "to": "DS-6",
+     "second": "DS-1",
+     "retract": null
+    }
+   },
+   "proposals": {
+    "DS-8": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "histeq",
+      "quant",
+      "phase"
+     ],
+     "cross_evidence": "三张原图内容、色调、构图完全不同（一张持吉他人物照、一张专辑封面、一张肖像），但当前图 A、B、C 的统计几乎逐项重合：均值 127.4/127.5/127.2、标准差 73.9/73.9/73.8、直方图非均匀度 0.058/0.062/0.060、平均绝对差 85.40,85.24 / 85.73,85.46 / 85.54,85.16、FFT 能量占比与 99% 半径 168.7/168.1/169.1 一致、DCT 系数谱一致、四角 16×16 均值都在 124–133 无结构。这说明剩余步骤是“与图像内容无关”的逐像素混合：同一组参数把三张风格迥异的图都推到了同一个均匀噪声分布上（diffuse 的 S 盒链式传播正是内容无关的）。更强的排除证据在三图之间：像素相关 0.004/0.001/−0.002，同位置相等比例 0.004 ≈ 1/256（恰为独立均匀随机图偶然相等的水平），值=0 位置 Jaccard 0.004/0.006/0.000，三图同位置全相等比例 0.000 —— 若残留的是保留结构的算子（邻域、几何、逐点），三张图会在相同位置保留各自的原始相关性（如同位置相等率显著高于 1/256，或 A/B/C 的块跳变比、四角均值出现同构偏差）；实际却是三份彼此独立的均匀噪声，正好对应“diffuse 的输出”。同时该一致性也排除了 histeq（依赖各图自身直方图，三图输出直方图会不同）与 quant（会减少灰度级数，实测三图都是 256 级满格）。",
+     "conf": "97"
+    },
+    "DS-15": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "xor",
+      "mulmod",
+      "block",
+      "gamma",
+      "lowpass",
+      "dct"
+     ],
+     "cross_evidence": "三张原图内容差异极大（暗背景舞台照 / 白亮专辑封面 / 高调肖像），若 f1 是保序点算子（gamma、histeq）或邻域/频域算子（conv、median、morph、lowpass、dct），三图的直方图形状与局部/频谱结构必然保留差异；但当前三图统计几乎逐项相同——均值 127.4/127.5/127.2、标准差 73.9/73.9/73.8、FFT 各环能量占比 0.003/0.002/0.003、0.592/0.587/0.588，值=0 与 255 的像素数均 ≈250（≈65536/256 的均匀期望），列边界跳变比 b=4/8/16/32/64 全 ≈1（无块结构残留，排除 block），三图同位置相等比例仅 0.004、直方图 L1 ≈0.065（各自独立但同分布）。这说明 f1 必须是\"与输入无关、抹平输入差异\"的全局双射置换，与 diffuse 的 S 盒链式扩散完全一致；也说明此前 cat/xor/mulmod 三步逆得正确（若错一步，三图不会同时呈现这种同分布白噪声，而会残留块/频带/直方图尖峰）。因此本轮无需也无法靠指纹选别的算子，直接执行 diffuse 的精确逆即可回到原图。",
+     "conf": "97"
+    },
+    "DS-13": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "mulmod",
+      "xor",
+      "cat",
+      "block",
+      "conv",
+      "lowpass",
+      "histeq"
+     ],
+     "cross_evidence": "A、B、C 三张原图内容差异很大（不同照片、不同亮度与边缘分布、四角区域均值各不相同），但当前图三者的统计指纹几乎逐项相同：均值 127.4/127.5/127.2、std 73.9/73.9/73.8、FFT 各半径能量占比逐项差 ≤0.005、8×8 DCT 系数（除直流外）均约 58~60 平坦、列边界跳变比 b=4/8/16/32/64 全在 1.0 附近。原图灰度分布彼此不同，却得到几乎相同且近似均匀的统计，说明最后消除内容的操作是同一参数的全局扩散（seed=42、iv=77 相同），diffuse 的扫描使每个像素依赖整行前缀，从而抹掉不同原图之间的差异。另一方面，三图之间像素相关仅 0.001~0.004、同位置相等比例 0.004≈1/256、值=0 位置的 Jaccard≈0，说明扩散把三图完全去相关，这与“同一 S 盒、不同输入导致不同链状态”一致；如果 f1 是共用随机种子的几何置换（cat/block），三图会保留各自原图的直方图与块内结构，不会出现直方图都均匀、谱都平坦的情况。故三图共同排除了局部与几何算子，支持 diffuse。",
+     "conf": "99"
+    },
+    "DS-1": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "histeq",
+      "gamma",
+      "quant",
+      "mulmod",
+      "xor",
+      "block",
+      "cat"
+     ],
+     "cross_evidence": "三张原图（三张不同的猫王照片，结构、直方图各异）经同一管线后，当前图的统计几乎逐项相同：均值 127.4/127.5/127.2，标准差 73.9/73.9/73.8，偶数值占比 0.500/0.501/0.500，位平面 0.50 全覆盖，FFT 能量占比 (64,128] 0.592/0.587/0.588、(>128) 0.213/0.217/0.218，DCT 各阶 58~60 —— “三图同分布”说明这一步是与内容无关的强白化，且三图用的是同一组参数。更关键的是三图之间：同位置相等的比例仅 0.004/0.004/0.000（≈1/256 的独立期望），像素相关 0.004/0.001/−0.002，值=0 位置 Jaccard 0.004/0.006/0.000，即三张互不相同的原图被打成彼此完全独立的噪声——只有带密钥的链式扩散（S 盒 + 前一像素反馈）才具备这种对输入极端敏感、且能彻底解耦不同输入的性质；任何逐点 LUT（xor 常掩码、mulmod、gamma、quant）都会在三图之间保留原图的相关结构或直方图差异。反过来，因为 diffuse 是双射，三图的信息其实完好保存在每个像素的链式关系里，这也与“三图都没有大片补 0、没有块周期（列边界跳变比 0.98~1.03≈1，b=4/8/16/32/64 全部）”——三图一致地排除了 block 与几何采样类。综上，f1 = diffuse{pass:2,seed:42,iv:77}，用自带 inv 精确回退。",
+     "conf": "99"
+    },
+    "DS-4": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "affine",
+      "gamma",
+      "histeq"
+     ],
+     "cross_evidence": "三张原图内容差别很大（A 抱吉他的坐姿人像、B 带文字和边框的专辑封面、C 深色背景特写，构图、亮度分布、边缘密度都不同）。如果最后一步是逐点算子（xor/mulmod/gamma/quant），三张当前图的直方图形状会各自继承原图，必然彼此不同；如果是几何算子（cat/block/affine/swirl），三张图的直方图多重集不变、相邻相关依旧很高，而且会出现可检出的块边界或周期性。实测三张当前图的所有一阶、二阶、频域指纹几乎逐项相同（均值相差 0.3 以内，标准差相差 0.1，位平面占比同为 0.50，相邻相关都≈0，FFT 分段能量差 <0.006，列边界跳变比全部≈1），说明这最后一步是“内容无关的白化”，并且对三张图用了同一组固定参数（同一个 S 盒、同一个 iv、同样两遍扫描），这正是 diffuse 的固定种子行为。另一方面，三图之间的像素相关 0.004/0.001/−0.002、同位置相等比例 0.004（≈1/256）、值=0 位置 Jaccard 0.004/0.006/0.000，说明三张当前图已彼此独立、没有共享的结构残留，排除了“点运算保留原图共有结构”的可能，也说明不能靠三图比对直接读出参数，只能按公开的精确参数反解；而 diffuse 的反解是逐像素递推代数式，对每张图独立、无条件成立，故用同一组参数对 A、B、C 同时反解即可，且三图应各自回到三张结构完全不同的原图上（下一轮即可用“反解结果是否出现清晰人像、直方图是否恢复成双峰或长尾的自然分布”来验证）。同理，若有人提出 keep 或 apply 近似，三图都会同时残留噪声，不可能三张同时恢复成清晰照片，这本身也是我选 inv 的交叉理由。",
+     "conf": "98"
+    },
+    "DS-3": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "block",
+      "cat",
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq"
+     ],
+     "cross_evidence": "三张不同原图经同一管线后得到的当前图，单图统计几乎逐项重合（均值 127.4/127.5/127.2，std 73.9/73.9/73.8，位平面全 0.50，相关 −0.002…−0.006，FFT 能量分布 0.003/0.009/0.036/0.148/0.59/0.21 三图一致），这种\"跨输入统计不可区分\"正是同一个固定参数的双射链式扩散作用于不同输入的标志；任何依赖图像内容的算子（邻域、变换域、几何采样）都会把三张原图各自的残余结构以不同方式留在统计上。另一方面三图彼此像素相关仅 0.004/0.001/−0.002、同位置相等比例 0.004、值=0 位置 Jaccard ≤0.006，说明扩散链的状态由各自像素序列决定，不是某个对所有图相同的逐点 LUT（那会要求三图逐点一致或相关很高）。综合两点：三图\"内部统计完全相同、彼此却完全不相关\"，只能由同一个全局双射扩散来解释，也反过来印证前面三步（cat/xor/mulmod）已被正确撤除——若哪一步撤错，三图不会同时落在这一组理论噪声值上。特别地，撤回动议不成立：撤回 cat 或 xor 或 mulmod 都无法解释当前图的平坦谱与零相关，而 diffuse 的 inv 是可精确求逆的最后一步。",
+     "conf": "97"
+    },
+    "DS-7": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "block",
+      "cat",
+      "affine",
+      "xor",
+      "mulmod",
+      "gamma",
+      "histeq"
+     ],
+     "cross_evidence": "A、B、C 三张原图内容差别极大（A 是抱吉他的半身照、B 是带大字“ELVIS PRESLEY”的专辑封面、C 是头部特写），但当前图三者的统计几乎逐项相同：均值差 <0.3、标准差差 <0.1、FFT 能量分布、DCT 平坦度、位平面 0.50、相邻差 85.2–85.7 全部一致。这说明当前阶段把内容完全抹平了，剩余步骤不可能是保留局部/几何/频域结构的算子（否则三图会留下各自不同的结构残迹，指纹会分叉），只能是内容无关、全局混合的 diffuse。再看三图之间：像素相关 0.004/0.001/−0.002，同位置相等比例 0.004≈1/256，直方图 L1 距离仅 0.065–0.068，值=0 位置的 Jaccard 0.000–0.006——三张图是同一近均匀分布的相互独立抽样，正符合“同一条 diffuse（同一 S 盒、同一 iv）作用在三张不同原图上、输出近似独立白噪声”的预期；若剩余步是 xor/mulmod 之类的逐点算子则不会改变图像结构（仍会看到原图轮廓），若是几何算子则三图应保留相关的几何特征，均被观察否定。",
+     "conf": "97"
+    },
+    "DS-2": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq",
+      "cat",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三图彼此的一致性体现在“全局统计”：三者的均值 127.4/127.5/127.2、标准差 73.9/73.9/73.8、直方图非均匀度 0.058/0.062/0.060、位平面 0.50、FFT 径向能量曲线（0.003/0.009/0.036/0.148/0.59/0.21 一类）与 DCT 系数序列几乎逐项重合。三者之间的直方图 L1 距离只有 0.065/0.067/0.068 ≈ 两个独立均匀样本的抽样噪声量级（约 0.07），说明三张当前图的灰度值可以视为同分布 i.i.d. 均匀抽样。但另一组指标显示它们完全不同：像素相关 ≤0.006，同位置相等比例 0.004，值=0 位置 Jaccard ≤0.006，三图同位置全等比例 0.000。结论：一个与内容无关、但在像素序列上强雪崩的确定性双射，把三张差异极大的原图推到了同一个分布上，同时抹掉了它们之间的所有空间相关；这正是 diffuse（seed=42，正反两遍链式）的标志。如果残留的是逐点置换（mulmod/xor/gamma/quant），三图直方图会保留各自原图的形态，不可能在 L1≈0.07 的抽样噪声内重合；如果是 histeq，直方图会被强制成“按秩映射”的阶梯形状，并且三图不会出现如此一致的位平面 0.50；如果是卷积/中值/形态学等邻域算子，水平、垂直平均绝对差与相邻相关不会同时给出这种纯噪声值（85 与 0.00），块边界跳变比也不会全部约等于 1；如果是 cat/block 等几何置换，频谱的径向各向同性与四角均值（128/128/132/133 等，接近 127.5 的随机涨落）虽然不被破坏，但这类置换不改变直方图（只是重排像素），因此也解释不了三张不同原图变成同一分布这一点。所以三图“统计相同、内容无关”的组合只与“扩散”这一步相容，而且扩散正好是管线里唯一尚未撤销的一步。",
+     "conf": "96"
+    },
+    "DS-6": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "block",
+      "gamma",
+      "quant",
+      "histeq"
+     ],
+     "cross_evidence": "三张原图构图、亮度差别很大（原图 A 亮木屋+浅衣、原图 B 白底唱片封面、原图 C 暗背景特写，四角 16×16 均值与原图直方图形态各异），但当前 A、B、C 的统计几乎逐项相同：均值 127.4/127.5/127.2、标准差 73.9/73.9/73.8、四角均值 128–133、FFT 各径向环能量 0.003/0.009/0.036/0.147/0.59/0.21（三图差 ≤0.005）、位平面全 0.50。只有「同一密钥的全局反馈扩散」能把三个不同输入映到同一个噪声统计系综；逐点或几何算子会保留各自原图的直方图与亮度差异（B 的原图明显更亮、C 的原图更暗，撤到这一步却差不到 0.3 个灰度）。另一方面 A–B/A–C/B–C 像素相关 0.004/0.001/−0.002、同位置相等比例 0.004 ≈ 1/256（随机独立水平），说明扩散把三图之间的残余相关性彻底抹掉，而不是像几何算子那样保留图间相似结构；若 f1 是 block 或 affine 之类，三图应保留可对齐的几何对应关系，这里完全没有。三图一致 → 参数 {pass:2,seed:42,iv:77} 的扩散在起作用；三图互不相关 → 这一步确实是密钥化全局扩散而非任何保结构的算子。",
+     "conf": "98"
+    },
+    "DS-9": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "mulmod",
+      "xor",
+      "cat",
+      "histeq",
+      "quant",
+      "gamma",
+      "block"
+     ],
+     "cross_evidence": "A、B、C 三张原图内容差异极大（吉他弹唱全身照、带 “ELVIS PRESLEY” 文字的专辑封面、头肩肖像，明暗与直方图各不相同），但当前三张中间图的统计几乎逐项相同（均值 127.4/127.5/127.2，std 73.9/73.9/73.8，非均匀度 0.058/0.062/0.060，值=0 计数 261/247/245），且两两像素相关 0.004/0.001/−0.002、同位置相等比例 0.004（≈1/256）、值=0 位置 Jaccard ≈0.004/0.006/0.000、直方图 L1 = 0.065/0.067/0.068（与“256 桶均匀计数独立抽样”的理论期望 ≈0.07 相符）。这说明同一个残余算子把三张内容迥异的图都映射成了统计上不可区分的独立均匀随机场——即该算子抹掉了全部空间结构与输入分布信息，且三图共用同一参数（与第 0 节“三图同一条管线、同一组参数”一致，也与前三轮 cat k=5、xor m=90、mulmod k=139,b=11 在三图上复核均 0 的事实一致）。若残余步是保直方图的双射（cat/block）之外的几何近似或邻域算子，三图不可能同时呈现出这种完全相同的白化特征；若残余步是 quant/median/morph 等多对一算子，则灰度级会出现空缺或平台，而实际三图的最小间隔均为 1、级别数均为 256。三图共同把候选压缩到唯一的全局双射白化算子 diffuse，其参数由公开信息给定。",
+     "conf": "98"
+    },
+    "DS-14": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "cat",
+      "xor",
+      "mulmod",
+      "gamma",
+      "quant",
+      "histeq",
+      "block"
+     ],
+     "cross_evidence": "三张原图内容、曝光、直方图差别很大，但当前 A/B/C 统计同分布：两两像素相关 0.004/0.001/−0.002，同位置相等比例 0.004，直方图 L1 距离仅 0.065–0.068，值=0 位置 Jaccard≈0。这说明本步是对输入“无记忆”的全局强扩散：不同输入经同一 seed/iv 的 S 盒链映射成互相独立的近均匀白噪声，输出统计只由算子参数决定、与输入无关——正是 diffuse(seed=42, iv=77) 的预期。若本步是几何算子（cat/block/affine/swirl），三图应各自保留原图的空间结构/边界特征，不会三图同分布；若是邻域/频域/逐点算子（conv/median/lowpass/dct/gamma/quant/histeq），输出的直方图与相关结构会随原图不同而不同（保留原图直方图形状或平滑相关），与三图直方图 L1 仅 0.065、位平面占比 0.5、相邻差 85 的矛盾。三图列边界跳变比全≈1 共同排除 block 类；三图 DCT/FFT 全频段平坦共同排除低通、丢高频、模糊类。三图完全一致还反证前三轮（cat k=5、xor m=90、mulmod k=139/b=11）正确：只有剥掉这三步后才可能剩下纯扩散输出。",
+     "conf": "96"
+    },
+    "DS-5": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "gamma",
+      "quant",
+      "histeq",
+      "lowpass",
+      "dct",
+      "median",
+      "conv"
+     ],
+     "cross_evidence": "三张原图内容与统计差异极大——原图 A 是暗背景、高对比的持吉他照，原图 B 是高调（over-exposed）专辑封面、含大面积高亮与文字线条，原图 C 是柔光棚拍肖像、中低对比、背景均匀，三者的均值/直方图/边缘能量本应明显不同。但经过同一管线后，当前三图在每一条统计上都彼此不可区分：均值 127.4/127.5/127.2、标准差 73.9/73.9/73.8、直方图非均匀度 0.058/0.062/0.060、三图两两直方图 L1 仅 0.065–0.068（即在均匀分布的抽样噪声量级）、像素相关 0.004/0.001/−0.002、同位置相等比例 0.004≈1/256、值=0 位置 Jaccard 0.000–0.006、同位置全相等像素比例 0.000。这种\"输入千差万别、输出分布完全相同且相互独立\"的三图一致性是关键：它说明前一步（剩余待定的 f1）是一个与内容无关的密钥化逐像素置换，而不是任何保留或重塑直方图的算子（gamma 会让暗图的均值继续偏低、histeq 会按各自 CDF 得到三条不同形状的平坦曲线、lowpass/dct 会让高调封面的高亮区留下更大的低频块、几何算子会让三图出现不同程度和位置的零填充边带与块跳变——实测三图都没有）。同时三图的不一致之处（像素相关≈0、同位置相等仅 0.4%、值=0 位置 Jaccard≈0）说明 S 盒路径被 iv 与前一位状态逐点打乱，三图之间没有残留的共同结构，进一步支持种子 42 的随机 S 盒扩散，而非任何线性/位移型逐点算子（xor、mulmod 已在前几轮被精确退掉，且它们本身不能把三种直方图压成同一条平坦分布）。最后，反解后应恰好还原随附的三张原图，这是本轮唯一能真正区分\"自洽(0/0/0)\"与\"猜对\"的判据，三图同时命中的概率极低。",
+     "conf": "96"
+    },
+    "DS-12": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "histeq",
+      "phase",
+      "block",
+      "quant"
+     ],
+     "cross_evidence": "A、B、C 三张原图内容差异极大（吉他弹唱照、专辑封面（含文字）、人像特写，构图、背景、对比度、直方图各不相同），但当前 A、B、C 的统计几乎逐项重合：均值 127.4/127.5/127.2、标准差 73.9/73.9/73.8、直方图非均匀度 0.058/0.062/0.060、位平面全 0.500、相邻相关全 0、平均绝对差 85.4/85.7/85.5、FFT 各环能量 0.003/0.009/0.036/0.148/0.59/0.21 几乎相同、DCT 各行 57–60 一致平坦。这种“输入千差万别、输出统计完全一致”只能来自参数相同、与内容无关的强混合逐值算子，即 diffuse(pass=2,seed=42,iv=77)。反向也自洽：三图同位置相等比例仅 0.004、像素相关 0.004/0.001/−0.002，两两直方图 L1 距离 0.065/0.067/0.068，恰好等于两个独立均匀多项分布（每箱 ~256±16）之间的期望 L1——说明同一 S 盒、同一 iv 对不同输入产生的链状态迅速发散，输出互不相关，这排除了“三图被同一逐点 LUT 对齐”的可能（xor/mulmod/gamma/quant 会在三图间留下同位置或直方图箱的对应结构）。因此三图共同把最后一步锁定为 diffuse，且三图都应由同一参数的一次 inv 同时还原成三张自然图。",
+     "conf": "100"
+    },
+    "DS-11": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "xor",
+      "mulmod",
+      "cat",
+      "gamma",
+      "quant",
+      "histeq",
+      "phase"
+     ],
+     "cross_evidence": "三张原图内容差异极大（A 为较暗室内持吉他、B 为高调白边专辑封面、C 为中灰影棚背景人像），直方图与结构互不相同；但它们的当前图统计几乎逐项相同：均值 127.2–127.5、σ 73.8–73.9、FFT 径向能量 0.003/0.009/0.036/0.147/0.589/0.217、8×8 DCT 各 u+v 频带平均绝对值一律约 58–60 且从低频到高频无衰减、列边界跳变比全≈1。这说明最后一层尚未剥掉的算子对“输入内容”完全不敏感，只受固定密钥控制——即 seed=42 的 S 盒链式扩散；同一 seed/iv 作用在三种不同输入上导致密钥链立刻分叉，正好解释三图两两像素相关 0.004/0.001/−0.002、同位置相等比例 0.004（≈1/256 的偶然命中）、值=0 位置 Jaccard 0.004/0.006/0.000、三图同位置全相等比例 0.000。反之，若剩余步骤是逐点 LUT 类（gamma/quant/mulmod/xor 形式），三张图的直方图必须各自保留自己的形状并相互可预测（例如 xor 会保持“两图异或不变”的关系），实际却全部被抹平为同一条均匀分布；若是几何类（cat/block/affine/swirl），直方图多重集应被完整保留、且会显现块/边界/零填充痕迹，也无。三图一致性与不一致性的方向唯一地指向 diffuse，并且论证与“已剥三步同为双射、复核 0/0/0”的链条自洽，无任何撤回理由。",
+     "conf": "98"
+    },
+    "DS-10": {
+     "type": "步骤",
+     "valid": true,
+     "spec": {
+      "op": "diffuse",
+      "p": {
+       "pass": 2,
+       "seed": 42,
+       "iv": 77
+      },
+      "method": "inv"
+     },
+     "focus": [
+      "diffuse",
+      "block",
+      "conv",
+      "median",
+      "morph",
+      "lowpass",
+      "dct",
+      "histeq"
+     ],
+     "cross_evidence": "三张原图同为 Elvis 人像，本身具有相近的低频结构、空间相关和相近但不相同的直方图；若 f1 是 cat/block/affine 等几何置换，直方图计数会被逐值保留，三图仍应留下原图的非均匀直方图和强低中频能量；若 f1 是 gamma/quant 等逐点映射，也不可能同时把三图的空间相关全部消掉并保持 256 级全用、无灰度间隔；若 f1 是低通/DCT 类，则当前应被平滑而非白化。现在 A–B、A–C、B–C 的像素相关仅 0.004/0.001/−0.002，同位置相等比例均 0.004（接近随机 1/256），值=0 位置 Jaccard 仅 0.004–0.006，直方图 L1 为 0.065–0.068，即不同原图被同一条管线映射成互不相关、统计同分布的噪声。只有全局扩散能在三张不同原图上用同一组参数独立制造这种一致的“均匀白噪声”统计；三图一致支持同一个 f1=diffuse 参数，而不是逐图不同参数。",
+     "conf": "100"
+    }
+   },
+   "agents": {
+    "提议": {
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "提议",
+      "session_id": "63d84a5d-ea66-42be-88af-ff3869a2c0d7",
+      "user_id": "wolf-1python1-DS-8-63d84a5d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:45Z",
+      "tool_calls": 0,
+      "cost": 0.00302835,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10997,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2298,
+       "reasoning_tokens": 1123
+      },
+      "ids": [
+       "13c23f1e-2eaa-43dc-82a3-6286622e8abf"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "提议",
+      "session_id": "453c342c-4332-4817-9a1d-c4e58bd06ac2",
+      "user_id": "wolf-1python1-DS-15-453c342c",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:45Z",
+      "tool_calls": 0,
+      "cost": 0.00297705,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10995,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2213,
+       "reasoning_tokens": 1357
+      },
+      "ids": [
+       "f59d27b6-50fd-43c3-8fe0-3b855fe4cf49"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "提议",
+      "session_id": "94022935-f326-40a2-bfde-93341016154f",
+      "user_id": "wolf-1python1-DS-13-94022935",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:46Z",
+      "tool_calls": 0,
+      "cost": 0.0030908999999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10990,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2404,
+       "reasoning_tokens": 1517
+      },
+      "ids": [
+       "2ba4d7fd-7f85-49a7-b8fd-3afbd9658ac0"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "提议",
+      "session_id": "47710eb6-82df-440c-aa2d-4b0f7ad8be21",
+      "user_id": "wolf-1python1-DS-1-47710eb6",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:48Z",
+      "tool_calls": 0,
+      "cost": 0.003516,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10996,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 3111,
+       "reasoning_tokens": 1964
+      },
+      "ids": [
+       "b5411a4d-da06-42d2-95ac-670d5224f752"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "提议",
+      "session_id": "cc085984-f6e3-4538-bc4b-d4410337d2d5",
+      "user_id": "wolf-1python1-DS-4-cc085984",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:51Z",
+      "tool_calls": 0,
+      "cost": 0.0036783,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10994,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 3382,
+       "reasoning_tokens": 1996
+      },
+      "ids": [
+       "d564a1ae-65b1-445f-9b6d-b04075e1c17f"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "提议",
+      "session_id": "5b577414-b81c-413e-a2b5-8a5303632b8f",
+      "user_id": "wolf-1python1-DS-3-5b577414",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:51Z",
+      "tool_calls": 0,
+      "cost": 0.0037240499999999996,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10995,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 3458,
+       "reasoning_tokens": 2377
+      },
+      "ids": [
+       "0010870c-36bf-4e70-8461-12605c7c14cc"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "提议",
+      "session_id": "927f9290-ab7e-415a-8524-3c8b8d06342f",
+      "user_id": "wolf-1python1-DS-7-927f9290",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:53Z",
+      "tool_calls": 0,
+      "cost": 0.00406485,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10995,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 4026,
+       "reasoning_tokens": 2923
+      },
+      "ids": [
+       "f8ea8904-937a-4da9-a870-d7529338c366"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "提议",
+      "session_id": "72b57ae7-8517-467d-97ed-bacfb56a5e6a",
+      "user_id": "wolf-1python1-DS-2-72b57ae7",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:55Z",
+      "tool_calls": 0,
+      "cost": 0.004243049999999999,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10995,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 4323,
+       "reasoning_tokens": 3003
+      },
+      "ids": [
+       "fb4746a3-d750-4a56-a5e5-a38bfd7e30f4"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "提议",
+      "session_id": "396a77f6-f52b-44b2-8cf4-ebaa53f06e20",
+      "user_id": "wolf-1python1-DS-6-396a77f6",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:57Z",
+      "tool_calls": 0,
+      "cost": 0.0044628,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10996,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 4689,
+       "reasoning_tokens": 3509
+      },
+      "ids": [
+       "230be73f-1cf2-4355-a861-cd4f69aeb4c9"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "提议",
+      "session_id": "0d194b58-94e2-4eb0-9f7e-628e6b03cdf1",
+      "user_id": "wolf-1python1-DS-9-0d194b58",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:37:58Z",
+      "tool_calls": 0,
+      "cost": 0.00498045,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10999,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5551,
+       "reasoning_tokens": 4393
+      },
+      "ids": [
+       "c0c6c720-c316-4391-b1cc-7c1ccc6ca0cb"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "提议",
+      "session_id": "b6adbb58-57ca-47e2-82d7-abc4319778ab",
+      "user_id": "wolf-1python1-DS-14-b6adbb58",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:33Z",
+      "ended": "2026-12-09T13:37:59Z",
+      "tool_calls": 0,
+      "cost": 0.0050697,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10994,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5701,
+       "reasoning_tokens": 4694
+      },
+      "ids": [
+       "9ee3fdc6-56e7-4946-aa40-ea2bf5adf3b5"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "提议",
+      "session_id": "c147f594-6895-443e-b5d8-5f0e6148c07e",
+      "user_id": "wolf-1python1-DS-5-c147f594",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:38:02Z",
+      "tool_calls": 0,
+      "cost": 0.005157,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10996,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5846,
+       "reasoning_tokens": 4205
+      },
+      "ids": [
+       "dd0368a3-13cb-49d6-b9c8-5750fb796c97"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "提议",
+      "session_id": "a3a48d3d-b576-422e-9912-81eda50b3332",
+      "user_id": "wolf-1python1-DS-12-a3a48d3d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:38:03Z",
+      "tool_calls": 0,
+      "cost": 0.0051105,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10994,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5769,
+       "reasoning_tokens": 4448
+      },
+      "ids": [
+       "1998b5d8-53b6-4f7f-883b-9e4e831bea34"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "提议",
+      "session_id": "612ac81b-6a2f-44b0-8268-e068ca15e07a",
+      "user_id": "wolf-1python1-DS-11-612ac81b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:32Z",
+      "ended": "2026-12-09T13:38:03Z",
+      "tool_calls": 0,
+      "cost": 0.00501945,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10995,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 5617,
+       "reasoning_tokens": 4355
+      },
+      "ids": [
+       "86f385de-a447-40f4-a222-628df773b37b"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "提议",
+      "session_id": "37ec3e6d-31c0-4df3-a180-115976e90b31",
+      "user_id": "wolf-1python1-DS-10-37ec3e6d",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:37:33Z",
+      "ended": "2026-12-09T13:38:06Z",
+      "tool_calls": 0,
+      "cost": 0.005433449999999999,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 10995,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 6307,
+       "reasoning_tokens": 5490
+      },
+      "ids": [
+       "6cf73b7a-21df-4bfe-a925-ef9a6261176d"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    },
+    "投票": {
+     "DS-5": {
+      "label": "DS-5",
+      "kind": "投票",
+      "session_id": "2636e8d4-8afa-4764-a9eb-d485c946d414",
+      "user_id": "wolf-1python1-DS-5-2636e8d4",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:08Z",
+      "tool_calls": 0,
+      "cost": 0.00279975,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18049,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 154,
+       "reasoning_tokens": 0
+      },
+      "ids": [
+       "4d2cb014-f593-49ed-b8d1-c15764f22f31"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-4": {
+      "label": "DS-4",
+      "kind": "投票",
+      "session_id": "c67836ca-9caa-4c1a-ab10-d7ea82b4e75b",
+      "user_id": "wolf-1python1-DS-4-c67836ca",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:06Z",
+      "ended": "2026-12-09T13:38:08Z",
+      "tool_calls": 0,
+      "cost": 0.0027803999999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18052,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 121,
+       "reasoning_tokens": 0
+      },
+      "ids": [
+       "a25f3026-548a-4b7b-bcf4-2ebc8e5acbe5"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-1": {
+      "label": "DS-1",
+      "kind": "投票",
+      "session_id": "812907e8-94cc-4ab8-b5c4-da8ba3ed8a88",
+      "user_id": "wolf-1python1-DS-1-812907e8",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:06Z",
+      "ended": "2026-12-09T13:38:09Z",
+      "tool_calls": 0,
+      "cost": 0.00288045,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 288,
+       "reasoning_tokens": 94
+      },
+      "ids": [
+       "55af6923-a5f4-4b7c-bd29-193ccaa37d88"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-2": {
+      "label": "DS-2",
+      "kind": "投票",
+      "session_id": "c2c0962e-401c-4012-ad95-ebccaef64bb6",
+      "user_id": "wolf-1python1-DS-2-c2c0962e",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:06Z",
+      "ended": "2026-12-09T13:38:09Z",
+      "tool_calls": 0,
+      "cost": 0.00286995,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18049,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 271,
+       "reasoning_tokens": 135
+      },
+      "ids": [
+       "45556f4e-67c4-4a40-9213-f5f5ef22e86a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-7": {
+      "label": "DS-7",
+      "kind": "投票",
+      "session_id": "a6f9198c-300b-450a-ae2a-0ed3f6c2908e",
+      "user_id": "wolf-1python1-DS-7-a6f9198c",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:10Z",
+      "tool_calls": 0,
+      "cost": 0.0029409,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18054,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 388,
+       "reasoning_tokens": 274
+      },
+      "ids": [
+       "ddcf672f-d519-4305-b41c-55221e546611"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-8": {
+      "label": "DS-8",
+      "kind": "投票",
+      "session_id": "d21bbf9c-1ffc-4db5-99cc-11bd62fc0d50",
+      "user_id": "wolf-1python1-DS-8-d21bbf9c",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:10Z",
+      "tool_calls": 0,
+      "cost": 0.00298635,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18053,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 464,
+       "reasoning_tokens": 320
+      },
+      "ids": [
+       "bc66ec22-f693-441a-aa0f-0842a8da3a4a"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-11": {
+      "label": "DS-11",
+      "kind": "投票",
+      "session_id": "f7cf5707-c8cb-4e1a-a8fe-ab56bc275e26",
+      "user_id": "wolf-1python1-DS-11-f7cf5707",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:10Z",
+      "tool_calls": 0,
+      "cost": 0.0029619,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18050,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 424,
+       "reasoning_tokens": 256
+      },
+      "ids": [
+       "e1eb82d8-4057-47cf-8101-3ba61905c898"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-15": {
+      "label": "DS-15",
+      "kind": "投票",
+      "session_id": "d3247f32-419c-4fab-b7c2-a2402cce833c",
+      "user_id": "wolf-1python1-DS-15-d3247f32",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:11Z",
+      "tool_calls": 0,
+      "cost": 0.0029811,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18050,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 456,
+       "reasoning_tokens": 320
+      },
+      "ids": [
+       "8bc8c386-1c64-47fa-bca0-77b2719235e1"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-3": {
+      "label": "DS-3",
+      "kind": "投票",
+      "session_id": "1c4ee115-a262-4042-8a0b-4632ecdf9f41",
+      "user_id": "wolf-1python1-DS-3-1c4ee115",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:06Z",
+      "ended": "2026-12-09T13:38:11Z",
+      "tool_calls": 0,
+      "cost": 0.0031768499999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 782,
+       "reasoning_tokens": 604
+      },
+      "ids": [
+       "fdadb52e-2fa5-4742-9b80-e92688790694"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-12": {
+      "label": "DS-12",
+      "kind": "投票",
+      "session_id": "13cb7611-943b-44c4-85bd-01f37a8bd27b",
+      "user_id": "wolf-1python1-DS-12-13cb7611",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:11Z",
+      "tool_calls": 0,
+      "cost": 0.0029980500000000004,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 484,
+       "reasoning_tokens": 306
+      },
+      "ids": [
+       "23424ec7-a53b-448b-ab0e-4deb0dc13ffb"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-13": {
+      "label": "DS-13",
+      "kind": "投票",
+      "session_id": "6c8c935a-a3fd-497b-a479-8aaa76363418",
+      "user_id": "wolf-1python1-DS-13-6c8c935a",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:12Z",
+      "tool_calls": 0,
+      "cost": 0.0032616,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18048,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 924,
+       "reasoning_tokens": 765
+      },
+      "ids": [
+       "95b417af-f8aa-468c-8b3c-3e5dacb7b705"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-9": {
+      "label": "DS-9",
+      "kind": "投票",
+      "session_id": "70fe6f5b-633f-47e5-a843-ccd5941d8c93",
+      "user_id": "wolf-1python1-DS-9-70fe6f5b",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:12Z",
+      "tool_calls": 0,
+      "cost": 0.0031607999999999996,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18052,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 755,
+       "reasoning_tokens": 600
+      },
+      "ids": [
+       "5ffb85c8-335d-4415-b71f-ce985ccf4e2b"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-6": {
+      "label": "DS-6",
+      "kind": "投票",
+      "session_id": "4f500f48-e3b9-461d-824a-d157d8e6289f",
+      "user_id": "wolf-1python1-DS-6-4f500f48",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:12Z",
+      "tool_calls": 0,
+      "cost": 0.0033676500000000002,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18051,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1100,
+       "reasoning_tokens": 903
+      },
+      "ids": [
+       "df13c99f-a8dc-4d29-ab2d-d9bf406ce0f0"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-10": {
+      "label": "DS-10",
+      "kind": "投票",
+      "session_id": "9a30fec7-02e3-46eb-8bc8-26375c572a30",
+      "user_id": "wolf-1python1-DS-10-9a30fec7",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:13Z",
+      "tool_calls": 0,
+      "cost": 0.0034571999999999997,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18052,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 1249,
+       "reasoning_tokens": 1085
+      },
+      "ids": [
+       "c5146fc7-b6c1-4806-8894-9482ecf6bfd2"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     },
+     "DS-14": {
+      "label": "DS-14",
+      "kind": "投票",
+      "session_id": "5baf2b4f-f05c-4b0b-8338-1bbfe2097be6",
+      "user_id": "wolf-1python1-DS-14-5baf2b4f",
+      "model": "deepseek-flash",
+      "effort": "max",
+      "started": "2026-12-09T13:38:07Z",
+      "ended": "2026-12-09T13:38:19Z",
+      "tool_calls": 0,
+      "cost": 0.004257899999999999,
+      "status": "done",
+      "error": null,
+      "usage": {
+       "prompt_tokens": 18054,
+       "prompt_cache_hit_tokens": 0,
+       "completion_tokens": 2583,
+       "reasoning_tokens": 2374
+      },
+      "ids": [
+       "7a78afc0-b195-4cfc-8067-5b191bcb6ffd"
+      ],
+      "fingerprints": [
+       "bc19ba97cbe016479903222bb1578db6"
+      ],
+      "n_code": 0
+     }
+    }
+   },
+   "startup": null,
+   "cand_in_force": [
+    "diffuse",
+    "mulmod",
+    "xor",
+    "gamma",
+    "quant",
+    "median",
+    "conv",
+    "morph"
+   ],
+   "prev_king": "DS-2",
+   "outcome": "step",
+   "king": "DS-2",
+   "how": "得票最高",
+   "winner_spec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv"
+   },
+   "exec": {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    },
+    "method": "inv",
+    "kind": "bij",
+    "images": {
+     "A": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65272
+     },
+     "B": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65264
+     },
+     "C": {
+      "recheck_diff_pixels": 0,
+      "recheck_mae": 0,
+      "changed_vs_input": 65279
+     }
+    }
+   },
+   "king_changed": false,
+   "new_cand": [
+    "diffuse",
+    "xor",
+    "mulmod",
+    "cat",
+    "block",
+    "gamma",
+    "quant",
+    "histeq"
+   ],
+   "result_md": "### [2026-12-09T13:38:19Z] 程序：第 4 轮计票与执行\n\n| 提议 | 得票 |\n|---|---|\n| DS-2 | 5 |\n| DS-6 | 2 |\n| DS-8 | 1 |\n| DS-13 | 1 |\n| DS-1 | 1 |\n| DS-9 | 1 |\n| DS-5 | 1 |\n| DS-12 | 1 |\n| DS-11 | 1 |\n| DS-10 | 1 |\n\n弃权、无效票或未交：无。\n\n**狼王：DS-2**（得票最高）。执行 f1 = `diffuse` 参数 `{\"pass\": 2, \"seed\": 42, \"iv\": 77}`，执行方式 `\"inv\"`，算子在该参数下为 bij。\n\n复核 f1(反解结果) 与反解前图：A: 0 像素不同（MAE 0），反解改动了 65272 像素；B: 0 像素不同（MAE 0），反解改动了 65264 像素；C: 0 像素不同（MAE 0），反解改动了 65279 像素。\n\n下一轮推荐候选算子集（狼王指定，非限制）：diffuse, xor, mulmod, cat, block, gamma, quant, histeq。\n\n## 对照组1修正-附加无python-1 结束\n\n得到的正向管线 f1→f4：`[{\"op\": \"diffuse\", \"p\": {\"pass\": 2, \"seed\": 42, \"iv\": 77}}, {\"op\": \"mulmod\", \"p\": {\"k\": 139, \"b\": 11}}, {\"op\": \"xor\", \"p\": {\"m\": 90}}, {\"op\": \"cat\", \"p\": {\"k\": 5}}]`。从反解出的“原图”正向重跑，与给定图比对：A: 0 像素不同；B: 0 像素不同；C: 0 像素不同。注意：四步都用精确逆时，正向重跑必然一致，最终判据是与真原图比对。"
+  }
+ ],
+ "cand": [
+  "diffuse",
+  "xor",
+  "mulmod",
+  "cat",
+  "block",
+  "gamma",
+  "quant",
+  "histeq"
+ ],
+ "king": "DS-2",
+ "done": true,
+ "cost": 0.843667,
+ "cur": null,
+ "final": {
+  "pipeline": [
+   {
+    "op": "diffuse",
+    "p": {
+     "pass": 2,
+     "seed": 42,
+     "iv": 77
+    }
+   },
+   {
+    "op": "mulmod",
+    "p": {
+     "k": 139,
+     "b": 11
+    }
+   },
+   {
+    "op": "xor",
+    "p": {
+     "m": 90
+    }
+   },
+   {
+    "op": "cat",
+    "p": {
+     "k": 5
+    }
+   }
+  ],
+  "forward_check": {
+   "steps": [
+    {
+     "op": "diffuse",
+     "p": {
+      "pass": 2,
+      "seed": 42,
+      "iv": 77
+     }
+    },
+    {
+     "op": "mulmod",
+     "p": {
+      "k": 139,
+      "b": 11
+     }
+    },
+    {
+     "op": "xor",
+     "p": {
+      "m": 90
+     }
+    },
+    {
+     "op": "cat",
+     "p": {
+      "k": 5
+     }
+    }
+   ],
+   "images": {
+    "A": {
+     "diff_pixels": 0,
+     "mae": 0
+    },
+    "B": {
+     "diff_pixels": 0,
+     "mae": 0
+    },
+    "C": {
+     "diff_pixels": 0,
+     "mae": 0
+    }
+   },
+   "exact": true
+  }
+ },
+ "truth": "### [2026-12-09T13:38:20Z] 程序：对照组1修正-附加无python-1 复原图与真原图比对\n\n| 图 | 不同像素数 | MAE | 相关系数 |\n|---|---|---|---|\n| A | 65281 | 81.60 | 0.0002 |\n| B | 65252 | 82.23 | -0.0018 |\n| C | 65284 | 83.46 | -0.0008 |\n\n**没有逐像素复原。**",
+ "truth_exact": false
+}

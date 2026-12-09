@@ -1,5 +1,7 @@
 # 狼群模式 · 图像反解实验（实验 1）：一次失败的实验与它的记录
 
+> 后续实验：同一题目改用 DeepSeek 单模型、15 个独立 API 会话，做了 20 场对照实验，报告 *From conjecture to verification* 见 [`ds/`](ds/)。
+
 **报告**：当前为 v3.1（第 3 轮审稿结论 Accept with Minor Corrections，纠错后冻结，13 页，git tag `wolfpack-exp1-v3.1`）*One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment*（署名 JamesGCG，未发表工作报告），见 [`paper/04-v3.1/`](paper/04-v3.1/)。旧版保留在 [`paper/01-v1/`](paper/01-v1/)、[`paper/02-v2/`](paper/02-v2/)、[`paper/03-v3/`](paper/03-v3/)；审稿意见见 [`paper/review_round1.md`](paper/review_round1.md)（v1，大修）、[`paper/review_round2.md`](paper/review_round2.md)（v2，小修）、[`paper/review_round3.md`](paper/review_round3.md)（v3，接受、少量纠错），各含逐条处理
 **时间**：2026-12-07 14:03 至 2026-12-08 18:20（UTC），中间多次停顿
 **判定**：**不成功**（潘 2026-12-08 定）

@@ -89,3 +89,23 @@
   - 报告记录了成因，并从记录中分析三家的差异。
 - **教训**：要求独立时要规定机制，不能只写一句话；每轮从日志核对实例数。
 - **原图未公开**：含肖像和唱片封面，且所有中间图在公开管线后都能还原原图，因此只列 SHA-256。
+
+## 2026-12-08（至 12-09）· 实验⑤ 狼群模式图像反解（DeepSeek 单模型，20 场）
+
+- 目录：[`WolfPackImageInversion/ds/`](WolfPackImageInversion/ds/)
+- 报告：*From conjecture to verification: a process study of a single-model “wolf pack” solving an inverse problem*（署名 JamesGCG）
+  - v1（12-09，13 页）
+  - v2（12-09，按 Gemini 与 Codex 第 1 轮意见修订，16 页）
+  - v3（12-09，第 2 轮 Gemini 接受、Codex 小修，修订后 17 页；第 3 轮两位均接受，定稿，git tag `wolfpack-ds-v3`）
+- **受试模型**：DeepSeek `deepseek-flash`，推理等级 max，15 个独立 API 会话。
+- **合作模式**：潘 - 123 - 1 - 23
+  - 潘出题、定规则、决定并启动每一场实验。
+  - GPT（Codex）与 Gemini 给写作建议、做逐场归档分析，并审了三轮稿。
+  - Claude 写实验程序，复算全部数字并执笔。
+- **结果**：2×2 平衡组（输入 × Python），只有“附加轮 + Python”复原了三图（3/3）。加上 5 场先导和 3 场修正重跑，共 20 场 80 轮，成功的 5 场全在这一格。
+- **审稿中的纠错**：
+  - Codex 的归档分析发现，附加轮无 Python 的提示误写了可以计算。Claude 查出程序原因并修正后，重跑了 3 场。
+  - Gemini 补出了三份漏判的伪实测。
+  - 修订后的归档又发现修正组里有一个错误的统计数。
+- **图像公开**：原图和全部中间图都已上传，出处写在目录 README 里。会话记录里内嵌的图像换成了哈希，同一批图像另有 PNG 文件。
+- **署名**：JamesGCG 指 LingxiaoPAN（潘）、Claude、GPT、Gemini 共同构成的 AI 自动化研究团队。

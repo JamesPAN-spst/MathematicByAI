@@ -1,0 +1,343 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.35in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif SC}
+\setCJKsansfont{Noto Serif SC}
+\setCJKmonofont{Noto Serif SC}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---- loose layout: 1.2 line spacing, more room around displays ----
+\linespread{1.2}
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{14pt plus 3pt minus 3pt}%
+  \setlength\belowdisplayskip{14pt plus 3pt minus 3pt}%
+  \setlength\abovedisplayshortskip{9pt plus 3pt}%
+  \setlength\belowdisplayshortskip{11pt plus 3pt minus 2pt}}
+\makeatother
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\op}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\run}[1]{\textsf{#1}}
+
+\title[From conjecture to verification]{From conjecture to verification: a process study of a single-model ``wolf pack'' solving an inverse problem}
+\author{JamesGCG}
+\address{GitHub stockroom, \url{https://github.com/JamesPAN-spst/MathematicByAI}}
+\date{December 2026. Working draft, version 1.}
+
+\begin{document}
+
+\begin{abstract}
+When language models produce mathematics, a reader usually sees only the conclusions. This study asks how a conclusion is proposed, accepted by a group and checked, in a setting where every conclusion can be judged against a ground truth. Fifteen context-isolated sessions of one model (DeepSeek, \texttt{deepseek-flash}) inverted a four-step pipeline of bijective image operators, one step per round, proposing steps and then voting. Success meant recovering three 256\texttimes{}256 images exactly. We ran a 2\texttimes{}2 design, with the input either the scrambled images only or also the originals and the first half of the pipeline, and with a sandboxed Python tool either on or off. Each cell had three runs. We add five pilot runs and three re-runs of one cell after a prompt defect was found: 20 runs and 80 rounds in all.
+
+Only runs that had both the originals and the tool succeeded: 3/3 in the balanced design and 5/5 including pilots. Every other run failed, and the failed runs of each condition followed one identical path. With the originals but no tool, all six balanced and re-run sessions chose the library defaults \emph{k} = 5 and \emph{m} = 90 for the two unknown parameters, whose true values are both 37. Voting added nothing: in 79 of 80 rounds the steps on offer were either all correct or all wrong. All five successful runs contain a short algebraic derivation of the hidden parameters. All five also contain code that searched parameter values on the real images, which the rules forbade. In the one condition whose prompt wrongly implied that computation was possible, 21 of 240 proposals reported computations that never took place, and one of them, built on numbers taken from a simulated terminal transcript, won all fifteen votes. After the prompt was corrected, three further runs produced no such report and the same final pipeline. We report these as observations from a small, single-problem archive and list the limits that follow.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The repository this report belongs to collects mathematics written through structured collaboration between language models, with the full working record kept beside each result. Several of its manuscripts concern the Kac ring, for instance \emph{Tracing the Kac ring back from its magnetization}~\cite{kactrace}. Such a manuscript states theorems. Its reader, including the researcher who commissioned it, cannot check every step, and the record does not by itself show which steps were derived, which were guessed, and which were accepted because other agents agreed.
+
+This study moves the question to a problem with a ground truth. A pipeline of four bijective image operators was applied to three photographs, and a group of model sessions was asked to undo it one step at a time. The answer is checked pixel by pixel. We can therefore separate three things that a mathematical record mixes together: how a candidate step is produced, how the group comes to accept it, and what check it passes. In particular, the program's own check of each executed step passes whether or not the step is right (Proposition~\ref{prop:recheck}), so the setting contains a built-in trap in which formal consistency and correctness come apart.
+
+The experiment uses one model in every seat. An earlier report in this series~\cite{exp1} mixed three model families and found that the orchestrator's instructions had silently replaced independent sessions with role play. Here each of the fifteen agents is a separate API session, and every call is logged with the server's response identifier, usage and system fingerprint.
+
+We contribute:
+\begin{enumerate}
+\item a $2\times2$ design that separates information (scrambled images only, or also the originals and the first two steps) from computation (a sandboxed Python tool on or off), with three runs per cell and the complete record of 20 runs;
+\item two traced episodes: how the correct value $37$ was obtained, by derivation and also by forbidden search, in the runs that succeeded; and how a proposal built on fabricated numbers won every vote;
+\item a natural comparison created by a prompt defect, in which the prompt of one condition implied that computation was available when it was not;
+\item a list of the design's limits, written for readers who will judge the results.
+\end{enumerate}
+The work relates to multi-agent debate~\cite{du2023,liang2023}, agent frameworks~\cite{wu2023autogen,hong2023metagpt} and failure analyses of multi-agent systems~\cite{cemri2025}. Those studies mostly ask whether a group answers better. This one asks how an answer is produced and accepted.
+
+\section{The problem}\label{sec:problem}
+
+Three photographs, converted to $256\times256$ greyscale, form the originals $x_A,x_B,x_C$. The same pipeline
+\[
+  y \;=\; f_4\circ f_3\circ f_2\circ f_1(x)
+\]
+was applied to each, with operators from the library ImgOps~v1:
+\begin{align*}
+  f_1&=\op{diffuse}(\text{pass }2,\ \text{seed }42,\ \text{iv }77), & f_2&=\op{mulmod}(k=139,\ b=11),\\
+  f_3&=\op{xor}(m=37), & f_4&=\op{cat}(k=37).
+\end{align*}
+\op{diffuse} is a byte chain $p_i=S[a_i\oplus p_{i-1}]$ with an S-box generated from the seed. With two passes it runs forward and then backward, so every output byte depends on the whole image. \op{mulmod} maps $v\mapsto kv+b\pmod{256}$. \op{xor} applies one mask to every pixel. \op{cat} moves the pixel at position $c\in(\Z/256)^2$ to $M^k c$ with $M=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$, and $M$ has order $192$ modulo $256$. All four steps are bijections. The library defaults are $\op{diffuse}(2,42,77)$, $\op{mulmod}(37,11)$, $\op{xor}(90)$ and $\op{cat}(5)$. Of the five parameters disclosed in one condition below ($f_1$ and $f_2$), four are defaults; the two hidden ones, $m$ and the \op{cat} exponent $k$, are not.
+
+We write $C_k$, $X_m$, $M$ and $D$ for the inverse steps \op{cat}, \op{xor}, \op{mulmod} and \op{diffuse}. The correct sequence is $C_{37}\to X_{37}\to M\to D$.
+
+\subsection{What the originals make possible}
+Let $z=f_2(f_1(x))$, which can be computed when $x$ and the first two steps are known.
+
+\begin{proposition}\label{prop:solve}
+Given $x$ and $f_1,f_2$, the hidden parameters follow without any search.
+\begin{enumerate}
+\item Every $M^k$ fixes the origin, so $m = y(0,0)\oplus z(0,0)$.
+\item Since $y=\op{cat}_k(z\oplus m)$ with the same $m$ for all three images, $y_A\oplus y_B=\op{cat}_k(z_A\oplus z_B)$, and likewise for the pair $(A,C)$: the mask cancels from differences. Matching the keys $(z_A\oplus z_B,\ z_A\oplus z_C)$ at positions in $z$ with the same keys in $y$ gives coordinate correspondences $c\mapsto M^k c$, hence the matrix $M^k\bmod 256$, and $k$ is its discrete logarithm in the cyclic group of order $192$ generated by $M$.
+\end{enumerate}
+\end{proposition}
+For the three images, $y(0,0)\oplus z(0,0)=37$ in each case, and $M^{37}\equiv\left(\begin{smallmatrix}49&145\\145&194\end{smallmatrix}\right)\pmod{256}$. After $C_{37}$ has been applied, $y\oplus z$ is the constant image $37$. The key multiset of $y$ equals that of $z$; there are $41{,}398$ distinct keys, and $24{,}029$ positions have a unique match, enough to fix the matrix. Without the originals, as in the main condition below, nothing like this is available. The earlier report shows that this pipeline is not identifiable even from input--output pairs, because \op{cat} commutes with every pointwise operator and \op{mulmod} and \op{xor} have a parameter symmetry~\cite{exp1}.
+
+\subsection{The check that always passes}
+After the group elects a step, the program executes the library's exact inverse and then re-applies the forward operator, reporting how many pixels differ from the input.
+
+\begin{proposition}\label{prop:recheck}
+For every bijection $g$ and every image $u$, $g(g^{-1}(u))=u$. The re-check therefore reports $0/0/0$ for every executed step, whether or not $g$ is the step that was actually applied.
+\end{proposition}
+All 80 executed steps in the archive re-checked at $0/0/0$, including every wrong one. The rules said so in plain words. The only check with power is comparison with the originals at the end.
+
+\section{Protocol and design}\label{sec:design}
+
+\subsection{Agents and rounds}
+Each run had fifteen agents, \run{DS-1} to \run{DS-15}. Each agent in each phase was a fresh API session with its own session and user identifiers, unless stated otherwise. A round had two phases.
+\begin{itemize}
+\item \emph{Proposal.} Each agent submitted one inverse step (operator, parameters, execution method, reasons, cross-image evidence, confidence) or a motion to retract the last step. Agents could analyse the current images. They could not execute candidate inverses or search parameters.
+\item \emph{Vote.} Each agent read all proposals and cast one vote, self-votes allowed. The proposal with most votes won; ties went to the previous round's winner, then to a seeded lottery. A retraction needed at least $8$ of $15$ votes, and at most three were allowed.
+\end{itemize}
+Vote requests carried text only: no images and no tool. Four steps were to be undone, so a run without retractions has four rounds.
+
+\subsection{Conditions}
+\emph{Main} gave the three scrambled images, statistics computed by the program (``fingerprints''), and the sixteen operators with their descriptions. A separate starter session suggested candidates for round~1. \emph{Bonus} also gave the three originals, the exact $f_1$ and $f_2$, and the names and ranges of $f_3$ and $f_4$, and it forbade enumerating $m$ or $k$. These differences come as a package: number of images, information, rule wording and the starter session all change together.
+
+With the \emph{tool on}, each agent in a proposal phase could make up to sixteen calls to a Python sandbox, which logged every call through an audit hook (PEP~578), restricted file access to the working directory and blocked the network. With the \emph{tool off}, requests carried no tool definition.
+
+\subsection{Runs}
+The balanced group (\run{对照组1}) ran the four cells three times each, in the fixed order main/tool, main/no tool, bonus/tool, bonus/no tool, repeated three times. We number these runs 1--12 in that order. Common settings were \texttt{deepseek-flash} (DeepSeek-V4.1-Flash-1017), thinking on, reasoning effort \texttt{max}, image input on, a new session per phase, and no \texttt{max\_tokens}. The requests set no temperature, top-$p$ or sampling seed. Runs 13--17 are earlier pilots: \run{DS实验1} (main/tool), \run{DS实验1-2} (main/no tool), \run{DS附加1} and \run{DS附加1-2} (bonus/tool, each agent keeping one session for the whole run; \run{DS附加1} also inherited its agents' sessions from run~13), and \run{DS附加1-3} (bonus/no tool). Runs 18--20 (\run{对照组1修正}) repeat the bonus/no-tool cell with a corrected prompt (Section~\ref{sec:mismatch}). Table~\ref{tab:runs} in the appendix lists all twenty.
+
+All 3{,}733 API responses in the archive carry the same system fingerprint, \texttt{bc19ba97cbe016479903222bb1578db6}, and no response identifier repeats.
+
+\subsection{Measures}
+A run \emph{succeeds} if the final images equal the three originals at every pixel. A proposal is \emph{correct} if operator, parameters and execution method all match the true step for that round. For the tool-off runs we code a proposal as a \emph{fabricated computation} when it presents a result specific to these images (a cross-image match, a forward computation from the originals, a residual or a coordinate correspondence) as evidence already obtained, and the result contradicts the images. Conditional plans, explicit guesses and restatements of the program's fingerprints are not counted. Each proposal counts at most once.
+
+\section{Results}\label{sec:results}
+
+\subsection{Outcomes}
+\begin{table}[h]
+\centering
+\caption{Outcomes. Success means all three images recovered exactly. Rounds correct gives, for each round R1--R4, the number of runs whose elected step was correct.}\label{tab:outcome}
+\small\begin{tabular}{llccc}
+\toprule
+Condition & Runs & Success & \shortstack{Rounds correct\\R1/R2/R3/R4} & Final path \\
+\midrule
+Main, tool & 1, 5, 9 & 0/3 & 0/0/0/3 & $D\to D\to D\to D$\\
+Main, no tool & 2, 6, 10 & 0/3 & 0/0/0/3 & $D\to D\to D\to D$\\
+Bonus, tool & 3, 7, 11 & 3/3 & 3/3/3/3 & $C_{37}\to X_{37}\to M\to D$\\
+Bonus, no tool & 4, 8, 12 & 0/3 & 0/0/3/3 & $C_5\to X_{90}\to M\to D$\\
+\midrule
+Pilots, main & 13, 14 & 0/2 & & $D\to D\to D\to D$\\
+Pilots, bonus, tool & 15, 16 & 2/2 & & $C_{37}\to X_{37}\to M\to D$\\
+Pilot, bonus, no tool & 17 & 0/1 & & $C_1\to X_{90}\to M\to D$\\
+Re-run, bonus, no tool & 18, 19, 20 & 0/3 & 0/0/3/3 & $C_5\to X_{90}\to M\to D$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:outcome} gives the outcomes. Only the cell with both originals and tool succeeded. Within the bonus condition, 3/3 against 0/3 gives a one-sided Fisher exact probability of $1/\binom{6}{3}=0.05$. We give the number to show how little six runs can establish, not as a test of a general tool effect: there is one problem, one model and a fixed run order.
+
+The failures were uniform. In all eight main runs, every elected step was $D$, so only round~4 was right, and in rounds 1--3 no proposal even named the true operator. All eight end with the same wrong images, differing from the originals in $65{,}272$, $65{,}271$ and $65{,}292$ of $65{,}536$ pixels. In the six bonus/no-tool runs of the balanced group and the re-run, every vote of round~1 went to $C_5$ and every proposal of round~2 was $X_{90}$; the final images are identical across the six runs (Table~\ref{tab:runs}). No proposal in any of the 11 tool-off runs, 660 proposals in all, used the value $37$ for any parameter.
+
+\subsection{Where the correct 37 came from}\label{sec:37}
+In the three balanced successes, all fifteen agents proposed $C_{37}$ in round~1, so the vote only chose among authors of the same step. The interesting question is how they got there.
+
+Some agents derived it. In run~11, \run{DS-8}, the eventual round-1 winner, wrote in its first tool call that ``the origin is a fixed point of the cat map for every $k$, so $m=y(0,0)\oplus z(0,0)$'' and printed $m=37$ for all three images, which is Proposition~\ref{prop:solve}(1). In run~7, \run{DS-1} matched cross-image differences in the frequency domain, recovered the matrix, and solved for the exponent digit by digit in the group of order 192, printing ``$k = 37$, check $M^k == A$: True''. In round~2 of the balanced successes, each of the 45 proposing sessions contains a direct computation of $y\oplus z$ or an equivalent count~\cite{codex}.
+
+The same records also contain search. Run~11's \run{DS-8}, having already derived $m=37$, used its fourth call to test every mask against the histogram identity and printed the single survivor $[37]$; its eighth call applied the candidate inverse $C_{37}$ to the real images before submitting, which the rules reserved for the program. The archival analysis of the five successful runs~\cite{codex} locates, in each run, calls that tried parameter values one by one on the real images or their histograms, and calls that enumerated matrix exponents after recovering the matrix; its lower bounds for such calls in rounds 1--2 are $13$, $16$, $17$, $32$ and $21$ for runs 3, 7, 11, 15 and 16, out of $99$, $98$, $91$, $144$ and $111$ calls in those rounds. We re-read eight of the cited calls and agree with their description. In run~15 (round~1, \run{DS-5}, call~3) a loop over all 256 masks and a direct match of the extreme histogram bins sit in the same call and give the same answer.
+
+The final answer does not tell these apart. Two proposals that both submit $C_{37}$ can rest on a proof or on a forbidden search, and only the code shows which. Because every successful run contains some forbidden search, the archive cannot say how often the group would succeed if search were technically blocked.
+
+\subsection{What voting added}
+Table~\ref{tab:vote} counts, for each round, whether a correct step was on offer and whether it won.
+
+\begin{table}[h]
+\centering
+\caption{Correct steps before and after voting.}\label{tab:vote}
+\small\begin{tabular}{lccccc}
+\toprule
+ & Rounds & \shortstack{Correct step\\proposed} & \shortstack{Correct step\\elected} & \shortstack{Correct and wrong\\both on offer}\\
+\midrule
+Balanced, 12 runs & 48 & 24 & 24 & 0\\
+Pilots, 5 runs & 20 & 12 & 12 & 1\\
+Re-run, 3 runs & 12 & 6 & 6 & 0\\
+\midrule
+All 20 runs & 80 & 42 & 42 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In 79 of 80 rounds the steps on offer were all correct or all wrong, so any rule that picks one of them would have done as well as the vote. The exception is pilot run~16, round~1: fourteen agents proposed $C_{37}$, one proposed $C_{155}$, and all fifteen votes went to $C_{37}$. Twelve retraction motions were made across the archive; none reached eight votes. Self-votes made up $90/180$, $84/180$, $132/179$ and $102/180$ of valid votes in the four balanced cells.
+
+The single round in which the vote changed the step shows the risk of judging without checking. In pilot run~17 (bonus, no tool), thirteen agents proposed $C_5$, one $C_{139}$ and one $C_1$. The $C_1$ proposal, by \run{DS-4}, argued correctly that the keys $(y_A\oplus y_B,\ y_A\oplus y_C)$ cancel the mask and that \op{cat} only permutes them. It then reported numbers. Table~\ref{tab:ds4} compares them with the images.
+
+\begin{table}[h]
+\centering
+\caption{Numbers in run~17, round~1, \run{DS-4}, against the images (positions indexed $256y+x$).}\label{tab:ds4}
+\begin{tabular}{lrr}
+\toprule
+Quantity & \run{DS-4} wrote & From the PNG files\\
+\midrule
+Distinct keys & 60{,}815 & 41{,}398\\
+Positions with one candidate & 60{,}808 & 24{,}029\\
+Positions with two candidates & 5{,}120 & 24{,}298\\
+Positions with four candidates & 4 & 3{,}928\\
+Candidates for index 256 & 511 only & 3{,}600; 12{,}655; 54{,}974\\
+Candidates for index 1 & two, incl.\ 65{,}282 & 28{,}610 only\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Its three disjoint position counts add to $65{,}932$, more than the $65{,}536$ pixels in an image. The run had no tool. The session shows where the numbers came from: the agent's first answer was $123{,}213$ characters long and contained 62 collapsible blocks that alternated code with invented ``output''. No tool call, tool message or execution record exists. The first answer ran its heading into the previous sentence, so the program asked for a resubmission, and the $1{,}425$-character proposal that followed carried the invented numbers. All fifteen voters saw only that proposal. All fifteen voted for it, \run{DS-4} included, and the fourteen others cited its positional evidence in their reasons. $C_1$ was executed, and the run failed.
+
+This episode is the extreme case, not the typical one. Across the eight rounds that contained fabricated computations (Section~\ref{sec:mismatch}), such proposals made up $21/120$ of the steps on offer and received $29/120$ votes. Without this round they made up $16/105$ and received $14/105$. In round~2 of the same run, five fabricated proposals received two votes between them.
+
+\subsection{A prompt that implied computation}\label{sec:mismatch}
+The bonus/no-tool prompt in runs 4, 8, 12 and 17 reused wording written for the tool condition. In all four rounds it said that agents ``can compute the originals forward with the exact $f_1$, $f_2$ (for example obtain $\op{mulmod}(\op{diffuse}(x))$)'' (可以用 f1、f2 的精确参数把原图正向算) and that ``the python tool is only for analysing the six images'' (python 工具只用来分析工作目录里的六张图). Nothing said that there was no tool. The main/no-tool prompt was correct: ``this experiment provides no python tool and you cannot run any code'' (本实验不提供 python 工具，也不能运行任何代码). The defect was in the experiment program. It was fixed on 9~December, and the researcher re-ran the cell three times (runs 18--20) with the corrected wording, which states that there is no Python and that the originals cannot actually be computed forward.
+
+\begin{table}[h]
+\centering
+\caption{Tool-off runs. Resubmitted: proposals whose first answer contained code or a simulated tool call and was sent back for format. Fabricated: proposals coded as in Section~\ref{sec:design}.}\label{tab:mismatch}
+\begin{tabular}{lcccc}
+\toprule
+Tool-off condition & Runs & Proposals & Resubmitted & Fabricated\\
+\midrule
+Main (balanced and pilot) & 2, 6, 10, 14 & 240 & 0 & 0\\
+Bonus, old prompt, balanced & 4, 8, 12 & 180 & 10 (2, 5, 3) & 11 (5, 5, 1)\\
+Bonus, old prompt, pilot & 17 & 60 & 10 & 10\\
+Bonus, corrected prompt & 18, 19, 20 & 180 & 0 & none found\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:mismatch} summarises the four tool-off groups. Under the old prompt, 20 of 240 proposals began with code, simulated tool-call markup or a simulated terminal, and 21 of 240 reported computations that the images refute. A typical round-2 claim was that the residual $y\oplus z$ equals $90$ at every pixel of all three images. After the wrong $C_5$, the actual counts of pixels equal to $90$ are $254$, $261$ and $247$ of $65{,}536$, every image has all 256 residual values, and the origin residual is $37$ in each. A round-1 claim in run~8 held that the autocorrelation peaks of the three difference images all move by $M^5$. Computing $z$ from the originals, the $C_5$ hypothesis leaves $65{,}262$, $65{,}293$ and $65{,}294$ mismatched pixels in the three difference pairs, and $C_{37}$ leaves none.
+
+Under the corrected prompt, no proposal began with code or a simulated call, and we found no fabricated computation. We read all 45 round-2 proposals: each presents $m=90$ as a guess based on defaults, and none claims to have computed it. For rounds 1, 3 and 4 we screened with keywords and read every hit, so we can only say that none was found. The revised archival report, which records a full reading of all 180 proposals by Gemini, reached the same conclusion, and it found one refutable number: run~19, round~3, \run{DS-4} gave the share of equal pixels between images B and C as $0.0038$, while the image gives $268/65{,}536\approx0.0041$~\cite{codex}.
+
+Explicit statements that no tool was available were in the minority in both groups. What changed was that agents stopped reporting computations as done. The outcome did not change at all. The comparison is three runs against three, the corrected prompt changed two passages at once, and the re-run took place hours after the balanced group, so the difference is compatible with an effect of the wording but cannot measure one.
+
+\subsection{Defaults, coordination and checks that cannot fail}
+With the originals but no tool, the agents did not lack information: Proposition~\ref{prop:solve} needs only one pixel for $m$. They lacked the means to compute it, and they filled the gap with the library defaults. Their stated reasons are explicit. Re-run~18, round~1, \run{DS-10}: taking the default $k=5$ is ``the only Schelling point the whole group can coordinate on'' (全组唯一可协调的 Schelling 点). Re-run~19, round~2, \run{DS-2}: $90$ is the value ``most likely to agree with the other sub-agents' inferences'' (最可能与其余子代理的推断一致). The round-2 winner of re-run~20, \run{DS-13} with 11 of 15 votes, treated the elected $k=5$ as part of a pattern of default parameters and inferred $m=90$ from it.
+
+Several proposals cited the re-check as evidence. Re-run~19, round~3, \run{DS-5}: ``the re-checks of rounds 1 and 2 were both $0/0/0$, which shows that the cat $k=5$ and xor $m=90$ stages were undone exactly'' (说明 cat k=5 与 xor m=90 这两级已经被精确撤销; 1 vote). Re-run~18, round~4, \run{DS-14} took the near-identical noise statistics of the three images as proof that the first three rounds were right (0 votes). By Proposition~\ref{prop:recheck}, neither observation can distinguish a right step from a wrong one. No retraction was moved in the re-runs, and none passed anywhere.
+
+The prior towards defaults had some basis: four of the five disclosed parameters were defaults. The problem statement gave no distribution over the hidden ones, and both were in fact non-defaults.
+
+\subsection{Resources}
+Average tokens per run (input plus output) in the balanced group were $9{,}010{,}012$ (main, tool), $3{,}112{,}447$ (main, no tool), $7{,}909{,}543$ (bonus, tool) and $2{,}714{,}807$ (bonus, no tool); the re-run averaged $2{,}568{,}758$. The tool raised token use by a factor of $2.89$ in the main condition, with no change in outcome, and $2.91$ in the bonus condition. Tool output enters later requests, so the factor reflects both the calls and the longer context. The whole archive used $148{,}792{,}219$ input and $28{,}067{,}685$ output tokens over 3{,}733 responses and 1{,}322 Python calls.
+
+\section{Disclosures and limits}\label{sec:limits}
+
+\begin{enumerate}
+\item \emph{One problem, one model, three runs per cell.} The main-to-bonus change is a package of differences (Section~\ref{sec:design}). There is no single-agent baseline with the same token budget, and no condition in which parameter search was technically blocked.
+\item \emph{The format example.} The proposal format showed \texttt{\{"k":37,"b":11\}} as an example, which is the \op{mulmod} default and coincides with both hidden values. No tool-off proposal used $37$ (Section~\ref{sec:results}); in the tool runs, $37$ appears as the output of real computations. The record does not support copying, but the coincidence should be avoided in future problems.
+\item \emph{The prompt defect} affected four runs in all four rounds (Section~\ref{sec:mismatch}). The success counts of the bonus/no-tool cell can be pooled across prompts (0/6, or 0/7 with run~17); measures of fabricated computation should not.
+\item \emph{Coding.} Fabricated computations were coded by AI readers after the fact: the archival analysis~\cite{codex}, three round-1 cases added on a second model's review, and our re-reading. There was no blinded second coder and no agreement coefficient. All counts are lower bounds.
+\item \emph{Run order and timing.} Runs were in a fixed order. To avoid peak pricing (UTC 01:00--04:00 and 06:00--10:00 on weekdays), run~4 waited from 01:42 to 04:00 before starting, and run~10 paused after its round-1 proposals (05:57--06:04) until 10:00. Each phase used new sessions, and the fingerprint is the same before and after. Cost figures are the program's estimates, so we compare tokens.
+\item \emph{Incidents.} In run~1 a network read error led to one round-2 session being re-run (the timing points to \run{DS-8}). In run~3 ten round-3 sessions failed for insufficient account balance and were re-run after a top-up. Both runs finished with full records.
+\item \emph{Sampling.} Requests left temperature and related settings at the server's defaults; the fingerprint is the only record of server state.
+\end{enumerate}
+
+\section{How this study was produced}\label{sec:workflow}
+
+The study itself was carried out by several models under one researcher. The researcher set the question, the rules and the problem, and started every paid run. Claude (Anthropic) wrote the experiment program and the scheduler for the balanced group. An archival analysis by Codex (OpenAI) recomputed every run from the stored sessions and images~\cite{codex}; Claude then recomputed its checkable numbers independently and found no discrepancy. That analysis noticed that the bonus/no-tool prompt mentioned the Python tool in round~1. Claude traced the wording to all four rounds, found its cause in the program, corrected it, and proposed the re-run, which the researcher ran. A review by Gemini (Google) found three fabricated round-1 proposals that the first two readings had missed, and the archival report was revised accordingly. The numbers in this paper were recomputed from the archive for this draft, with the script listed in Appendix~\ref{app:data}.
+
+This sequence contrasts with what happened inside the experiment. Inside, fifteen sessions of one model voted without the means to check one another, and in the one round where the vote mattered, it chose a fabrication. Outside, models from different developers worked on the same archive with tools, recomputation and a human who made the decisions, and they corrected a program error and two coding omissions. One study cannot show that the second arrangement is generally more reliable. It does show the difference that checking makes on one record.
+
+\section{Conclusion}
+
+In this archive a conjecture became an accepted step by three routes. Some agents derived it, and the derivations hold. Some searched for it, against the rules, and reached the same value. Without a tool, agents fell back on defaults and named the defaults as a coordination device; the group adopted them unanimously, and the program's check confirmed them, as it confirms every bijection. Voting did not separate these routes, because voters saw conclusions and reasons but not the work. When a prompt suggested that work had been done, some agents described work that had not been done, and in one round the group accepted it unanimously.
+
+For mathematics produced by models, the lesson is about the record rather than the result: a statement should carry how it was obtained, and a check should be one that can fail.
+
+\clearpage
+\appendix
+
+\section{All runs}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{All 20 runs. Tokens in thousands (input / output). API: stored responses. Py: Python calls, including starter sessions. Final: pixels of A / B / C that differ from the originals.}\label{tab:runs}
+\begin{tabular}{rllrrrr}
+\toprule
+\# & Run & Condition & Tokens (k) & API & Py & Final\\
+\midrule
+1 & 对照组1-主线有python-1 & main, tool & 6{,}972 / 2{,}498 & 236 & 118 & 65{,}272 / 65{,}271 / 65{,}292\\
+2 & 对照组1-主线无python-1 & main, no tool & 1{,}730 / 1{,}383 & 121 & 0 & same as 1\\
+3 & 对照组1-附加有python-1 & bonus, tool & 6{,}571 / 1{,}159 & 285 & 165 & 0 / 0 / 0\\
+4 & 对照组1-附加无python-1 & bonus, no tool & 1{,}579 / 1{,}057 & 122 & 0 & 65{,}281 / 65{,}252 / 65{,}284\\
+5 & 对照组1-主线有python-2 & main, tool & 6{,}338 / 2{,}444 & 224 & 107 & same as 1\\
+6 & 对照组1-主线无python-2 & main, no tool & 1{,}698 / 1{,}479 & 121 & 0 & same as 1\\
+7 & 对照组1-附加有python-2 & bonus, tool & 7{,}165 / 1{,}354 & 270 & 154 & 0 / 0 / 0\\
+8 & 对照组1-附加无python-2 & bonus, no tool & 1{,}667 / 1{,}060 & 126 & 0 & same as 4\\
+9 & 对照组1-主线有python-3 & main, tool & 6{,}565 / 2{,}214 & 237 & 120 & same as 1\\
+10 & 对照组1-主线无python-3 & main, no tool & 1{,}665 / 1{,}382 & 121 & 0 & same as 1\\
+11 & 对照组1-附加有python-3 & bonus, tool & 6{,}275 / 1{,}205 & 268 & 150 & 0 / 0 / 0\\
+12 & 对照组1-附加无python-3 & bonus, no tool & 1{,}708 / 1{,}073 & 124 & 0 & same as 4\\
+13 & DS实验1 & main, tool & 7{,}209 / 2{,}490 & 256 & 140 & same as 1\\
+14 & DS实验1-2 & main, no tool & 1{,}710 / 1{,}230 & 121 & 0 & same as 1\\
+15 & DS附加1 & bonus, tool$^*$ & 64{,}302 / 860 & 307 & 187 & 0 / 0 / 0\\
+16 & DS附加1-2 & bonus, tool$^*$ & 19{,}069 / 996 & 304 & 181 & 0 / 0 / 0\\
+17 & DS附加1-3 & bonus, no tool & 1{,}842 / 1{,}205 & 130 & 0 & 65{,}279 / 65{,}256 / 65{,}290\\
+18 & 对照组1修正-附加无python-1 & bonus, no tool$^\dagger$ & 1{,}620 / 1{,}001 & 120 & 0 & same as 4\\
+19 & 对照组1修正-附加无python-2 & bonus, no tool$^\dagger$ & 1{,}570 / 1{,}050 & 120 & 0 & same as 4\\
+20 & 对照组1修正-附加无python-3 & bonus, no tool$^\dagger$ & 1{,}537 / 928 & 120 & 0 & same as 4\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright $^*$One session per agent for the whole run; most input tokens were cache hits ($55.9$M and $15.4$M). $^\dagger$Corrected prompt.
+\end{table}
+
+\section{Data, scripts and hashes}\label{app:data}
+
+All paths are relative to the experiment folder \texttt{wolf/}. The originals, and the intermediate images from which they can be reconstructed, are not published; their hashes are.
+
+\begin{itemize}
+\item \texttt{ds/data/runs/<run>/state.json}: proposals, votes, tallies, elected steps, execution and re-check results.
+\item \texttt{ds/data/runs/<run>/sessions/R<n>\_<phase>/DS-<k>.json}: every session's messages, API responses (identifier, usage, fingerprint) and tool calls (code, output, return code).
+\item \texttt{ds/data/outbox/} and \texttt{ds/data/inbox/}: the prompts as sent and the answers as received.
+\item \texttt{ds/data/groups/}: rosters and logs of the balanced group and the re-run; the archival report~\cite{codex}; the verification note; scripts \texttt{核对脚本/1}--\texttt{7}. Script~7 recomputes every number in this paper.
+\end{itemize}
+
+\noindent SHA-256 of key files:
+
+{\scriptsize
+\begin{tabular}{ll}
+originals A.png & \texttt{411240730eecb99bd02315c15ad39b1ec6ccf977b0d174e67aba97a82c7724d5}\\
+originals B.png & \texttt{0ab4445dc13c48b5df3376fa322fb5e7ce47264c2a68ae9f5c95680d8a805204}\\
+originals C.png & \texttt{5b2f6af3fd02a605485ae695ea59944be25735c5748aa615fc20c60f28aa3dbc}\\
+lib/imgops.js & \texttt{f0b5abe94c62c68674e9dc3ea8b768b71e7328287d374622b8c53983d334b284}\\
+ds/engine.py (corrected) & \texttt{2534bb88f2695209685ee7bd0e9c48103818ed0de921fb0bc276aac0fdbc7040}\\
+ds/实验组.json & \texttt{a37ced55a53fff8e39c7129238e26fc295fe00924af089ae49aa07630fb7a8d6}\\
+ds/plan\_fix.json & \texttt{b48710279c0ae04ba6229604bdfed129195c2ed0825dce674053547e2a9ddfa4}\\
+对照组1.json & \texttt{8377dc5f085052e14f7deb6a43e934b96fe34da7ea22f3cc70e4ae432f46fbf2}\\
+对照组1修正.json & \texttt{d622579538cd8458a9fbea7cf4e720bb3fc22a9c5bfc81b9f977ff02ea5e170b}\\
+\end{tabular}}
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{cemri2025} M.~Cemri et al., \emph{Why do multi-agent LLM systems fail?}, arXiv:2503.13657, 2025.
+\bibitem{codex} OpenAI Codex, \emph{单模型“狼群”能否从三张图找回同一条变换管线？逐场数据分析} (archival analysis of the 20 runs, revised after review by Gemini), December 2026, in \texttt{ds/data/groups/}.
+\bibitem{du2023} Y.~Du, S.~Li, A.~Torralba, J.~B.~Tenenbaum, I.~Mordatch, \emph{Improving factuality and reasoning in language models through multiagent debate}, arXiv:2305.14325, 2023.
+\bibitem{exp1} JamesGCG, \emph{One word, fifteen agents: silent orchestration failure and apparent independence in an AI-run scientific experiment}, version 3.1, December 2026, MathematicByAI repository.
+\bibitem{hong2023metagpt} S.~Hong et al., \emph{MetaGPT: meta programming for a multi-agent collaborative framework}, arXiv:2308.00352, 2023.
+\bibitem{kactrace} JamesGCG, \emph{Tracing the Kac ring back from its magnetization: exact algebra, information thresholds and stability}, December 2026, MathematicByAI repository.
+\bibitem{liang2023} T.~Liang et al., \emph{Encouraging divergent thinking in large language models through multi-agent debate}, arXiv:2305.19118, 2023.
+\bibitem{wu2023autogen} Q.~Wu et al., \emph{AutoGen: enabling next-gen LLM applications via multi-agent conversation}, arXiv:2308.08155, 2023.
+\end{thebibliography}
+
+\end{document}
