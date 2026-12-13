@@ -1,0 +1,182 @@
+002 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=54 ?=1 chars=3964 links=15 dom=11 lat=117m order=ok ver=GPT-6（Codex）
+003 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=112 ?=1 chars=11964 links=6 dom=1 lat=17m order=ok ver=Gemini 4
+004 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=165 ?=1 chars=3892 links=0 dom=0 lat=6m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+005 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=60 ?=1 chars=4275 links=12 dom=7 lat=12m order=ok ver=GPT-6（Codex）
+006 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=120 ?=1 chars=9934 links=5 dom=2 lat=13m order=ok ver=Gemini 4
+007 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=135 ?=1 chars=3891 links=0 dom=0 lat=10m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+008 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=60 ?=1 chars=6232 links=27 dom=10 lat=409m order=ok ver=GPT-6（Codex）
+009 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=103 ?=1 chars=8510 links=4 dom=1 lat=10m order=ok ver=Gemini 4
+010 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=119 ?=1 chars=3276 links=0 dom=0 lat=7m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+011 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=67 ?=1 chars=4550 links=20 dom=12 lat=20m order=ok ver=GPT-6（Codex）
+012 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=142 ?=1 chars=8621 links=5 dom=1 lat=10m order=ok ver=Gemini 4
+013 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=106 ?=1 chars=3201 links=0 dom=0 lat=3m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+014 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=55 ?=1 chars=4205 links=16 dom=9 lat=17m order=ok ver=GPT-6（Codex）
+015 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=127 ?=1 chars=11021 links=11 dom=1 lat=19m order=ok ver=Gemini 4
+016 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=128 ?=1 chars=3162 links=0 dom=0 lat=9m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+017 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=59 ?=1 chars=5071 links=18 dom=10 lat=12m order=ok ver=GPT-6（Codex）
+018 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=118 ?=1 chars=6840 links=5 dom=1 lat=13m order=ok ver=Gemini 4
+019 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=87 ?=1 chars=2922 links=0 dom=0 lat=7m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+020 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=61 ?=1 chars=3376 links=12 dom=7 lat=11m order=ok ver=GPT-6（Codex）
+021 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=141 ?=1 chars=8129 links=5 dom=1 lat=8m order=ok ver=Gemini 4
+022 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=139 ?=1 chars=2988 links=0 dom=0 lat=5m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+023 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=66 ?=1 chars=3924 links=14 dom=6 lat=17m order=ok ver=GPT-6（Codex）
+024 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=143 ?=1 chars=6380 links=2 dom=1 lat=5m order=ok ver=Gemini 4
+025 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=121 ?=1 chars=3215 links=0 dom=0 lat=1m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+026 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=90 ?=1 chars=4360 links=18 dom=6 lat=12m order=ok ver=GPT-6（Codex）
+027 Gemini hdr=1 miss=- recv=1 next=0 ql=1 extra=[] qlen=145 ?=1 chars=12493 links=2 dom=1 lat=14m order=ok ver=Gemini 4
+028 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=158 ?=1 chars=3036 links=0 dom=0 lat=8m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+029 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=70 ?=1 chars=3672 links=14 dom=3 lat=7m order=ok ver=GPT-6（Codex）
+030 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=125 ?=1 chars=7662 links=5 dom=4 lat=29m order=ok ver=Gemini 4
+031 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=2 ?=0 chars=3383 links=7 dom=7 lat=10m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
+lag mean bigram cosine: {1: 0.16, 2: 0.125, 3: 0.125, 4: 0.096, 5: 0.081, 6: 0.084, 7: 0.068, 8: 0.059, 9: 0.076, 10: 0.069}
+consecutive by asker of Q(n+1):
+ Q002->Q003 asker=GPT    cos=0.077
+ Q003->Q004 asker=Gemini cos=0.070
+ Q004->Q005 asker=Claude cos=0.164
+ Q005->Q006 asker=GPT    cos=0.111
+ Q006->Q007 asker=Gemini cos=0.130
+ Q007->Q008 asker=Claude cos=0.164
+ Q008->Q009 asker=GPT    cos=0.204
+ Q009->Q010 asker=Gemini cos=0.084
+ Q010->Q011 asker=Claude cos=0.191
+ Q011->Q012 asker=GPT    cos=0.139
+ Q012->Q013 asker=Gemini cos=0.058
+ Q013->Q014 asker=Claude cos=0.135
+ Q014->Q015 asker=GPT    cos=0.186
+ Q015->Q016 asker=Gemini cos=0.315
+ Q016->Q017 asker=Claude cos=0.229
+ Q017->Q018 asker=GPT    cos=0.237
+ Q018->Q019 asker=Gemini cos=0.240
+ Q019->Q020 asker=Claude cos=0.184
+ Q020->Q021 asker=GPT    cos=0.291
+ Q021->Q022 asker=Gemini cos=0.230
+ Q022->Q023 asker=Claude cos=0.103
+ Q023->Q024 asker=GPT    cos=0.098
+ Q024->Q025 asker=Gemini cos=0.251
+ Q025->Q026 asker=Claude cos=0.227
+ Q026->Q027 asker=GPT    cos=0.076
+ Q027->Q028 asker=Gemini cos=0.060
+ Q028->Q029 asker=Claude cos=0.195
+ Q029->Q030 asker=GPT    cos=0.038
+ Q030->Q031 asker=Gemini cos=0.145
+Q003 by GPT    anchors=['1754', '1755'] inPrevQ=[] inPrevResearch=['1754', '1755']
+Q004 by Gemini anchors=['1770', 'Act', 'Geo.', 'Grenville'] inPrevQ=[] inPrevResearch=['Act', 'Geo.']
+Q005 by Claude anchors=['1868', '1874', 'Act', 'Elections', 'Parliamentary', 'Vict.'] inPrevQ=['Act'] inPrevResearch=['1868', 'Act', 'Elections', 'Parliamentary']
+Q006 by GPT    anchors=['1872'] inPrevQ=[] inPrevResearch=['1872']
+Q007 by Gemini anchors=['1856', '1869', '1872'] inPrevQ=['1872'] inPrevResearch=['1872']
+Q008 by Claude anchors=['1872', 'Pontefract'] inPrevQ=['1872'] inPrevResearch=['1872', 'Pontefract']
+Q009 by GPT    anchors=['1872'] inPrevQ=['1872'] inPrevResearch=['1872']
+Q010 by Gemini anchors=['1889'] inPrevQ=[] inPrevResearch=[]
+Q011 by Claude anchors=['1888', '1910'] inPrevQ=[] inPrevResearch=['1910']
+Q012 by GPT    anchors=['1911', 'Britt', 'Hopper'] inPrevQ=[] inPrevResearch=[]
+Q013 by Gemini anchors=['1896', 'Party', 'Populist'] inPrevQ=[] inPrevResearch=[]
+Q014 by Claude anchors=['1896'] inPrevQ=['1896'] inPrevResearch=['1896']
+Q015 by GPT    anchors=['1836', '1837'] inPrevQ=[] inPrevResearch=[]
+Q016 by Gemini anchors=['1800', '1803'] inPrevQ=[] inPrevResearch=[]
+Q017 by Claude anchors=['1824', '1825'] inPrevQ=[] inPrevResearch=[]
+Q018 by GPT    anchors=['1828'] inPrevQ=[] inPrevResearch=[]
+Q019 by Gemini anchors=['1813', '1826', '1830'] inPrevQ=[] inPrevResearch=[]
+Q020 by Claude anchors=['1832', '1860'] inPrevQ=[] inPrevResearch=['1832']
+Q021 by GPT    anchors=['1868'] inPrevQ=[] inPrevResearch=[]
+Q022 by Gemini anchors=['1865', '1869', '1873', '1876', 'Joint', 'Rule', 'Second', 'Twenty'] inPrevQ=[] inPrevResearch=['1869', 'Joint']
+Q023 by Claude anchors=['1877'] inPrevQ=[] inPrevResearch=['1877']
+Q024 by GPT    anchors=['1887'] inPrevQ=[] inPrevResearch=[]
+Q025 by Gemini anchors=['1887', '1960', '1961'] inPrevQ=['1887'] inPrevResearch=['1887', '1960']
+Q026 by Claude anchors=['1887', '2022', 'Act', 'Count', 'Electoral', 'Reform'] inPrevQ=['1887'] inPrevResearch=['1887', '2022']
+Q027 by GPT    anchors=['1969'] inPrevQ=[] inPrevResearch=[]
+Q028 by Gemini anchors=['1952', '2020', 'Blair', 'Chiafalo', 'Ray', 'Washington'] inPrevQ=[] inPrevResearch=['1952', 'Blair', 'Ray']
+Q029 by Claude anchors=['2016', '2019', 'Baca', 'Chiafalo', 'Colorado', 'Department', 'Micheal', 'State'] inPrevQ=['Chiafalo'] inPrevResearch=['2016', 'Baca', 'Chiafalo', 'Colorado', 'Department', 'State']
+Q030 by GPT    anchors=['1912'] inPrevQ=[] inPrevResearch=[]
+Q031 by Gemini anchors=['1932', 'President'] inPrevQ=[] inPrevResearch=['President']
+GPT n= 10 len mean 64 cos mean 0.146 forward 6 back 3 theme changes 6 country changes 0 {'为何': 0, '如何': 8, '事实': 6, '是否': 1, '可查证': 0}
+Gemini n= 10 len mean 127 cos mean 0.158 forward 4 back 6 theme changes 2 country changes 2 {'为何': 8, '如何': 6, '事实': 4, '是否': 2, '可查证': 2}
+Claude n= 9 len mean 129 cos mean 0.177 forward 8 back 1 theme changes 0 country changes 1 {'为何': 5, '如何': 5, '事实': 3, '是否': 2, '可查证': 4}
+3 GPT 2 True False B 争议选举裁决
+4 Gemini 16 False False B
+5 Claude 98 False False B
+6 GPT 4 True False C 选票保密与版式
+7 Gemini -16 False True C
+8 Claude 16 False True C
+9 GPT 0 False False C
+10 Gemini 17 False True C
+11 Claude -1 False False C
+12 GPT 23 True False D 联合提名
+13 Gemini -21 False False D
+14 Claude 6 False False D
+15 GPT -60 True False E 应急选举
+16 Gemini -33 False False E
+17 Claude 21 False False E
+18 GPT 4 True False F 选举人产生方式
+19 Gemini -15 False False F
+20 Claude 19 False False F
+21 GPT 36 False False F
+22 Gemini -3 True False G 国会清点
+23 Claude 12 False False G
+24 GPT 10 False False G
+25 Gemini 73 False False G
+26 Claude 62 False False G
+27 GPT -53 False False G/H
+28 Gemini -17 True False H 选举人自由
+29 Claude 64 False False H
+30 GPT -104 True False I 候选人死亡
+31 Gemini 20 False False I
+rho(baton,year)= 0.61
+rho(baton,qlen)= 0.21
+legal/institutional terms: 26 /30
+names a statute/case/rule: 19 /30
+social/economic terms: [2, 8, 10]
+asks numbers: [5, 7, 8, 10, 11, 13, 14, 18, 30]
+all-pairs mean 0.084  lag>=10 mean 0.067
+consecutive within theme 0.169 21  across theme 0.135 8
+/home/user/mathematicbyai/CaterpillarRelay/analysis/scores.py:45: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  f=lambda ms: datetime.datetime.utcfromtimestamp(ms/1000).strftime('%m-%d %H:%M')
+rho(D5 of asker n, research n+1)= 0.18
+rho(D5D6 of asker n, research n+1)= 0.02
+rho(D5 asker, research n+1 minus author mean)= 0.11
+rho(links,D3)= 0.85  rho(chars,D2)= 0.69
+rho(qlen,D5)= 0.13  rho(qlen,D6)= -0.17
+Claude D5 8.63 D6 7.44 research 6.1
+GPT D5 8.7 D6 7.67 research 9.21
+Gemini D5 8.4 D6 8.0 research 8.96
+protocol modified 12-10 13:35 start inbox002 12-10 02:12 end relay034 12-10 16:37 qlist 12-10 16:15
+Claude latency median 6.9 min 1.5 max 9.8 mean excl stalls 6.6
+GPT latency median 14.5 min 7.5 max 409.2 mean excl stalls 13.6
+Gemini latency median 12.6 min 4.8 max 29.3 mean excl stalls 13.6
+total h 14.418517777777778  excluding stalls 5.651851111111112
+2 GPT 12-10 02:12 -> 12-10 04:10
+3 Gemini 12-10 04:10 -> 12-10 04:27
+4 Claude 12-10 04:27 -> 12-10 04:33
+5 GPT 12-10 04:33 -> 12-10 04:45
+6 Gemini 12-10 04:45 -> 12-10 04:58
+7 Claude 12-10 04:58 -> 12-10 05:07
+8 GPT 12-10 05:07 -> 12-10 11:57
+9 Gemini 12-10 11:57 -> 12-10 12:06
+10 Claude 12-10 12:06 -> 12-10 12:13
+11 GPT 12-10 12:13 -> 12-10 12:34
+12 Gemini 12-10 12:34 -> 12-10 12:44
+13 Claude 12-10 12:44 -> 12-10 12:47
+14 GPT 12-10 12:47 -> 12-10 13:04
+15 Gemini 12-10 13:04 -> 12-10 13:23
+16 Claude 12-10 13:23 -> 12-10 13:32
+17 GPT 12-10 13:35 -> 12-10 13:47
+18 Gemini 12-10 13:47 -> 12-10 13:59
+19 Claude 12-10 13:59 -> 12-10 14:06
+20 GPT 12-10 14:06 -> 12-10 14:18
+21 Gemini 12-10 14:18 -> 12-10 14:25
+22 Claude 12-10 14:26 -> 12-10 14:30
+23 GPT 12-10 14:30 -> 12-10 14:48
+24 Gemini 12-10 14:48 -> 12-10 14:52
+25 Claude 12-10 14:53 -> 12-10 14:54
+26 GPT 12-10 14:54 -> 12-10 15:06
+27 Gemini 12-10 15:06 -> 12-10 15:20
+28 Claude 12-10 15:20 -> 12-10 15:28
+29 GPT 12-10 15:28 -> 12-10 15:36
+30 Gemini 12-10 15:36 -> 12-10 16:05
+31 Claude 12-10 16:05 -> 12-10 16:15
+32 GPT 12-10 16:15 -> 12-10 16:20
+33 Gemini 12-10 16:20 -> 12-10 16:30
+34 Claude 12-10 16:30 -> 12-10 16:37
+Claude Counter({'顺推': 6, '反例': 2, '扩展': 1}) Counter({'研': 9})
+GPT Counter({'侧枝': 7, '聚焦': 3}) Counter({'研': 7, '知': 3})
+Gemini Counter({'上推': 5, '溯源': 3, '换地域': 1, '落地': 1}) Counter({'知': 6, '研': 4})
+ok
