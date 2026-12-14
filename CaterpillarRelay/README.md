@@ -18,7 +18,8 @@
 | [`workspace/inbox/`](workspace/inbox/) | 交接文件：每一棒收到的问题与引出理由（002–034） |
 | [`workspace/relay/`](workspace/relay/) | 每一棒的完整产出（001–034；032–034 只有“结束”） |
 | [`workspace/评价/`](workspace/评价/) | 三家互评：评价说明、评分模板、匿名材料 T01–T30、三份评分原文、汇总分析 |
-| [`workspace/论文/`](workspace/论文/) | 研究内容论文（GPT 执笔，v1）、给 GPT 的提示词、审稿意见与修改清单 |
+| [`workspace/论文/`](workspace/论文/) | 研究内容论文（GPT 执笔，v1、v2）、给 GPT 的提示词、审稿意见与修改清单 |
+| [`paper/content/`](paper/content/) | 研究内容论文说明与 v2 复核记录（Gemini、Claude） |
 | [`workspace/_文件修改时间_UTC.json`](workspace/_文件修改时间_UTC.json) | 原工作区各文件的最后修改时间（git 不保存时间戳，时间线据此重建） |
 | [`paper/workflow/`](paper/workflow/) | 工作流研究论文（Claude 执笔）：《毛虫模式：三个模型盲接力研究的工作流分析》。`01-v1/`（13 页）、`02-v2/`（17 页）、`03-v3/`（19 页）、`04-v4/`（19 页）、`05-v4.1/`（20 页，现行版）；`review_round1/`–`review_round4/`（Gemini 三轮、GPT/Codex 四轮审稿原文，GPT 的复核脚本及逐条回应） |
 | [`analysis/`](analysis/) | 论文的分析脚本与中间数据；`sh run_all.sh` 复现全部数字与图 |
