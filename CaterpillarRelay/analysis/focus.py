@@ -24,7 +24,7 @@ print('legal/institutional terms:',sum(bool(re.search(legal,Q[n])) for n in ns),
 named=r'《|法》|案|修正案|Act|v\.|规则》|判例|Rule'
 print('names a statute/case/rule:',sum(bool(re.search(named,Q[n])) for n in ns),'/30')
 soc=r'社会|经济|暴动|投票率|商|税|价格|工资|宗教'
-print('social/economic terms:',[n for n in ns if re.search(soc,Q[n])])
+print('social/economic terms (regex hits; the paper adds Q011 split-ticket voting by hand):',[n for n in ns if re.search(soc,Q[n])])
 num=r'多少|几|得票|票数|投票率|量化|数据'
 print('asks numbers:',[n for n in ns if re.search(num,Q[n])])
 # random pair baseline similarity

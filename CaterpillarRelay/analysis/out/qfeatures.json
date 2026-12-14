@@ -76,7 +76,7 @@
    "len": 135,
    "dy": 16,
    "theme_change": false,
-   "country_change": true,
+   "country_change": false,
    "cos": 0.15837446356240434,
    "为何": 0,
    "如何": 1,

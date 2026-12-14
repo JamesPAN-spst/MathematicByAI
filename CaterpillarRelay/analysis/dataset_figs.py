@@ -28,14 +28,35 @@ def cons(n,ds):
     return round(st.mean(v),2) if v else None
 # manual coding of how question n was derived (asked by baton n-1)
 MOVE={3:'侧枝',4:'上推',5:'顺推',6:'侧枝',7:'溯源',8:'顺推',9:'聚焦',10:'换地域',11:'扩展',12:'侧枝',13:'溯源',14:'顺推',15:'侧枝',16:'溯源',17:'顺推',18:'侧枝',19:'上推',20:'反例',21:'聚焦',22:'上推',23:'顺推',24:'聚焦',25:'落地',26:'顺推',27:'侧枝',28:'上推',29:'反例',30:'侧枝',31:'上推'}
-SRC={3:'研',4:'知',5:'研',6:'研',7:'知',8:'研',9:'知',10:'知',11:'研',12:'知',13:'知',14:'研',15:'知',16:'知',17:'研',18:'研',19:'研',20:'研',21:'研',22:'研',23:'研',24:'研',25:'研',26:'研',27:'研',28:'研',29:'研',30:'研',31:'知'}
+# v3: object source, mechanical rule. For each question n, TARGET gives the core object asked about
+# (the specific event, law or case in the question's main clause) and a regex for it. The object counts as
+# '研' (already in the asker's own research) if the regex matches the research part of relay n-1, i.e. the
+# relay file without the sections 收到的问题 / 下一个问题 / 为什么从这里引出它 / 提醒; otherwise '知'.
+# (v2 used a hand judgement of the "connection point", which reviewers found inconsistent, e.g. Q016 vs Q017.)
+import re
+TARGET={3:('1754 年牛津郡选举',r'1754'),4:('1770 年格伦维尔法',r'格伦维尔|Grenville'),5:('1868 年议会选举请愿法',r'Parliamentary Elections Act'),
+ 6:('1872 年投票法下的查票',r'1872'),7:('1856 年澳大利亚秘密投票',r'澳大利亚|Australia|维多利亚|Victoria'),8:('1872 年 Pontefract 补选',r'Pontefract'),
+ 9:('不识字选民的保障',r'不识字|识字|文盲|illiter'),10:('1889 年田纳西等南部选票法',r'田纳西|Tennessee|Dortch|多奇'),
+ 11:('政党列式与职位块式选票',r'政党列|职位块|party.column|office.block|印第安纳|Indiana'),12:('1911 年 Hopper v. Britt',r'Hopper|Britt'),
+ 13:('1890 年代中西部各州禁止联合提名',r'密歇根|Michigan'),14:('1896 年人民党与民主党半联合',r'1896'),15:('1836–37 年参议院选副总统',r'1836|1837'),
+ 16:('1803 年起草第十二修正案',r'1803'),17:('1824–25 年众议院应急选举',r'1824|1825'),18:('1828 年纽约按选区选选举人',r'1828'),
+ 19:('1813–26 年全国选区制修宪提案',r'1813|1826'),20:('南卡罗来纳州议会选任选举人',r'南卡罗来纳'),21:('1868 年南卡首次普选选举人',r'1868'),
+ 22:('1865 年第 22 条联席规则',r'联席规则|Joint Rule'),23:('1877 年选举委员会',r'1877'),24:('1887 年选举计票法',r'1887|计票法|Electoral Count Act'),
+ 25:('1960 年夏威夷冲突证书',r'夏威夷|Hawaii'),26:('2022 年选举计票改革法',r'2022'),27:('1969 年贝利异议',r'1969|贝利|Bailey'),
+ 28:('Ray v. Blair 与 Chiafalo 案',r'Blair|Chiafalo'),29:('Baca 案',r'Baca'),30:('1912 年谢尔曼去世',r'谢尔曼|Sherman|1912'),
+ 31:('1932 年第二十修正案',r'第二十修正案|Twentieth|1932')}
+def research_part(n):
+    t=open(os.path.join(WS,'relay',f'{n:03d}_{M[n%3]}.md'),encoding='utf-8').read()
+    return ''.join(x for x in re.split(r'(?m)^(?=## )',t) if not re.match(r'## (收到的问题|下一个问题|为什么从这里引出它|提醒)',x))
+SRC={n:('研' if re.search(rx,research_part(n-1)) else '知') for n,(lab,rx) in TARGET.items()}
+print('object source (研=already in asker research):',''.join(f' Q{n:03d}{SRC[n]}' for n in sorted(SRC)))
 ds=[]
 for n in range(2,32):
     c=comp[n]
     ds.append(dict(棒号=n,作者=c['who'],出题者=M[(n-1)%3],主题=TH[n],年份=Y[n],
         用时_分=round((c['mt_relay']-c['mt_inbox_in'])/60000,1),字数=c['chars'],链接=c['links'],
         研究分_D1D4=cons(n,[1,2,3,4]),D3=cons(n,[3]),本棒出题_D5=cons(n,[5]) if n<31 else None,本棒出题_D6=cons(n,[6]) if n<31 else None,
-        问题来源方式=MOVE.get(n,'种子'),链接来源=SRC.get(n,'—'),问题字数=len(Q[n])))
+        问题来源方式=MOVE.get(n,'种子'),对象来源=SRC.get(n,'—'),核心对象=TARGET[n][0] if n in TARGET else '种子',问题字数=len(Q[n])))
 json.dump(ds,open(os.path.join(OUTD,'per_baton.json'),'w'),ensure_ascii=False,indent=1)
 with open(os.path.join(OUTD,'per_baton.csv'),'w',encoding='utf-8-sig',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(ds[0].keys())); w.writeheader(); w.writerows(ds)
@@ -54,8 +75,8 @@ for n in range(2,35):
 from matplotlib.patches import Patch
 handles=[Patch(color=C[w],label=w) for w in R]
 ax.axvline(h(mt['协议.md']),color='#666666',lw=1,ls='--'); ax.text(h(mt['协议.md'])+0.1,3.2,'加入 30 题上限',color='#666666',fontsize=8)
-ax.annotate('002：等待授权约 2 小时',xy=(2.1,2),xytext=(5.6,4.5),fontsize=8,color='#191919',arrowprops=dict(arrowstyle='-',color='#999999',lw=0.8))
-ax.annotate('008：定时任务未触发约 6.8 小时',xy=(8.5,8),xytext=(5.6,13.5),fontsize=8,color='#191919',arrowprops=dict(arrowstyle='-',color='#999999',lw=0.8))
+ax.annotate('002：间隔 117 分钟\n（据潘记述：等待授权）',xy=(1.2,2.4),xytext=(0.3,15.5),ha='left',fontsize=8,color='#191919',arrowprops=dict(arrowstyle='-',color='#999999',lw=0.8,relpos=(0.15,1)))
+ax.annotate('008：间隔 409 分钟\n（据潘记述：定时任务未触发）',xy=(6.5,8.4),xytext=(0.3,23.5),ha='left',fontsize=8,color='#191919',arrowprops=dict(arrowstyle='-',color='#999999',lw=0.8,relpos=(0.6,1)))
 ax.set_ylim(35,1); ax.set_xlim(0,15); ax.set_xlabel('2026-12-10，UTC 时'); ax.set_ylabel('棒号')
 ax.set_xticks(range(0,16,2)); ax.set_xticklabels([f'{2+x:02d}:00' for x in range(0,16,2)])
 ax.legend(handles=handles,frameon=False,loc='lower left',ncol=3,fontsize=8); ax.grid(axis='y',visible=False)
@@ -72,7 +93,7 @@ for n in xs:
     a=M[(n-1)%3] if n>2 else 'Claude'
     ax.scatter(n,Y[n],s=34,marker=MK[a],color=C[a],edgecolor='white',linewidth=1.2,zorder=3)
 for a in R: ax.scatter([],[],marker=MK[a],color=C[a],label=f'{a} 出的题')
-ax.axvline(9.5,color='#666666',lw=0.8,ls=':'); ax.text(9.6,1765,'自 Q010 起为美国',fontsize=7.5,color='#666666')
+ax.axvline(9.5,color='#666666',lw=0.8,ls=':'); ax.text(9.6,1765,'自 Q 010 起为美国',fontsize=7.5,color='#666666')
 ax.set_xlim(1.4,31.6); ax.set_ylim(1740,2040); ax.set_xlabel('问题编号（= 作答棒号）'); ax.set_ylabel('问题所指年份')
 ax.legend(frameon=False,loc='lower right',fontsize=8); ax.grid(axis='x',visible=False)
 fig.tight_layout(); fig.savefig(OUT+'/fig2_year_path.pdf'); plt.close(fig)
