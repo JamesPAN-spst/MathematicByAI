@@ -11,6 +11,6 @@ python3 -I links.py "$WS"
 python3 -I qfeatures.py
 python3 -I focus.py
 python3 -I scores.py
-FIGS=${1:-../paper/workflow/04-v4/figs}
+FIGS=${1:-../paper/workflow/05-v4.1/figs}
 python3 -I dataset_figs.py "$FIGS"
 python3 -I checks_v3.py "$WS"

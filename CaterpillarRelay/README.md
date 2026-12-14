@@ -5,7 +5,7 @@
 - **接力顺序**：Claude → GPT → Gemini 循环。第 001 棒由 Claude 出种子问题，研究棒为 002–031，共 30 个问题，每家 10 棒。
 - **隔离规则**：每一棒只能读自己的交接文件和“已作答问题列表”（只有问题原文）。任何一棒都不得读前面各棒的研究文本。
 - **时间**：2026-12-10 02:12 至 16:37（UTC），其中两次停顿合计约 8.8 小时。13:35 潘加入上限：最多研究 30 个问题。
-- **所用模型（各棒自报，待潘确认）**：Claude Opus 5.5；GPT-6（Codex）；Gemini 4（Antigravity）。
+- **所用模型（潘 2026-12-14 确认）**：Claude Opus 5.5；GPT 6.2 Astra Max（Codex）；Gemini 4 Neon xhigh（Antigravity）。各棒自报为 GPT-6、Gemini 4。
 - **署名**：JamesGCG（见仓库根目录 `LOG.md`）。
 
 ## 目录
@@ -20,7 +20,7 @@
 | [`workspace/评价/`](workspace/评价/) | 三家互评：评价说明、评分模板、匿名材料 T01–T30、三份评分原文、汇总分析 |
 | [`workspace/论文/`](workspace/论文/) | 研究内容论文（GPT 执笔，v1）、给 GPT 的提示词、审稿意见与修改清单 |
 | [`workspace/_文件修改时间_UTC.json`](workspace/_文件修改时间_UTC.json) | 原工作区各文件的最后修改时间（git 不保存时间戳，时间线据此重建） |
-| [`paper/workflow/`](paper/workflow/) | 工作流研究论文（Claude 执笔）：《毛虫模式：三个模型盲接力研究的工作流分析》。`01-v1/`（13 页）、`02-v2/`（17 页）、`03-v3/`（19 页）、`04-v4/`（19 页，现行版）；`review_round1/`–`review_round3/`（Gemini 与 GPT/Codex 三轮审稿原文、GPT 的复核脚本及逐条回应） |
+| [`paper/workflow/`](paper/workflow/) | 工作流研究论文（Claude 执笔）：《毛虫模式：三个模型盲接力研究的工作流分析》。`01-v1/`（13 页）、`02-v2/`（17 页）、`03-v3/`（19 页）、`04-v4/`（19 页）、`05-v4.1/`（20 页，现行版）；`review_round1/`–`review_round4/`（Gemini 三轮、GPT/Codex 四轮审稿原文，GPT 的复核脚本及逐条回应） |
 | [`analysis/`](analysis/) | 论文的分析脚本与中间数据；`sh run_all.sh` 复现全部数字与图 |
 
 ## 说明
