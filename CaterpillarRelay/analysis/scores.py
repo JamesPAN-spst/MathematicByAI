@@ -40,6 +40,38 @@ print('rho(qlen,D5)=',round(rho([ql[n] for n in range(2,31)],[d5[n] for n in ran
 for a in R:
     ns=[n for n in range(2,31) if D[n]['作者']==a]
     print(a,'D5',round(st.mean(d5[n] for n in ns),2),'D6',round(st.mean(cons(D[n],[6]) for n in ns),2),'research',round(st.mean(res[n] for n in D if D[n]['作者']==a),2))
+# ---- v2 (review round 1): rank-centred within-group correlations, others-only scores ----
+def pearson(a,b):
+    ma,mb=st.mean(a),st.mean(b)
+    return sum((x-ma)*(y-mb) for x,y in zip(a,b))/((sum((x-ma)**2 for x in a)*sum((y-mb)**2 for y in b))**.5)
+def rho_centered(a,b,g):
+    """rank both columns over all units, subtract the group-mean rank, then Pearson."""
+    ra,rb=rank(a),rank(b)
+    ga={k:st.mean([r for r,gg in zip(ra,g) if gg==k]) for k in set(g)}
+    gb={k:st.mean([r for r,gg in zip(rb,g) if gg==k]) for k in set(g)}
+    return pearson([r-ga[gg] for r,gg in zip(ra,g)],[r-gb[gg] for r,gg in zip(rb,g)])
+ns=list(range(2,32)); au=[D[n]['作者'] for n in ns]; rs=[res[n] for n in ns]
+print('v2 links~D3 all',round(rho(L,d3),3),'rank-centred by author',round(rho_centered(L,d3,au),3))
+for a in R:
+    idx=[i for i,x in enumerate(au) if x==a]; print('   within',a,round(rho([L[i] for i in idx],[d3[i] for i in idx]),3))
+print('v2 links~research mean all',round(rho(L,rs),3),'rank-centred',round(rho_centered(L,rs,au),3))
+nxt=[D[n+1]['作者'] for n in range(2,31)]
+a5=[d5[n] for n in range(2,31)]; a56=[q[n] for n in range(2,31)]; rn=[res[n+1] for n in range(2,31)]
+print('v2 D5->next research',round(rho(a5,rn),3),'centred by next answerer',round(rho_centered(a5,rn,nxt),3))
+print('v2 D5D6->next research',round(rho(a56,rn),3),'centred by next answerer',round(rho_centered(a56,rn,nxt),3))
+print('v2 D5 means at 8.33/8.67:',sum(1 for x in a5 if round(x,2) in (8.33,8.67)),'/',len(a5))
+def sc(n,ds,raters):
+    v=[float(D[n][f'{e}_D{d}']) for e in raters for d in ds if D[n][f'{e}_D{d}'] not in ('','NA','-')]
+    return st.mean(v) if v else None
+print('v2 author  research(all) research(others) question(all) question(others)')
+for a in ['GPT','Gemini','Claude']:
+    mine=[n for n in ns if D[n]['作者']==a]; oth=[e for e in R if e!=a]
+    qa=[sc(n,[5,6],R) for n in mine if n<31]; qo=[sc(n,[5,6],oth) for n in mine if n<31]
+    print('  ',a,round(st.mean(sc(n,[1,2,3,4],R) for n in mine),3),round(st.mean(sc(n,[1,2,3,4],oth) for n in mine),3),
+          round(st.mean(qa),3),round(st.mean(qo),3))
+print('v2 per-rater mean total (D1-D6) by author:')
+for e in R:
+    print('   rater',e,{a:round(st.mean(sc(n,[1,2,3,4,5,6],[e]) for n in ns if D[n]['作者']==a),2) for a in ['GPT','Gemini','Claude']})
 # timeline
 mt=json.load(open(os.path.join(OUTD,'mtimes.json')))
 f=lambda ms: datetime.datetime.utcfromtimestamp(ms/1000).strftime('%m-%d %H:%M')

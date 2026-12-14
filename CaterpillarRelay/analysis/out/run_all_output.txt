@@ -28,37 +28,38 @@
 029 GPT    hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=70 ?=1 chars=3672 links=14 dom=3 lat=7m order=ok ver=GPT-6（Codex）
 030 Gemini hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=125 ?=1 chars=7662 links=5 dom=4 lat=29m order=ok ver=Gemini 4
 031 Claude hdr=1 miss=- recv=1 next=1 ql=1 extra=[] qlen=2 ?=0 chars=3383 links=7 dom=7 lat=10m order=ok ver=Claude Opus 5.5（claude-opus-5-5）
-lag mean bigram cosine: {1: 0.16, 2: 0.125, 3: 0.125, 4: 0.096, 5: 0.081, 6: 0.084, 7: 0.068, 8: 0.059, 9: 0.076, 10: 0.069}
+v1 (with digits/Latin) adjacent 0.16 all-pairs 0.084
+lag mean bigram cosine: {1: 0.145, 2: 0.107, 3: 0.114, 4: 0.086, 5: 0.072, 6: 0.08, 7: 0.064, 8: 0.052, 9: 0.07, 10: 0.064, 11: 0.066, 12: 0.07, 13: 0.061, 14: 0.06, 15: 0.073}
 consecutive by asker of Q(n+1):
- Q002->Q003 asker=GPT    cos=0.077
- Q003->Q004 asker=Gemini cos=0.070
+ Q002->Q003 asker=GPT    cos=0.000
+ Q003->Q004 asker=Gemini cos=0.055
  Q004->Q005 asker=Claude cos=0.164
- Q005->Q006 asker=GPT    cos=0.111
- Q006->Q007 asker=Gemini cos=0.130
- Q007->Q008 asker=Claude cos=0.164
- Q008->Q009 asker=GPT    cos=0.204
- Q009->Q010 asker=Gemini cos=0.084
- Q010->Q011 asker=Claude cos=0.191
- Q011->Q012 asker=GPT    cos=0.139
- Q012->Q013 asker=Gemini cos=0.058
- Q013->Q014 asker=Claude cos=0.135
- Q014->Q015 asker=GPT    cos=0.186
- Q015->Q016 asker=Gemini cos=0.315
- Q016->Q017 asker=Claude cos=0.229
- Q017->Q018 asker=GPT    cos=0.237
- Q018->Q019 asker=Gemini cos=0.240
- Q019->Q020 asker=Claude cos=0.184
- Q020->Q021 asker=GPT    cos=0.291
- Q021->Q022 asker=Gemini cos=0.230
- Q022->Q023 asker=Claude cos=0.103
- Q023->Q024 asker=GPT    cos=0.098
- Q024->Q025 asker=Gemini cos=0.251
- Q025->Q026 asker=Claude cos=0.227
- Q026->Q027 asker=GPT    cos=0.076
- Q027->Q028 asker=Gemini cos=0.060
- Q028->Q029 asker=Claude cos=0.195
- Q029->Q030 asker=GPT    cos=0.038
- Q030->Q031 asker=Gemini cos=0.145
+ Q005->Q006 asker=GPT    cos=0.085
+ Q006->Q007 asker=Gemini cos=0.072
+ Q007->Q008 asker=Claude cos=0.158
+ Q008->Q009 asker=GPT    cos=0.195
+ Q009->Q010 asker=Gemini cos=0.075
+ Q010->Q011 asker=Claude cos=0.167
+ Q011->Q012 asker=GPT    cos=0.142
+ Q012->Q013 asker=Gemini cos=0.048
+ Q013->Q014 asker=Claude cos=0.123
+ Q014->Q015 asker=GPT    cos=0.172
+ Q015->Q016 asker=Gemini cos=0.318
+ Q016->Q017 asker=Claude cos=0.221
+ Q017->Q018 asker=GPT    cos=0.214
+ Q018->Q019 asker=Gemini cos=0.220
+ Q019->Q020 asker=Claude cos=0.119
+ Q020->Q021 asker=GPT    cos=0.275
+ Q021->Q022 asker=Gemini cos=0.221
+ Q022->Q023 asker=Claude cos=0.084
+ Q023->Q024 asker=GPT    cos=0.073
+ Q024->Q025 asker=Gemini cos=0.232
+ Q025->Q026 asker=Claude cos=0.251
+ Q026->Q027 asker=GPT    cos=0.108
+ Q027->Q028 asker=Gemini cos=0.065
+ Q028->Q029 asker=Claude cos=0.156
+ Q029->Q030 asker=GPT    cos=0.041
+ Q030->Q031 asker=Gemini cos=0.140
 Q003 by GPT    anchors=['1754', '1755'] inPrevQ=[] inPrevResearch=['1754', '1755']
 Q004 by Gemini anchors=['1770', 'Act', 'Geo.', 'Grenville'] inPrevQ=[] inPrevResearch=['Act', 'Geo.']
 Q005 by Claude anchors=['1868', '1874', 'Act', 'Elections', 'Parliamentary', 'Vict.'] inPrevQ=['Act'] inPrevResearch=['1868', 'Act', 'Elections', 'Parliamentary']
@@ -88,9 +89,10 @@ Q028 by Gemini anchors=['1952', '2020', 'Blair', 'Chiafalo', 'Ray', 'Washington'
 Q029 by Claude anchors=['2016', '2019', 'Baca', 'Chiafalo', 'Colorado', 'Department', 'Micheal', 'State'] inPrevQ=['Chiafalo'] inPrevResearch=['2016', 'Baca', 'Chiafalo', 'Colorado', 'Department', 'State']
 Q030 by GPT    anchors=['1912'] inPrevQ=[] inPrevResearch=[]
 Q031 by Gemini anchors=['1932', 'President'] inPrevQ=[] inPrevResearch=['President']
-GPT n= 10 len mean 64 cos mean 0.146 forward 6 back 3 theme changes 6 country changes 0 {'为何': 0, '如何': 8, '事实': 6, '是否': 1, '可查证': 0}
-Gemini n= 10 len mean 127 cos mean 0.158 forward 4 back 6 theme changes 2 country changes 2 {'为何': 8, '如何': 6, '事实': 4, '是否': 2, '可查证': 2}
-Claude n= 9 len mean 129 cos mean 0.177 forward 8 back 1 theme changes 0 country changes 1 {'为何': 5, '如何': 5, '事实': 3, '是否': 2, '可查证': 4}
+v2 Han-only all-pairs mean 0.075 adjacent mean 0.145
+GPT n= 10 len mean 64 cos mean 0.131 forward 6 back 3 theme changes 6 country changes 0 {'为何': 0, '如何': 8, '事实': 6, '是否': 1, '可查证': 0}
+Gemini n= 10 len mean 127 cos mean 0.145 forward 4 back 6 theme changes 2 country changes 2 {'为何': 8, '如何': 6, '事实': 4, '是否': 2, '可查证': 2}
+Claude n= 9 len mean 129 cos mean 0.16 forward 8 back 1 theme changes 0 country changes 1 {'为何': 5, '如何': 5, '事实': 3, '是否': 2, '可查证': 4}
 3 GPT 2 True False B 争议选举裁决
 4 Gemini 16 False False B
 5 Claude 98 False False B
@@ -126,9 +128,9 @@ legal/institutional terms: 26 /30
 names a statute/case/rule: 19 /30
 social/economic terms: [2, 8, 10]
 asks numbers: [5, 7, 8, 10, 11, 13, 14, 18, 30]
-all-pairs mean 0.084  lag>=10 mean 0.067
-consecutive within theme 0.169 21  across theme 0.135 8
-/home/user/mathematicbyai/CaterpillarRelay/analysis/scores.py:45: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+all-pairs mean 0.075  lag>=10 mean 0.059
+consecutive within theme 0.155 21  across theme 0.118 8
+/home/user/mathematicbyai/CaterpillarRelay/analysis/scores.py:77: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
   f=lambda ms: datetime.datetime.utcfromtimestamp(ms/1000).strftime('%m-%d %H:%M')
 rho(D5 of asker n, research n+1)= 0.18
 rho(D5D6 of asker n, research n+1)= 0.02
@@ -138,6 +140,22 @@ rho(qlen,D5)= 0.13  rho(qlen,D6)= -0.17
 Claude D5 8.63 D6 7.44 research 6.1
 GPT D5 8.7 D6 7.67 research 9.21
 Gemini D5 8.4 D6 8.0 research 8.96
+v2 links~D3 all 0.848 rank-centred by author 0.149
+   within Claude 0.471
+   within GPT -0.472
+   within Gemini 0.03
+v2 links~research mean all 0.78 rank-centred 0.23
+v2 D5->next research 0.176 centred by next answerer 0.114
+v2 D5D6->next research 0.023 centred by next answerer 0.358
+v2 D5 means at 8.33/8.67: 18 / 29
+v2 author  research(all) research(others) question(all) question(others)
+   GPT 9.208 8.975 8.183 7.9
+   Gemini 8.958 9.15 8.2 7.95
+   Claude 6.1 6.263 8.037 8.222
+v2 per-rater mean total (D1-D6) by author:
+   rater Claude {'GPT': 8.57, 'Gemini': 8.7, 'Claude': 6.36}
+   rater GPT {'GPT': 9.37, 'Gemini': 8.8, 'Claude': 7.27}
+   rater Gemini {'GPT': 8.67, 'Gemini': 8.62, 'Claude': 6.46}
 protocol modified 12-10 13:35 start inbox002 12-10 02:12 end relay034 12-10 16:37 qlist 12-10 16:15
 Claude latency median 6.9 min 1.5 max 9.8 mean excl stalls 6.6
 GPT latency median 14.5 min 7.5 max 409.2 mean excl stalls 13.6

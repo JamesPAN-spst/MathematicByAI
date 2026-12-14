@@ -7,4 +7,4 @@ python3 -I links.py "$WS"
 python3 -I qfeatures.py
 python3 -I focus.py
 python3 -I scores.py
-python3 -I dataset_figs.py ../paper/workflow/figs
+python3 -I dataset_figs.py ../paper/workflow/02-v2/figs

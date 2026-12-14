@@ -62,27 +62,27 @@ ax.legend(handles=handles,frameon=False,loc='lower left',ncol=3,fontsize=8); ax.
 fig.tight_layout(); fig.savefig(OUT+'/fig1_timeline.pdf'); plt.close(fig)
 
 # Fig 2 year anchor path with theme bands
-fig,ax=plt.subplots(figsize=(6.3,3.6))
+fig,ax=plt.subplots(figsize=(6.3,3.9))
 bands=[(2,2,'历法'),(3,5,'争议选举裁决'),(6,11,'选票保密与版式'),(12,14,'联合提名'),(15,17,'应急选举'),(18,21,'选举人产生'),(22,27,'国会清点'),(28,29,'选举人自由'),(30,31,'候选人死亡')]
 for i,(a,b,l) in enumerate(bands):
     ax.axvspan(a-0.5,b+0.5,color='#f2f2f2' if i%2==0 else 'white',zorder=0,lw=0)
-    ax.text((a+b)/2,2032,l,ha='center',va='bottom',fontsize=7,color='#666666',rotation=0 if b-a>=2 else 90)
+    ax.text((a+b)/2,1.015+0.065*(i%2),l,ha='center',va='bottom',fontsize=7,color='#666666',transform=ax.get_xaxis_transform(),clip_on=False)
 xs=list(range(2,32)); ax.plot(xs,[Y[n] for n in xs],color='#bbbbbb',lw=1.2,zorder=1)
 for n in xs:
     a=M[(n-1)%3] if n>2 else 'Claude'
     ax.scatter(n,Y[n],s=34,marker=MK[a],color=C[a],edgecolor='white',linewidth=1.2,zorder=3)
 for a in R: ax.scatter([],[],marker=MK[a],color=C[a],label=f'{a} 出的题')
-ax.axvline(9.5,color='#666666',lw=0.8,ls=':'); ax.text(9.6,1765,'此后全部为美国',fontsize=7.5,color='#666666')
-ax.set_xlim(1.4,31.6); ax.set_ylim(1740,2060); ax.set_xlabel('问题编号（= 作答棒号）'); ax.set_ylabel('问题所指年份')
+ax.axvline(9.5,color='#666666',lw=0.8,ls=':'); ax.text(9.6,1765,'自 Q010 起为美国',fontsize=7.5,color='#666666')
+ax.set_xlim(1.4,31.6); ax.set_ylim(1740,2040); ax.set_xlabel('问题编号（= 作答棒号）'); ax.set_ylabel('问题所指年份')
 ax.legend(frameon=False,loc='lower right',fontsize=8); ax.grid(axis='x',visible=False)
 fig.tight_layout(); fig.savefig(OUT+'/fig2_year_path.pdf'); plt.close(fig)
 
 # Fig 3 similarity decay
-lag={int(k):v for k,v in lk['lag'].items()}
-fig,ax=plt.subplots(figsize=(4.6,2.6))
+lag={int(k):v for k,v in lk['lag'].items()}; ALLP=lk['allpairs']
+fig,ax=plt.subplots(figsize=(5.4,2.6))
 ks=sorted(lag); ax.plot(ks,[lag[k] for k in ks],color=C['Claude'],lw=2,marker='o',ms=5,markeredgecolor='white')
-ax.axhline(0.084,color='#666666',lw=1,ls='--'); ax.text(10,0.087,'全部问题两两平均 0.084',ha='right',fontsize=8,color='#666666')
-ax.set_xlabel('两问相隔的棒数'); ax.set_ylabel('字二元组余弦相似度'); ax.set_xticks(ks); ax.set_ylim(0,0.2)
+ax.axhline(ALLP,color='#666666',lw=1,ls='--'); ax.text(12.3,ALLP+0.006,f'全部问题两两平均 {ALLP:.3f}',ha='right',fontsize=8,color='#666666')
+ax.set_xlabel('两问相隔的棒数'); ax.set_ylabel('汉字二元组余弦相似度'); ax.set_xticks(ks); ax.set_ylim(0,0.2)
 ax.grid(axis='x',visible=False); fig.tight_layout(); fig.savefig(OUT+'/fig3_similarity_lag.pdf'); plt.close(fig)
 
 # Fig 4 consensus scores by author: research vs question

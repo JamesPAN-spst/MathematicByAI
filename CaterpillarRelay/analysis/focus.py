@@ -31,7 +31,7 @@ print('asks numbers:',[n for n in ns if re.search(num,Q[n])])
 import math
 from collections import Counter
 def bg(s):
-    s=re.sub(r'[\s，。、；：？！“”‘’（）()《》\-—,.;:?!"\'\[\]]','',s); return Counter(s[i:i+2] for i in range(len(s)-1))
+    s=re.sub(r'[^\u4e00-\u9fff]','',s); return Counter(s[i:i+2] for i in range(len(s)-1))
 B={n:bg(Q[n]) for n in ns}
 def cos(a,b): return sum(a[k]*b[k] for k in a if k in b)/math.sqrt(sum(v*v for v in a.values())*sum(v*v for v in b.values()))
 allp=[cos(B[i],B[j]) for i in ns for j in ns if i<j]
