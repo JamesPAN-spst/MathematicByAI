@@ -10,8 +10,14 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 OUT=sys.argv[1]
-fm.fontManager.addfont('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
-plt.rcParams.update({'font.family':'Noto Sans CJK SC','font.size':9,'axes.spines.top':False,'axes.spines.right':False,
+# Font: override with environment variables CJK_FONT (file path) and CJK_FAMILY (family name).
+FONT=os.environ.get('CJK_FONT','/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
+FAMILY=os.environ.get('CJK_FAMILY','Noto Sans CJK SC')
+if not os.path.isfile(FONT): sys.exit(f'CJK font not found: {FONT} (set CJK_FONT / CJK_FAMILY)')
+fm.fontManager.addfont(FONT)
+if FAMILY not in {f.name for f in fm.fontManager.ttflist}: sys.exit(f'font family {FAMILY!r} not provided by {FONT}')
+os.makedirs(OUT,exist_ok=True)
+plt.rcParams.update({'font.family':FAMILY,'font.size':9,'axes.spines.top':False,'axes.spines.right':False,
   'axes.edgecolor':'#999999','axes.labelcolor':'#191919','xtick.color':'#666666','ytick.color':'#666666','axes.grid':True,'grid.color':'#e6e6e6','grid.linewidth':0.6})
 C={'Claude':'#257de0','GPT':'#f47230','Gemini':'#00b894'}
 MK={'Claude':'o','GPT':'s','Gemini':'^'}
@@ -34,7 +40,7 @@ MOVE={3:'侧枝',4:'上推',5:'顺推',6:'侧枝',7:'溯源',8:'顺推',9:'聚�
 # relay file without the sections 收到的问题 / 下一个问题 / 为什么从这里引出它 / 提醒; otherwise '知'.
 # (v2 used a hand judgement of the "connection point", which reviewers found inconsistent, e.g. Q016 vs Q017.)
 import re
-TARGET={3:('1754 年牛津郡选举',r'1754'),4:('1770 年格伦维尔法',r'格伦维尔|Grenville'),5:('1868 年议会选举请愿法',r'Parliamentary Elections Act'),
+TARGET={3:('1754 年牛津郡选举',r'1754'),4:('1770 年格伦维尔法',r'格伦维尔|Grenville'),5:('1868 年议会选举请愿法',r'1868'),
  6:('1872 年投票法下的查票',r'1872'),7:('1856 年澳大利亚秘密投票',r'澳大利亚|Australia|维多利亚|Victoria'),8:('1872 年 Pontefract 补选',r'Pontefract'),
  9:('不识字选民的保障',r'不识字|识字|文盲|illiter'),10:('1889 年田纳西等南部选票法',r'田纳西|Tennessee|Dortch|多奇'),
  11:('政党列式与职位块式选票',r'政党列|职位块|party.column|office.block|印第安纳|Indiana'),12:('1911 年 Hopper v. Britt',r'Hopper|Britt'),
@@ -49,14 +55,24 @@ def research_part(n):
     t=open(os.path.join(WS,'relay',f'{n:03d}_{M[n%3]}.md'),encoding='utf-8').read()
     return ''.join(x for x in re.split(r'(?m)^(?=## )',t) if not re.match(r'## (收到的问题|下一个问题|为什么从这里引出它|提醒)',x))
 SRC={n:('研' if re.search(rx,research_part(n-1)) else '知') for n,(lab,rx) in TARGET.items()}
-print('object source (研=already in asker research):',''.join(f' Q{n:03d}{SRC[n]}' for n in sorted(SRC)))
+# v4 (review round 3): this is only a keyword hit, not a judgement that the object was already discussed.
+NOTE={5:'命中“1868 年起审判权移交法官”',6:'只命中“1872 年采用秘密投票”',
+ 9:'前文有“不能阅读”，词表未收',13:'只命中州判例，未涉立法',28:'只命中 Blair，未见 Chiafalo'}
+for n in sorted(NOTE): print(f'note Q{n:03d}: {NOTE[n]}')
+ALT=dict(SRC)
+ALT[9]='研' if re.search(TARGET[9][1]+'|不能阅读',research_part(8)) else '知'
+ALT[28]='研' if all(x in research_part(27) for x in ('Blair','Chiafalo')) else '知'
+for a in R:
+    print('keyword hit by asker',a,'rule',sum(SRC[n]=='研' for n in SRC if M[(n-1)%3]==a),
+          'alt (Q009 synonym, Q028 both cases)',sum(ALT[n]=='研' for n in ALT if M[(n-1)%3]==a),'/',sum(1 for n in SRC if M[(n-1)%3]==a))
+print('keyword hit (研=hit in asker research part):',''.join(f' Q{n:03d}{SRC[n]}' for n in sorted(SRC)))
 ds=[]
 for n in range(2,32):
     c=comp[n]
     ds.append(dict(棒号=n,作者=c['who'],出题者=M[(n-1)%3],主题=TH[n],年份=Y[n],
         用时_分=round((c['mt_relay']-c['mt_inbox_in'])/60000,1),字数=c['chars'],链接=c['links'],
         研究分_D1D4=cons(n,[1,2,3,4]),D3=cons(n,[3]),本棒出题_D5=cons(n,[5]) if n<31 else None,本棒出题_D6=cons(n,[6]) if n<31 else None,
-        问题来源方式=MOVE.get(n,'种子'),对象来源=SRC.get(n,'—'),核心对象=TARGET[n][0] if n in TARGET else '种子',问题字数=len(Q[n])))
+        问题来源方式=MOVE.get(n,'种子'),指定词命中={'研':'命中','知':'未命中'}.get(SRC.get(n),'—'),核心对象=TARGET[n][0] if n in TARGET else '种子',问题字数=len(Q[n])))
 json.dump(ds,open(os.path.join(OUTD,'per_baton.json'),'w'),ensure_ascii=False,indent=1)
 with open(os.path.join(OUTD,'per_baton.csv'),'w',encoding='utf-8-sig',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(ds[0].keys())); w.writeheader(); w.writerows(ds)

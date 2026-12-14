@@ -99,8 +99,10 @@ print('   Claude questions later than previous:',sum(Y[n]>Y[n-1] for n in cl),'/
 
 
 print('10. Self-rating bias after removing each rater\'s overall leniency (D1-D6 mean per text)')
+from fractions import Fraction
 def sc(n,e,ds):
-    v=[float(D[n][f'{e}_D{d}']) for d in ds if D[n][f'{e}_D{d}'] not in ('','NA','-')]; return st.mean(v) if v else None
+    # exact arithmetic (v4): float rounding turned -0.275 into -0.27
+    v=[Fraction(D[n][f'{e}_D{d}']) for d in ds if D[n][f'{e}_D{d}'] not in ('','NA','-')]; return st.mean(v) if v else None
 def rel(e,a,ds):
     """mean score rater e gives to author a, minus the mean e gives to the other two authors"""
     m=lambda x: st.mean(s for n in range(2,32) if D[n]['作者']==x for s in [sc(n,e,ds)] if s is not None)
@@ -108,10 +110,19 @@ def rel(e,a,ds):
 for ds,lab in (([1,2,3,4,5,6],'D1-D6'),([3],'D3')):
     for e in R:
         own=rel(e,e,ds); others=st.mean(rel(r,e,ds) for r in R if r!=e)
-        print(f'   {lab} rater {e}: self relative {own:+.2f}, others give {others:+.2f}, bias {own-others:+.2f}')
+        print(f'   {lab} rater {e}: self relative {float(own):+.3f}, others give {float(others):+.3f}, bias {own-others} = {float(own-others):+.4f}')
 print('11. Rater agreement on D5 (Spearman between raters, 29 texts)')
 def rho(a,b):
     ra,rb=rank(a),rank(b); ma,mb=st.mean(ra),st.mean(rb)
     return sum((x-ma)*(y-mb) for x,y in zip(ra,rb))/((sum((x-ma)**2 for x in ra)*sum((y-mb)**2 for y in rb))**.5)
 v={e:[float(D[n][f'{e}_D5']) for n in range(2,31)] for e in R}
 for a,b in (('GPT','Gemini'),('GPT','Claude'),('Gemini','Claude')): print(f'   {a}-{b}: {rho(v[a],v[b]):+.3f}')
+
+print('12. Length (characters) vs D2: overall, rank-centred by author, within author')
+def pearson(a,b):
+    ma,mb=st.mean(a),st.mean(b); return sum((x-ma)*(y-mb) for x,y in zip(a,b))/((sum((x-ma)**2 for x in a)*sum((y-mb)**2 for y in b))**.5)
+def centred(x,g):
+    r=rank(x); m={k:st.mean([v for v,h in zip(r,g) if h==k]) for k in set(g)}; return [v-m[h] for v,h in zip(r,g)]
+ns=list(range(2,32)); au=[D[n]['作者'] for n in ns]
+ch=[int(pb[n]['字数']) for n in ns]; d2=[sum(float(D[n][f'{e}_D2']) for e in R) for n in ns]
+print(f"   overall {rho(ch,d2):.3f}, centred {pearson(centred(ch,au),centred(d2,au)):.3f}, "+', '.join(f"{a} {rho([c for c,x in zip(ch,au) if x==a],[v for v,x in zip(d2,au) if x==a]):.3f}" for a in R))

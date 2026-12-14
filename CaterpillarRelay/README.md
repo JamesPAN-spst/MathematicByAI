@@ -20,7 +20,7 @@
 | [`workspace/评价/`](workspace/评价/) | 三家互评：评价说明、评分模板、匿名材料 T01–T30、三份评分原文、汇总分析 |
 | [`workspace/论文/`](workspace/论文/) | 研究内容论文（GPT 执笔，v1）、给 GPT 的提示词、审稿意见与修改清单 |
 | [`workspace/_文件修改时间_UTC.json`](workspace/_文件修改时间_UTC.json) | 原工作区各文件的最后修改时间（git 不保存时间戳，时间线据此重建） |
-| [`paper/workflow/`](paper/workflow/) | 工作流研究论文（Claude 执笔）：《毛虫模式：三个模型盲接力研究的工作流分析》。`01-v1/`（13 页）、`02-v2/`（17 页）、`03-v3/`（19 页，现行版）；`review_round1/`、`review_round2/`（Gemini 与 GPT/Codex 两轮审稿原文、GPT 的复核脚本及逐条回应） |
+| [`paper/workflow/`](paper/workflow/) | 工作流研究论文（Claude 执笔）：《毛虫模式：三个模型盲接力研究的工作流分析》。`01-v1/`（13 页）、`02-v2/`（17 页）、`03-v3/`（19 页）、`04-v4/`（19 页，现行版）；`review_round1/`–`review_round3/`（Gemini 与 GPT/Codex 三轮审稿原文、GPT 的复核脚本及逐条回应） |
 | [`analysis/`](analysis/) | 论文的分析脚本与中间数据；`sh run_all.sh` 复现全部数字与图 |
 
 ## 说明
@@ -29,4 +29,4 @@
 - 各棒引文的核查结果见 `workspace/评价/结果/` 三份评分（每条引文都逐条核查过）和 `workspace/评价/汇总/三家互评分析报告.md`。
 - Claude 一侧有一处工具选择失误：网页抓取工具被拦后，Claude 误以为环境打不开网页，10 棒都只用了搜索摘要；实际上同一环境的云端浏览器可以打开原文。详见互评分析报告第 7 节。
 - 互评的匿名编号与原棒号的对照见 `workspace/评价/汇总/编号对照.json`。
-- 工作流研究论文的人工编码（主题簇、问题引出方式、连接点来源、主年份）由参与模型 Claude 单独完成，编码规则见论文 v3 第 2.4 节，编码表在 `analysis/qfeatures.py`、`analysis/dataset_figs.py`，可以复核。“问题对象来源”自 v3 起改为脚本按匹配词判定（`TARGET` 表）。
+- 工作流研究论文的人工编码（主题簇、问题引出方式、连接点来源、主年份）由参与模型 Claude 单独完成，编码规则见论文第 2.4 节，编码表在 `analysis/qfeatures.py`、`analysis/dataset_figs.py`，可以复核。“问题对象来源”自 v3 起改为脚本按匹配词判定（`TARGET` 表），v4 改称“指定词命中”，只是近似指标（命中不等于前文已讨论该事件），逐题备注见论文表 7。

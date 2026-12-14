@@ -196,7 +196,15 @@ total h 14.418517777777778  excluding stalls 5.651851111111112
 32 GPT 12-10 16:15 -> 12-10 16:20
 33 Gemini 12-10 16:20 -> 12-10 16:30
 34 Claude 12-10 16:30 -> 12-10 16:37
-object source (研=already in asker research):  Q003研 Q004知 Q005研 Q006研 Q007知 Q008研 Q009知 Q010知 Q011知 Q012知 Q013研 Q014研 Q015知 Q016知 Q017知 Q018知 Q019知 Q020研 Q021知 Q022研 Q023研 Q024知 Q025知 Q026研 Q027知 Q028研 Q029研 Q030知 Q031知
+note Q005: 命中“1868 年起审判权移交法官”
+note Q006: 只命中“1872 年采用秘密投票”
+note Q009: 前文有“不能阅读”，词表未收
+note Q013: 只命中州判例，未涉立法
+note Q028: 只命中 Blair，未见 Chiafalo
+keyword hit by asker Claude rule 7 alt (Q009 synonym, Q028 both cases) 7 / 9
+keyword hit by asker GPT rule 2 alt (Q009 synonym, Q028 both cases) 3 / 10
+keyword hit by asker Gemini rule 3 alt (Q009 synonym, Q028 both cases) 2 / 10
+keyword hit (研=hit in asker research part):  Q003研 Q004知 Q005研 Q006研 Q007知 Q008研 Q009知 Q010知 Q011知 Q012知 Q013研 Q014研 Q015知 Q016知 Q017知 Q018知 Q019知 Q020研 Q021知 Q022研 Q023研 Q024知 Q025知 Q026研 Q027知 Q028研 Q029研 Q030知 Q031知
 Claude Counter({'顺推': 6, '反例': 2, '扩展': 1}) Counter({'研': 7, '知': 2})
 GPT Counter({'侧枝': 7, '聚焦': 3}) Counter({'知': 8, '研': 2})
 Gemini Counter({'上推': 5, '溯源': 3, '换地域': 1, '落地': 1}) Counter({'知': 7, '研': 3})
@@ -237,13 +245,15 @@ ok
    Q028=2020: Gemini backward [7, 13, 16, 19, 22]; next later [8, 14, 17, 20, 23]; next coded 顺推 [8, 14, 17, 23]
    Claude questions later than previous: 8 / 9
 10. Self-rating bias after removing each rater's overall leniency (D1-D6 mean per text)
-   D1-D6 rater GPT: self relative +1.33, others give +1.08, bias +0.25
-   D1-D6 rater Gemini: self relative +1.05, others give +0.86, bias +0.19
-   D1-D6 rater Claude: self relative -2.27, others give -2.00, bias -0.27
-   D3 rater GPT: self relative +2.05, others give +1.90, bias +0.15
-   D3 rater Gemini: self relative +0.25, others give +0.40, bias -0.15
-   D3 rater Claude: self relative -2.30, others give -2.30, bias +0.00
+   D1-D6 rater GPT: self relative +1.333, others give +1.083, bias 1/4 = +0.2500
+   D1-D6 rater Gemini: self relative +1.054, others give +0.860, bias 31/160 = +0.1938
+   D1-D6 rater Claude: self relative -2.275, others give -2.000, bias -11/40 = -0.2750
+   D3 rater GPT: self relative +2.050, others give +1.900, bias 3/20 = +0.1500
+   D3 rater Gemini: self relative +0.250, others give +0.400, bias -3/20 = -0.1500
+   D3 rater Claude: self relative -2.300, others give -2.300, bias 0 = +0.0000
 11. Rater agreement on D5 (Spearman between raters, 29 texts)
    GPT-Gemini: -0.057
    GPT-Claude: +0.384
    Gemini-Claude: +0.228
+12. Length (characters) vs D2: overall, rank-centred by author, within author
+   overall 0.688, centred 0.546, GPT 0.596, Gemini 0.801, Claude 0.269
