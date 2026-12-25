@@ -1,4 +1,4 @@
-# JamesGCG｜光致形变能否降低电阻
+# 光致形变能否降低电阻？五组薄膜的实验设计
 
 **[实验设计 PDF，26 页](output/JamesGCG_光致形变降阻实验设计.pdf)**　·　[终审 Markdown](sealed/D3/实验设计.md)　·　[完整排名](排名.md)　·　[交接时间线](进度.md)
 
@@ -9,7 +9,7 @@
 - [工作稿](work/)保留三方提交的文件。[封存稿](sealed/)按阶段排列，可对照[第三轮审阅](sealed/V3/)、[逐条回应](sealed/X3/GPT.md)和[交付核验](sealed/核验.md)。
 - [协调脚本](flow.py)负责收件、校验和阶段切换。[排版脚本](tools/render.py)生成校样，[测试脚本](tools/test_flow.py)在临时目录模拟流程。[校样记录](tmp/)保留历次页面检查图，[最终逐页图](tmp/pdfs/end/)对应交付版。
 - [状态文件](state.json)记录了已交付状态（F）。核验时按二进制读取其中 `locked` 指向的文件并计算 SHA-256。请保持原始换行。独立测试可在本目录运行 `python -B -X utf8 tools/test_flow.py`。
-- 下方接入步骤和提示词是当时的工作记录。公开副本已用占位符替换本机用户名和已停用的任务编号。查阅无需启动定时任务。
+- 下方接入步骤和提示词是当时的工作记录。原始提示词中的 JamesGCG 是本地工作区名，仓库中的项目目录为 `PhotoinducedStrainAndResistance/`。公开副本已用占位符替换本机用户名和已停用的任务编号。查阅无需启动定时任务。
 
 ## 研究问题
 
@@ -26,13 +26,13 @@
 ### Claude　[完整提示词](prompts/Claude.txt)
 
 ```text
-请读取并执行本机文件「C:\Users\<用户名>\Documents\ChatGPT\概率论\JamesGCG\prompts\Claude.txt」。先接入并设置自己的定时检查，只有 START.txt 为 GO 才开始研究。
+请读取并执行本机文件「C:\<仓库路径>\MathematicByAI\PhotoinducedStrainAndResistance\prompts\Claude.txt」。先接入并设置自己的定时检查，只有 START.txt 为 GO 才开始研究。
 ```
 
 ### Gemini　[完整提示词](prompts/Gemini.txt)
 
 ```text
-请读取并执行本机文件「C:\Users\<用户名>\Documents\ChatGPT\概率论\JamesGCG\prompts\Gemini.txt」。先接入并设置自己的定时检查，只有 START.txt 为 GO 才开始研究。
+请读取并执行本机文件「C:\<仓库路径>\MathematicByAI\PhotoinducedStrainAndResistance\prompts\Gemini.txt」。先接入并设置自己的定时检查，只有 START.txt 为 GO 才开始研究。
 ```
 
 两边均需本地文件读写能力和能访问该目录的定时能力。仅提供云端网页聊天或只上传一份文件副本时，工作区不会自动同步。首次回执请以各应用实际报告的写入结果和调度状态为准。如应用不支持持续定时，重新发送同一句指令可按当前任务续接，GPT 不代替该应用。
