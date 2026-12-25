@@ -125,7 +125,24 @@
 ## 2026-12-25 · 实验⑦ 光致形变能否降低电阻
 
 - 目录 [`PhotoinducedStrainAndResistance/`](PhotoinducedStrainAndResistance/)
-- [实验设计 PDF](PhotoinducedStrainAndResistance/output/JamesGCG_光致形变降阻实验设计.pdf) · [逐轮交接](PhotoinducedStrainAndResistance/进度.md) · [协调脚本](PhotoinducedStrainAndResistance/flow.py) · [排版与测试脚本](PhotoinducedStrainAndResistance/tools/)
-- 潘提出研究问题，指定选材约束和互评流程。三方独立提案并共同论证，GPT 执笔，Claude 与 Gemini 审阅。按本日志记法为 `123-123-2-13`。
-- GPT、Claude 和 Gemini 分别提出 8、9 和 9 个材料区间。每项由另外两家评分，共 52 份评分。三方分别论证[排名前五的方案](PhotoinducedStrainAndResistance/排名.md)，并保留分歧。
-- 三轮审阅结束后，Claude 与 Gemini 均通过[第三版](PhotoinducedStrainAndResistance/sealed/D3/实验设计.md)。[最终回应](PhotoinducedStrainAndResistance/sealed/X3/GPT.md)记录了估算限制和书目勘误。交付署名 JamesGCG 的 26 页地面实验设计，实物实验和在轨验证尚未开展。
+- 实验设计 [《光致形变能否降低电阻？五组薄膜的实验设计》](PhotoinducedStrainAndResistance/output/JamesGCG_光致形变降阻实验设计.pdf)（署名 JamesGCG，26 页）
+- **所用模型**
+  - 1 号 Claude Opus 5.6，推理强度超高（潘确认）
+  - 2 号 GPT（Codex），具体版本和推理强度未确认
+  - 3 号 Gemini Neon，推理强度极高（潘确认）
+- **合作模式**　`123-123-2-13`（第一段指谁提出材料方案）
+  - **潘出题、定规则。** 从卫星轻质材料的设想出发，先在地面检验“光照 → 形变 → 电阻下降”。优先直接光驱动，保留光热对照。拉伸、膨胀、收缩、弯曲和扭转均可入选，须记录形变方向及测量段的局部应变。
+  - **三家独立提案、交叉评分，再分别论证同一批候选。** 潘规定每家只评另外两家的方案。选出前五后，每家都要分析全部五项，包括自己提出的方案。
+  - **GPT 统筹并执笔，Claude 和 Gemini 独立审稿。** GPT 汇总三份分析，负责取舍、写稿、答复和排版。
+- **工作区与交接**　潘把[两份提示词](PhotoinducedStrainAndResistance/prompts/)分别发给两家。确认启动后，共享目录中的 `START.txt` 从 `WAIT` 改为 `GO`。三方定时查看各自的任务文件，只在自己的 `work/` 子目录提交工作稿。GPT 的检查间隔设为 15 分钟，用 [flow.py](PhotoinducedStrainAndResistance/flow.py) 收件、校验、封存，收齐当阶段的稿件后再分派下一步任务。独立性依靠[读写约定](PhotoinducedStrainAndResistance/协议.md)，目录未做权限隔离。
+- **筛选流程**
+  1. **[A　独立提案](PhotoinducedStrainAndResistance/sealed/A/)**　按协议，各家须在阅读他方提案前先交 7–10 项，用配比、膜厚、层数或取向等限定可筛选的材料区间。Claude 提 9 项（C），GPT 提 8 项（P），Gemini 提 9 项（G），共 26 项。
+  2. **[B　交叉评分](PhotoinducedStrainAndResistance/sealed/B/)**　编号可识别提案方，禁止自评和互看同轮评分。机理、可测性、制造、成本、轻量、耐热各占 25、20、20、15、10、10 分。Claude、GPT、Gemini 分别评了 17、18、17 项，共 52 份评分。按两位外评的总分均值排序。同分先比较两位评审给出的机理分之和，再按同样方法依次比较可测性和制造分，仍相同才按编号排序。
+  3. **[C　逐项论证](PhotoinducedStrainAndResistance/sealed/C/)**　[前五](PhotoinducedStrainAndResistance/排名.md)依次为 C03（74.5）、C09（71）、P06（70）、P01（67.5）、G01（65.5）。三家分别复查机理、估算信号、提出对照和淘汰条件。每份报告覆盖五项，共 15 项分析，不再打分。C03、C09 和 G01 共用驱动膜，验证驱动的同一批数据只算一次。
+- **分歧怎样影响设计**　第一名 C03 在偶氮聚酰亚胺膜背面放置 n、p 两种单晶硅条。[Claude](PhotoinducedStrainAndResistance/sealed/C/Claude.md)主张先测 p 型硅条受压时的电阻，以减少热膨胀的干扰，[Gemini](PhotoinducedStrainAndResistance/sealed/C/Gemini.md)更看重 n 型硅条受拉时的降阻。为直接回答潘最初的拉伸降阻问题，GPT 将 n 型条受拉列为主检验，p 型条受压单独报告。试制前先测裸膜背面的应变，达到检出要求再转印硅条。
+- **三轮审稿与纠错**　每轮由 GPT 冻结一版 Markdown（D），Claude 和 Gemini 针对同一版各交一份审稿意见（V），注明稿件的 SHA-256，不互看本轮评语。GPT 收齐两份后逐条回应（X）。实质修改须重新送审。只有两家通过同一版且 GPT 复核无明显错误，才能排版。三轮后仍不满足条件就停止，不出 PDF。
+  - **[第一轮](PhotoinducedStrainAndResistance/sealed/V1/)两家均要求修改。** 针对[初稿](PhotoinducedStrainAndResistance/sealed/D1/实验设计.md)的遮光方案 G01，Claude 指出胶层可能使硅条应变反号，Gemini 指出遮光铝层会把光反射回驱动膜。GPT [合并两方意见](PhotoinducedStrainAndResistance/sealed/X1/GPT.md)，在[第二版](PhotoinducedStrainAndResistance/sealed/D2/实验设计.md)中按胶厚和反射率重算应变，并补做热干扰、漏光和检出限分析。
+  - **[第二轮](PhotoinducedStrainAndResistance/sealed/V2/)两家均通过，GPT 决定再修。** Claude 提醒核对 C09 金颗粒膜的配体。GPT [复查原文](PhotoinducedStrainAndResistance/sealed/X2/GPT.md)后发现，横向响应和长循环数据来自使用 MHA 配体的样品，拟用的 MPA 配体样品另有开裂记录。GPT 在第三版中分开标明两种样品的证据，重新送审。
+  - **[第三轮](PhotoinducedStrainAndResistance/sealed/V3/)两家均通过。** GPT 在[最终回应](PhotoinducedStrainAndResistance/sealed/X3/GPT.md)中记录估算限制和书目勘误，复核确认无明显错误后，采用已审的[第三版](PhotoinducedStrainAndResistance/sealed/D3/实验设计.md)，仅调整版式，用[排版脚本](PhotoinducedStrainAndResistance/tools/render.py)生成校样，经[逐页核验](PhotoinducedStrainAndResistance/sealed/核验.md)后交付 PDF。
+- **[耗时](PhotoinducedStrainAndResistance/进度.md)**　按交接记录（UTC+1），03:53 进入提案阶段，04:01 GPT 首份提案已封存，04:07 潘确认启动，05:07 确定前五，05:37 转入写稿，07:32 交付。从确认启动到交付约 3 小时 25 分，含等待收件的时间。
+- **结果**　形成五组薄膜的地面实验设计，列出理论预测、所需仪器、待测物理量、测量方法和数据处理流程。评分只决定研究优先级，尚无实物实验或在轨验证结果。
