@@ -124,7 +124,8 @@
 
 ## 2026-12-25 · 实验⑦ 光致形变能否降低电阻
 
-- [完整工作区](JamesGCG/) · [实验设计 PDF](JamesGCG/output/JamesGCG_光致形变降阻实验设计.pdf) · [逐轮交接](JamesGCG/进度.md) · [协调脚本](JamesGCG/flow.py) · [排版与测试脚本](JamesGCG/tools/)
+- 目录 [`PhotoinducedStrainAndResistance/`](PhotoinducedStrainAndResistance/)
+- [实验设计 PDF](PhotoinducedStrainAndResistance/output/JamesGCG_光致形变降阻实验设计.pdf) · [逐轮交接](PhotoinducedStrainAndResistance/进度.md) · [协调脚本](PhotoinducedStrainAndResistance/flow.py) · [排版与测试脚本](PhotoinducedStrainAndResistance/tools/)
 - 潘提出研究问题，指定选材约束和互评流程。三方独立提案并共同论证，GPT 执笔，Claude 与 Gemini 审阅。按本日志记法为 `123-123-2-13`。
-- GPT、Claude 和 Gemini 分别提出 8、9 和 9 个材料区间。每项由另外两家评分，共 52 份评分。三方分别论证[排名前五的方案](JamesGCG/排名.md)，并保留分歧。
-- 三轮审阅结束后，Claude 与 Gemini 均通过[第三版](JamesGCG/sealed/D3/实验设计.md)。[最终回应](JamesGCG/sealed/X3/GPT.md)记录了估算限制和书目勘误。交付署名 JamesGCG 的 26 页地面实验设计，实物实验和在轨验证尚未开展。
+- GPT、Claude 和 Gemini 分别提出 8、9 和 9 个材料区间。每项由另外两家评分，共 52 份评分。三方分别论证[排名前五的方案](PhotoinducedStrainAndResistance/排名.md)，并保留分歧。
+- 三轮审阅结束后，Claude 与 Gemini 均通过[第三版](PhotoinducedStrainAndResistance/sealed/D3/实验设计.md)。[最终回应](PhotoinducedStrainAndResistance/sealed/X3/GPT.md)记录了估算限制和书目勘误。交付署名 JamesGCG 的 26 页地面实验设计，实物实验和在轨验证尚未开展。
